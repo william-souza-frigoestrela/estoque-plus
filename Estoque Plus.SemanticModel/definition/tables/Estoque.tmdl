@@ -1,0 +1,549 @@
+table Estoque
+	lineageTag: e7baa1b7-4b88-4c5b-97c6-b5e3ac098ff7
+
+	column SEQPRODUTO
+		dataType: int64
+		formatString: 0
+		lineageTag: 802e09f0-b95d-4813-a9c5-4772dca406c2
+		summarizeBy: none
+		sourceColumn: SEQPRODUTO
+
+		annotation SummarizationSetBy = Automatic
+
+	column DESCRPRODUTO
+		dataType: string
+		lineageTag: 53bd4ef6-7c63-4c28-a26d-63c4f32b6709
+		summarizeBy: none
+		sourceColumn: DESCRPRODUTO
+
+		annotation SummarizationSetBy = Automatic
+
+	column UNIDADE
+		dataType: string
+		lineageTag: 73c6e370-dde9-491a-9aa3-f563b178bba9
+		summarizeBy: none
+		sourceColumn: UNIDADE
+
+		annotation SummarizationSetBy = Automatic
+
+	column SUBGRUPOPRODUTO
+		dataType: string
+		lineageTag: 24832d05-7e98-4906-9041-f46930482470
+		summarizeBy: none
+		sourceColumn: SUBGRUPOPRODUTO
+
+		annotation SummarizationSetBy = Automatic
+
+	column GRUPOPRODUTO
+		dataType: string
+		lineageTag: 054b3662-0857-492e-9ce2-3412f642b9d4
+		summarizeBy: none
+		sourceColumn: GRUPOPRODUTO
+
+		annotation SummarizationSetBy = Automatic
+
+	column FAMILIAPRODUTO
+		dataType: string
+		lineageTag: 4f4e56b7-a5fd-46e8-91c7-644a41512390
+		summarizeBy: none
+		sourceColumn: FAMILIAPRODUTO
+
+		annotation SummarizationSetBy = Automatic
+
+	column SEQEMBALAGEM
+		dataType: int64
+		formatString: 0
+		lineageTag: e86d0b41-adb4-4853-a579-cbad4a0d2aad
+		summarizeBy: sum
+		sourceColumn: SEQEMBALAGEM
+
+		annotation SummarizationSetBy = Automatic
+
+	column QTDEMBALAGEM
+		dataType: double
+		lineageTag: 5b06f5e7-0ccf-43f4-9e6d-4cd7849193b9
+		summarizeBy: sum
+		sourceColumn: QTDEMBALAGEM
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column PESOLIQUIDO
+		dataType: double
+		lineageTag: 2c056def-622e-4451-b582-93db3624375c
+		summarizeBy: sum
+		sourceColumn: PESOLIQUIDO
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column PESOBRUTO
+		dataType: double
+		lineageTag: 548eb2ed-031d-41db-b09d-3f9448527163
+		summarizeBy: sum
+		sourceColumn: PESOBRUTO
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column DTARENDIMENTO
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: d131c934-cde1-4a4f-a9f1-894b7924372d
+		summarizeBy: none
+		sourceColumn: DTARENDIMENTO
+
+		variation Variation
+			isDefault
+			relationship: 258a8fb7-3ea1-4415-b201-1833bce163b0
+			defaultHierarchy: LocalDateTable_3c6e1f7a-55de-415e-8dae-d3c3a3e20486.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+	column DTAPRODUCAO
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		lineageTag: 64b7667e-64ce-4edc-ba4e-42c8afeb54c5
+		summarizeBy: none
+		sourceColumn: DTAPRODUCAO
+
+		variation Variation
+			isDefault
+			relationship: ea996d91-6156-4224-bfb6-b64b2aba3a3f
+			defaultHierarchy: LocalDateTable_da2b8e1e-82c9-4472-a71d-b43b8cf08cc8.'Hierarquia de datas'
+
+		changedProperty = DataType
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column DTAVALIDADE
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		lineageTag: 4e8945f3-f0f8-49ab-a71f-c01829d36292
+		summarizeBy: none
+		sourceColumn: DTAVALIDADE
+
+		variation Variation
+			isDefault
+			relationship: 549414a4-2ac0-4a66-851d-82be09086f4a
+			defaultHierarchy: LocalDateTable_37175e5f-c9a4-4da8-b05a-4520539eb9d1.'Hierarquia de datas'
+
+		changedProperty = DataType
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column CODIGOSIF
+		dataType: int64
+		formatString: 0
+		lineageTag: eae952b1-fefb-4222-b534-74af3c8acd8e
+		summarizeBy: sum
+		sourceColumn: CODIGOSIF
+
+		annotation SummarizationSetBy = Automatic
+
+	column CODBARRAINTERNO
+		dataType: string
+		lineageTag: e3efdc27-f50a-47ae-ba7d-ad2ac3effff9
+		summarizeBy: none
+		sourceColumn: CODBARRAINTERNO
+
+		annotation SummarizationSetBy = Automatic
+
+	column STATUS
+		dataType: int64
+		formatString: 0
+		lineageTag: 50da2feb-3cb5-432c-adc8-6531ccf4a4ae
+		summarizeBy: sum
+		sourceColumn: STATUS
+
+		annotation SummarizationSetBy = Automatic
+
+	column DESCRSTATUS
+		dataType: string
+		lineageTag: ae003c6d-8035-4e9c-9077-51e6c8088a10
+		summarizeBy: none
+		sourceColumn: DESCRSTATUS
+
+		annotation SummarizationSetBy = Automatic
+
+	column STATUSLEITURA
+		dataType: double
+		lineageTag: 62e4d36f-e32f-4123-82f1-b9631ad5299f
+		summarizeBy: sum
+		sourceColumn: STATUSLEITURA
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column TABLINKENT
+		dataType: string
+		lineageTag: bb1ff2d6-9956-421e-a84a-4be20d75e21b
+		summarizeBy: none
+		sourceColumn: TABLINKENT
+
+		annotation SummarizationSetBy = Automatic
+
+	column DATASAI
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 643520cc-e69a-41eb-bdc1-a35a90e510f3
+		summarizeBy: none
+		sourceColumn: DATASAI
+
+		variation Variation
+			isDefault
+			relationship: 08cdac59-5d62-48c8-bc53-70a64c220132
+			defaultHierarchy: LocalDateTable_768235c1-8b9d-4d1e-a18f-e204f54c34d3.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+	column DATAHORAENT
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 730c0cea-3a8e-46e6-9532-715cb4c827bf
+		summarizeBy: none
+		sourceColumn: DATAHORAENT
+
+		variation Variation
+			isDefault
+			relationship: 61931ff7-25ea-4453-a4f2-6df098e161cb
+			defaultHierarchy: LocalDateTable_de4c1885-4936-4b04-a138-39837e1660cf.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+	column CONSERVACAO
+		dataType: int64
+		formatString: 0
+		lineageTag: 98a588cb-54ae-4f80-bf38-f62d07373d9d
+		summarizeBy: sum
+		sourceColumn: CONSERVACAO
+
+		annotation SummarizationSetBy = Automatic
+
+	column DESCRCONSERVACAO
+		dataType: string
+		lineageTag: 20913551-7b9b-4dc9-9327-258f7ebfb667
+		summarizeBy: none
+		sourceColumn: DESCRCONSERVACAO
+
+		annotation SummarizationSetBy = Automatic
+
+	column MATURADO
+		dataType: string
+		lineageTag: 7c09e1e8-2f3b-4a88-80d1-0b8cbe91f4d7
+		summarizeBy: none
+		sourceColumn: MATURADO
+
+		annotation SummarizationSetBy = Automatic
+
+	column ENDERECO
+		dataType: string
+		lineageTag: e879d9b1-ca45-40a7-b1b7-4cd67d08fc5f
+		summarizeBy: none
+		sourceColumn: ENDERECO
+
+		annotation SummarizationSetBy = Automatic
+
+	column DESCRSETOR
+		dataType: string
+		lineageTag: fb09ab38-9d02-405b-8b1b-53e1f6b05626
+		summarizeBy: none
+		sourceColumn: DESCRSETOR
+
+		annotation SummarizationSetBy = Automatic
+
+	column DTAHORAREGISTRO
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 40120045-3cae-40d2-9cfb-17d2f13484ba
+		summarizeBy: none
+		sourceColumn: DTAHORAREGISTRO
+
+		variation Variation
+			isDefault
+			relationship: dd18c2d9-d072-4ccc-900f-db55568fdd20
+			defaultHierarchy: LocalDateTable_837ceb38-48f4-42df-a8b5-4222e4efce0b.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+	column Etapa = ```
+			
+			
+			// Transito
+			IF(Estoque[STATUS] = 6  && Estoque[TABLINKENT] = "DIN_PEDIDOITEM", "Em Transito",
+			
+			//Bloqueado
+			IF(Estoque[STATUS] in {7,17}, "Bloqueado",
+			
+			// Peças com Osso 
+			IF(Estoque[STATUS] = 1  && Estoque[ENDERECO] <> BLANK() && Estoque[SUBGRUPOPROD] = 2, "Em Maturação",
+			IF(Estoque[STATUS] = 1  && Estoque[ENDERECO] = BLANK() && Estoque[SUBGRUPOPROD] = 2, "Disponível Venda",
+			
+			//Entrada Pendente
+			IF(Estoque[STATUS] = 6, "Não Entra",
+			
+			//Bovinos
+			IF(Estoque[GRUPOPRODUTO] = "BOVINOS" && Estoque[STATUS] = 1 && Estoque[CONSERVACAO] = 1 && Estoque[ENDERECO] = BLANK(), "Em Congelamento",
+			IF(Estoque[GRUPOPRODUTO] = "BOVINOS" && Estoque[STATUS] = 1 && Estoque[CONSERVACAO] = 1 && Estoque[ENDERECO] <> BLANK(), "Disponível Venda",
+			IF(Estoque[GRUPOPRODUTO] = "BOVINOS" && Estoque[STATUS] = 1 && Estoque[TABLINKENT] = "DIN_PEDIDOITEM", "Disponível Venda",
+			IF(Estoque[GRUPOPRODUTO] = "BOVINOS" && Estoque[STATUS] = 1 && Estoque[CONSERVACAO] in {BLANK(),2,3}, "Disponível Venda",
+			IF(Estoque[GRUPOPRODUTO] = "BOVINOS" && Estoque[STATUS] = 6 && Estoque[CONSERVACAO] in {1,2}, "Não Entra",
+			
+			// Não congelado Geral 
+			IF(Estoque[CONSERVACAO] <> 1 && Estoque[STATUS] = 1 && Estoque[TABLINKENT] = "DIN_PEDIDOITEM", "Disponível Venda",
+			IF(Estoque[CONSERVACAO] = 3 && Estoque[STATUS] = 1 && Estoque[TABLINKENT] = "DIN_PROGPRODUCAOITEM", "Disponível Venda",
+			IF(Estoque[CONSERVACAO] = 2 && Estoque[STATUS] = 1 && Estoque[TABLINKENT] = "DIN_PROGPRODUCAOITEM", "Disponível Venda",
+			
+			// Outros Produtos
+			IF((Estoque[FAMILIAPRODUTO] = "EMBALAGEM" || Estoque[SUBGRUPOPROD] = 1547)&& Estoque[STATUS] = 1, "Embalagem",
+			IF((Estoque[FAMILIAPRODUTO] = "MATERIA PRIMA" || Estoque[GRUPOPRODUTO] = "CONDIMENTOS" || Estoque[GRUPOPRODUTO] = "PRODUTOS ALIMENTICIOS") && Estoque[STATUS] = 1, "Não Entra",
+			IF(Estoque[SUBGRUPOPROD] = 67 && Estoque[STATUS] = 1, "Não Entra",
+			
+			// Ovinos
+			IF(Estoque[GRUPOPRODUTO] = "OVINOS" && Estoque[STATUS] = 1, "Disponível Venda",
+			
+			//Suinos e Suinos Tche e INDUSTRIALIZADOS - TCHE
+			IF(Estoque[STATUS] IN {1,2} && Estoque[GRUPOPRODUTO] in {"SUINOS - TCHE","SUINOS","INDUSTRIALIZADOS - TCHE"}, "Disponível Venda",
+			IF(Estoque[STATUS] IN {6} && Estoque[GRUPOPRODUTO] in {"SUINOS - TCHE","SUINOS","INDUSTRIALIZADOS - TCHE"}, "Não Entra",
+			
+			
+			// Industrializados
+			IF(Estoque[STATUS] = 1 && Estoque[CONSERVACAO] in {1,2,3}, "Disponível Venda",
+			
+			
+			"Não Entra"))))))))))))))))))))
+			```
+		lineageTag: 8cc74c24-d995-4569-9a06-ef82a3ac4eca
+		summarizeBy: none
+		sortByColumn: OrdemEtapa
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column SUBGRUPOPROD
+		dataType: int64
+		formatString: 0
+		lineageTag: 2f35264b-3df0-4048-8161-8193c9003c8f
+		summarizeBy: sum
+		sourceColumn: SUBGRUPOPROD
+
+		annotation SummarizationSetBy = Automatic
+
+	column Produto = Estoque[SEQPRODUTO]&" - "&Estoque[DESCRPRODUTO]&" - ("&Estoque[UNIDADE]&")"
+		lineageTag: 885e77cd-b156-4efd-ad8e-e178f98b079b
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column DataRegistro
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		lineageTag: 96b105d1-1f72-47e5-82f9-dae180b56db8
+		summarizeBy: none
+		sourceColumn: DataRegistro
+
+		variation Variation
+			isDefault
+			relationship: 6b3aa63c-8444-4bff-a145-dc6268846113
+			defaultHierarchy: LocalDateTable_533d27cb-bcee-4e0c-9331-18b7efa7c4ab.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column ProdutoEmbalagem = Estoque[SEQPRODUTO]&" - "&Estoque[SEQEMBALAGEM]
+		lineageTag: 351d32e3-e3ac-4d16-b722-a9bead4891f7
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column Valor = ```
+			//RELATED(ValorizacaoFinal[VLRPRODUTO])
+			
+			
+			LOOKUPVALUE(
+			    ValorizacaoFinal[VLRPRODUTO],
+			    ValorizacaoFinal[SEQPRODUTO],
+			    Estoque[SEQPRODUTO]
+			)
+			
+			```
+		lineageTag: b887109f-c2aa-47af-aa8b-3e48148ecad9
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Tipo Calculo' = ```
+			//RELATED(ValorizacaoFinal[TIPOCALCULO])
+			
+			
+			LOOKUPVALUE(
+			    ValorizacaoFinal[TIPOCALCULO],
+			    ValorizacaoFinal[SEQPRODUTO],
+			    Estoque[SEQPRODUTO]
+			)
+			
+			```
+		lineageTag: ff2510d2-a286-45ca-899d-48b19e049f55
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Valor Estoque' =
+			
+			IF(Estoque[Tipo Calculo] = 2, CALCULATE(sum(Estoque[PESOLIQUIDO]) * sum(Estoque[Valor])),
+			CALCULATE(sum(Estoque[QTDEMBALAGEM]) * sum(Estoque[Valor])))
+		formatString: #,0.00
+		lineageTag: 8b57ad57-b8cb-48fd-92cb-19e7a64ad2fe
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column OrdemEtapa = ```
+			
+			
+			// Transito
+			IF(Estoque[STATUS] = 6  && Estoque[TABLINKENT] = "DIN_PEDIDOITEM", 4,
+			
+			//Bloqueado
+			IF(Estoque[STATUS] in {7,17}, 3,
+			
+			// Peças com Osso 
+			IF(Estoque[STATUS] = 1  && Estoque[ENDERECO] <> BLANK() && Estoque[SUBGRUPOPROD] = 2, 1,
+			IF(Estoque[STATUS] = 1  && Estoque[ENDERECO] = BLANK() && Estoque[SUBGRUPOPROD] = 2, 5,
+			
+			//Entrada Pendente
+			IF(Estoque[STATUS] = 6, 99,
+			
+			//Bovinos
+			IF(Estoque[GRUPOPRODUTO] = "BOVINOS" && Estoque[STATUS] = 1 && Estoque[CONSERVACAO] = 1 && Estoque[ENDERECO] = BLANK(), 2,
+			IF(Estoque[GRUPOPRODUTO] = "BOVINOS" && Estoque[STATUS] = 1 && Estoque[CONSERVACAO] = 1 && Estoque[ENDERECO] <> BLANK(), 5,
+			IF(Estoque[GRUPOPRODUTO] = "BOVINOS" && Estoque[STATUS] = 1 && Estoque[TABLINKENT] = "DIN_PEDIDOITEM", 5,
+			IF(Estoque[GRUPOPRODUTO] = "BOVINOS" && Estoque[STATUS] = 1 && Estoque[CONSERVACAO] in {BLANK(),2,3}, 5,
+			IF(Estoque[GRUPOPRODUTO] = "BOVINOS" && Estoque[STATUS] = 6 && Estoque[CONSERVACAO] in {1,2}, 99,
+			
+			// Não congelado Geral 
+			IF(Estoque[CONSERVACAO] <> 1 && Estoque[STATUS] = 1 && Estoque[TABLINKENT] = "DIN_PEDIDOITEM", 5,
+			IF(Estoque[CONSERVACAO] = 3 && Estoque[STATUS] = 1 && Estoque[TABLINKENT] = "DIN_PROGPRODUCAOITEM",5,
+			IF(Estoque[CONSERVACAO] = 2 && Estoque[STATUS] = 1 && Estoque[TABLINKENT] = "DIN_PROGPRODUCAOITEM", 5,
+			
+			// Outros Produtos
+			IF((Estoque[FAMILIAPRODUTO] = "EMBALAGEM" || Estoque[SUBGRUPOPROD] = 1547)&& Estoque[STATUS] = 1, 88,
+			IF((Estoque[FAMILIAPRODUTO] = "MATERIA PRIMA" || Estoque[GRUPOPRODUTO] = "CONDIMENTOS" || Estoque[GRUPOPRODUTO] = "PRODUTOS ALIMENTICIOS") && Estoque[STATUS] = 1, 99,
+			IF(Estoque[SUBGRUPOPROD] = 67 && Estoque[STATUS] = 1, 99,
+			
+			// Ovinos
+			IF(Estoque[GRUPOPRODUTO] = "OVINOS" && Estoque[STATUS] = 1, 5,
+			
+			//Suinos e Suinos Tche e INDUSTRIALIZADOS - TCHE
+			IF(Estoque[STATUS] IN {1,2} && Estoque[GRUPOPRODUTO] in {"SUINOS - TCHE","SUINOS","INDUSTRIALIZADOS - TCHE"}, 5,
+			IF(Estoque[STATUS] IN {6} && Estoque[GRUPOPRODUTO] in {"SUINOS - TCHE","SUINOS","INDUSTRIALIZADOS - TCHE"}, 99,
+			
+			
+			// Industrializados
+			IF(Estoque[STATUS] = 1 && Estoque[CONSERVACAO] in {1,2,3}, 5,
+			
+			
+			99))))))))))))))))))))
+			```
+		formatString: 0
+		lineageTag: 7bd8ed6b-43e5-42cb-a1f5-7984dd644d94
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column pk = Estoque[SEQPRODUTO]&"-"&Estoque[SEQEMBALAGEM]
+		lineageTag: 40ac6193-b605-4483-8cdf-22d79a51cb53
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column NROEMPRESA
+		dataType: int64
+		formatString: 0
+		lineageTag: 1a89e0e3-9297-4918-b00c-5d5f94d5d7a9
+		summarizeBy: none
+		sourceColumn: NROEMPRESA
+
+		annotation SummarizationSetBy = Automatic
+
+	column QTD
+		dataType: double
+		lineageTag: a1efff2c-5761-463f-afcb-ae63c10c6b81
+		summarizeBy: sum
+		sourceColumn: QTD
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column _Conservacao = ```
+			
+			SWITCH (
+			    TRUE(),
+			    ISBLANK ( [DESCRCONSERVACAO] ), "Resfriado",
+			    [DESCRCONSERVACAO] = "",        "Resfriado",
+			    [DESCRCONSERVACAO] = "AMBIENTE","Resfriado",
+			    [DESCRCONSERVACAO] = "Nenhum","Resfriado",
+			    [DESCRCONSERVACAO] = "Congelado","Congelado",
+			    [DESCRCONSERVACAO]              -- fallback: mantém o valor original
+			)
+			
+			```
+		lineageTag: d6ef3fae-660c-4fb7-8cb9-e7dc1afc1d48
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column _ShelfLifeTotalDias = ```
+			
+			IF (
+			    NOT ISBLANK ( Estoque[DTAPRODUCAO] )
+			        && NOT ISBLANK ( Estoque[DTAVALIDADE] )
+			        && Estoque[DTAVALIDADE] >= Estoque[DTAPRODUCAO],
+			    DATEDIFF (
+			        Estoque[DTAPRODUCAO],
+			        Estoque[DTAVALIDADE],
+			        DAY
+			    ),
+			    BLANK ()
+			)
+			
+			```
+		formatString: 0
+		lineageTag: ac2bc0a6-2c1f-4f5e-92f6-378e8eacb0d0
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Estoque = m
+		mode: import
+		source =
+				let
+				    Fonte = Oracle.Database("DATAVALE", [HierarchicalNavigation=true, Query="SELECT #(lf)       E.NroEmpresa,#(lf)       E.SeqProduto,#(lf)       E.DescrProduto,#(lf)       E.Unidade,#(lf)       E.SubGrupoProd,#(lf)       S.Descricao        as SubGrupoProduto,#(lf)       G.Descricao        as GrupoProduto,#(lf)       F.DescrFamilia     as FamiliaProduto,#(lf)       E.SeqEmbalagem,#(lf)       SUM(E.Quantidade) AS QTD,#(lf)       SUM(E.QtdEmbalagem) AS QTDEMBALAGEM,#(lf)       SUM(E.PesoLiquido) AS PESOLIQUIDO,#(lf)       SUM(E.PesoBruto) AS PESOBRUTO,#(lf)       E.DtaRendimento,#(lf)       E.DtaProducao,#(lf)       E.DtaValidade,#(lf)       E.CodigoSIF,#(lf)       E.CodBarraInterno,#(lf)       E.Status,#(lf)       E.DescrStatus,#(lf)       E.StatusLeitura,#(lf)       E.TabLinkEnt,#(lf)       E.DataSai,#(lf)       E.DataHoraEnt,#(lf)       E.Conservacao,#(lf)       E.DescrConservacao,#(lf)       E.Maturado,#(lf)       E.Endereco,#(lf)       E.DescrSetor,#(lf)       E.DtaHoraRegistro#(lf)  FROM DINV_ESTOQUE@DTVIND02 E#(lf)  LEFT JOIN DGE_SUBGRUPOPRODUTO S#(lf)    ON E.SubGrupoProd = S.SubGrupoProd#(lf)  LEFT JOIN DGE_GRUPOPRODUTO G#(lf)    ON E.GrupoProd = G.GrupoProd#(lf)  LEFT JOIN DGE_FAMILIAPRODUTO F#(lf)    ON E.FamiliaProd = F.FamiliaProd#(lf) WHERE E.Status NOT IN (3, 4, 5, 9, 13, 14, 15, 18, 19)#(lf)    AND E.SEQPRODUTO <> 96440#(lf)GROUP BY#(lf)       E.NroEmpresa,#(lf)       E.SeqProduto,#(lf)       E.DescrProduto,#(lf)       E.Unidade,#(lf)       E.SubGrupoProd,#(lf)       S.Descricao,#(lf)       G.Descricao,#(lf)       F.DescrFamilia,#(lf)       E.SeqEmbalagem,  #(lf)       E.DtaRendimento,#(lf)       E.DtaProducao,#(lf)       E.DtaValidade,#(lf)       E.CodigoSIF,#(lf)       E.CodBarraInterno,#(lf)       E.Status,#(lf)       E.DescrStatus,#(lf)       E.StatusLeitura,#(lf)       E.TabLinkEnt,#(lf)       E.DataSai,#(lf)       E.DataHoraEnt,#(lf)       E.Conservacao,#(lf)       E.DescrConservacao,#(lf)       E.Maturado,#(lf)       E.Endereco,#(lf)       E.DescrSetor,#(lf)       E.DtaHoraRegistro                        #(lf)    #(lf)UNION ALL#(lf)#(lf)SELECT #(lf)E.NroEmpresa,#(lf)       E.SeqProduto,#(lf)       E.DescrProduto,#(lf)       E.Unidade,#(lf)       E.SubGrupoProd,#(lf)       S.Descricao        as SubGrupoProduto,#(lf)       G.Descricao        as GrupoProduto,#(lf)       F.DescrFamilia     as FamiliaProduto,#(lf)       E.SeqEmbalagem,#(lf)       SUM(E.Quantidade) AS QTD,#(lf)       SUM(E.QtdEmbalagem) AS QTDEMBALAGEM,#(lf)       SUM(E.PesoLiquido) AS PESOLIQUIDO,#(lf)       SUM(E.PesoBruto) AS PESOBRUTO,#(lf)       E.DtaRendimento,#(lf)       E.DtaProducao,#(lf)       E.DtaValidade,#(lf)       E.CodigoSIF,#(lf)       E.CodBarraInterno,#(lf)       E.Status,#(lf)       E.DescrStatus,#(lf)       E.StatusLeitura,#(lf)       E.TabLinkEnt,#(lf)       E.DataSai,#(lf)       E.DataHoraEnt,#(lf)       E.Conservacao,#(lf)       E.DescrConservacao,#(lf)       E.Maturado,#(lf)       E.Endereco,#(lf)       E.DescrSetor,#(lf)       E.DtaHoraRegistro#(lf)  FROM DINV_ESTOQUE@DTVIND04 E#(lf)  LEFT JOIN DGE_SUBGRUPOPRODUTO S#(lf)    ON E.SubGrupoProd = S.SubGrupoProd#(lf)  LEFT JOIN DGE_GRUPOPRODUTO G#(lf)    ON E.GrupoProd = G.GrupoProd#(lf)  LEFT JOIN DGE_FAMILIAPRODUTO F#(lf)    ON E.FamiliaProd = F.FamiliaProd#(lf) WHERE E.Status NOT IN (3, 4, 5, 9, 13, 14, 15, 18, 19)#(lf)    AND E.SEQPRODUTO <> 96440#(lf)GROUP BY#(lf)       E.NroEmpresa,#(lf)       E.SeqProduto,#(lf)       E.DescrProduto,#(lf)       E.Unidade,#(lf)       E.SubGrupoProd,#(lf)       S.Descricao,#(lf)       G.Descricao,#(lf)       F.DescrFamilia,#(lf)       E.SeqEmbalagem,  #(lf)       E.DtaRendimento,#(lf)       E.DtaProducao,#(lf)       E.DtaValidade,#(lf)       E.CodigoSIF,#(lf)       E.CodBarraInterno,#(lf)       E.Status,#(lf)       E.DescrStatus,#(lf)       E.StatusLeitura,#(lf)       E.TabLinkEnt,#(lf)       E.DataSai,#(lf)       E.DataHoraEnt,#(lf)       E.Conservacao,#(lf)       E.DescrConservacao,#(lf)       E.Maturado,#(lf)       E.Endereco,#(lf)       E.DescrSetor,#(lf)       E.DtaHoraRegistro                            #(lf)#(lf)UNION ALL #(lf)#(lf)SELECT #(lf)E.NroEmpresa,#(lf)       E.SeqProduto,#(lf)       E.DescrProduto,#(lf)       E.Unidade,#(lf)       E.SubGrupoProd,#(lf)       S.Descricao        as SubGrupoProduto,#(lf)       G.Descricao        as GrupoProduto,#(lf)       F.DescrFamilia     as FamiliaProduto,#(lf)       E.SeqEmbalagem,#(lf)       SUM(E.Quantidade) AS QTD,#(lf)       SUM(E.QtdEmbalagem) AS QTDEMBALAGEM,#(lf)       SUM(E.PesoLiquido) AS PESOLIQUIDO,#(lf)       SUM(E.PesoBruto) AS PESOBRUTO,#(lf)       E.DtaRendimento,#(lf)       E.DtaProducao,#(lf)       E.DtaValidade,#(lf)       E.CodigoSIF,#(lf)       E.CodBarraInterno,#(lf)       E.Status,#(lf)       E.DescrStatus,#(lf)       E.StatusLeitura,#(lf)       E.TabLinkEnt,#(lf)       E.DataSai,#(lf)       E.DataHoraEnt,#(lf)       E.Conservacao,#(lf)       E.DescrConservacao,#(lf)       E.Maturado,#(lf)       E.Endereco,#(lf)       E.DescrSetor,#(lf)       E.DtaHoraRegistro#(lf)  FROM DINV_ESTOQUE@DTVIND12 E#(lf)  LEFT JOIN DGE_SUBGRUPOPRODUTO S#(lf)    ON E.SubGrupoProd = S.SubGrupoProd#(lf)  LEFT JOIN DGE_GRUPOPRODUTO G#(lf)    ON E.GrupoProd = G.GrupoProd#(lf)  LEFT JOIN DGE_FAMILIAPRODUTO F#(lf)    ON E.FamiliaProd = F.FamiliaProd#(lf) WHERE E.Status NOT IN (3, 4, 5, 9, 13, 14, 15, 18, 19)#(lf)    AND E.SEQPRODUTO <> 96440#(lf)GROUP BY#(lf)       E.NroEmpresa,#(lf)       E.SeqProduto,#(lf)       E.DescrProduto,#(lf)       E.Unidade,#(lf)       E.SubGrupoProd,#(lf)       S.Descricao,#(lf)       G.Descricao,#(lf)       F.DescrFamilia,#(lf)       E.SeqEmbalagem,  #(lf)       E.DtaRendimento,#(lf)       E.DtaProducao,#(lf)       E.DtaValidade,#(lf)       E.CodigoSIF,#(lf)       E.CodBarraInterno,#(lf)       E.Status,#(lf)       E.DescrStatus,#(lf)       E.StatusLeitura,#(lf)       E.TabLinkEnt,#(lf)       E.DataSai,#(lf)       E.DataHoraEnt,#(lf)       E.Conservacao,#(lf)       E.DescrConservacao,#(lf)       E.Maturado,#(lf)       E.Endereco,#(lf)       E.DescrSetor,#(lf)       E.DtaHoraRegistro                        #(lf)    #(lf)UNION ALL #(lf)#(lf)SELECT #(lf)E.NroEmpresa,#(lf)       E.SeqProduto,#(lf)       E.DescrProduto,#(lf)       E.Unidade,#(lf)       E.SubGrupoProd,#(lf)       S.Descricao        as SubGrupoProduto,#(lf)       G.Descricao        as GrupoProduto,#(lf)       F.DescrFamilia     as FamiliaProduto,#(lf)       E.SeqEmbalagem,#(lf)       SUM(E.Quantidade) AS QTD,#(lf)       SUM(E.QtdEmbalagem) AS QTDEMBALAGEM,#(lf)       SUM(E.PesoLiquido) AS PESOLIQUIDO,#(lf)       SUM(E.PesoBruto) AS PESOBRUTO,#(lf)       E.DtaRendimento,#(lf)       E.DtaProducao,#(lf)       E.DtaValidade,#(lf)       E.CodigoSIF,#(lf)       E.CodBarraInterno,#(lf)       E.Status,#(lf)       E.DescrStatus,#(lf)       E.StatusLeitura,#(lf)       E.TabLinkEnt,#(lf)       E.DataSai,#(lf)       E.DataHoraEnt,#(lf)       E.Conservacao,#(lf)       E.DescrConservacao,#(lf)       E.Maturado,#(lf)       E.Endereco,#(lf)       E.DescrSetor,#(lf)       E.DtaHoraRegistro#(lf)  FROM DINV_ESTOQUE@DTVIND18 E#(lf)  LEFT JOIN DGE_SUBGRUPOPRODUTO S#(lf)    ON E.SubGrupoProd = S.SubGrupoProd#(lf)  LEFT JOIN DGE_GRUPOPRODUTO G#(lf)    ON E.GrupoProd = G.GrupoProd#(lf)  LEFT JOIN DGE_FAMILIAPRODUTO F#(lf)    ON E.FamiliaProd = F.FamiliaProd#(lf) WHERE E.Status NOT IN (3, 4, 5, 9, 13, 14, 15, 18, 19)#(lf)    AND E.SEQPRODUTO <> 96440  #(lf)GROUP BY#(lf)       E.NroEmpresa,#(lf)       E.SeqProduto,#(lf)       E.DescrProduto,#(lf)       E.Unidade,#(lf)       E.SubGrupoProd,#(lf)       S.Descricao,#(lf)       G.Descricao,#(lf)       F.DescrFamilia,#(lf)       E.SeqEmbalagem,  #(lf)       E.DtaRendimento,#(lf)       E.DtaProducao,#(lf)       E.DtaValidade,#(lf)       E.CodigoSIF,#(lf)       E.CodBarraInterno,#(lf)       E.Status,#(lf)       E.DescrStatus,#(lf)       E.StatusLeitura,#(lf)       E.TabLinkEnt,#(lf)       E.DataSai,#(lf)       E.DataHoraEnt,#(lf)       E.Conservacao,#(lf)       E.DescrConservacao,#(lf)       E.Maturado,#(lf)       E.Endereco,#(lf)       E.DescrSetor,#(lf)       E.DtaHoraRegistro                        #(lf)#(lf)UNION ALL #(lf)#(lf)SELECT #(lf)E.NroEmpresa,#(lf)       E.SeqProduto,#(lf)       E.DescrProduto,#(lf)       E.Unidade,#(lf)       E.SubGrupoProd,#(lf)       S.Descricao        as SubGrupoProduto,#(lf)       G.Descricao        as GrupoProduto,#(lf)       F.DescrFamilia     as FamiliaProduto,#(lf)       E.SeqEmbalagem,#(lf)       SUM(E.Quantidade) AS QTD,#(lf)       SUM(E.QtdEmbalagem) AS QTDEMBALAGEM,#(lf)       SUM(E.PesoLiquido) AS PESOLIQUIDO,#(lf)       SUM(E.PesoBruto) AS PESOBRUTO,#(lf)       E.DtaRendimento,#(lf)       E.DtaProducao,#(lf)       E.DtaValidade,#(lf)       E.CodigoSIF,#(lf)       E.CodBarraInterno,#(lf)       E.Status,#(lf)       E.DescrStatus,#(lf)       E.StatusLeitura,#(lf)       E.TabLinkEnt,#(lf)       E.DataSai,#(lf)       E.DataHoraEnt,#(lf)       E.Conservacao,#(lf)       E.DescrConservacao,#(lf)       E.Maturado,#(lf)       E.Endereco,#(lf)       E.DescrSetor,#(lf)       E.DtaHoraRegistro#(lf)  FROM DINV_ESTOQUE@DTVIND27 E#(lf)  LEFT JOIN DGE_SUBGRUPOPRODUTO S#(lf)    ON E.SubGrupoProd = S.SubGrupoProd#(lf)  LEFT JOIN DGE_GRUPOPRODUTO G#(lf)    ON E.GrupoProd = G.GrupoProd#(lf)  LEFT JOIN DGE_FAMILIAPRODUTO F#(lf)    ON E.FamiliaProd = F.FamiliaProd#(lf) WHERE E.Status NOT IN (3, 4, 5, 9, 13, 14, 15, 18, 19)#(lf)    AND E.SEQPRODUTO <> 96440#(lf)GROUP BY#(lf)       E.NroEmpresa,#(lf)       E.SeqProduto,#(lf)       E.DescrProduto,#(lf)       E.Unidade,#(lf)       E.SubGrupoProd,#(lf)       S.Descricao,#(lf)       G.Descricao,#(lf)       F.DescrFamilia,#(lf)       E.SeqEmbalagem,  #(lf)       E.DtaRendimento,#(lf)       E.DtaProducao,#(lf)       E.DtaValidade,#(lf)       E.CodigoSIF,#(lf)       E.CodBarraInterno,#(lf)       E.Status,#(lf)       E.DescrStatus,#(lf)       E.StatusLeitura,#(lf)       E.TabLinkEnt,#(lf)       E.DataSai,#(lf)       E.DataHoraEnt,#(lf)       E.Conservacao,#(lf)       E.DescrConservacao,#(lf)       E.Maturado,#(lf)       E.Endereco,#(lf)       E.DescrSetor,#(lf)       E.DtaHoraRegistro                        #(lf)    #(lf)UNION ALL #(lf)#(lf)SELECT #(lf)E.NroEmpresa,#(lf)       E.SeqProduto,#(lf)       E.DescrProduto,#(lf)       E.Unidade,#(lf)       E.SubGrupoProd,#(lf)       S.Descricao        as SubGrupoProduto,#(lf)       G.Descricao        as GrupoProduto,#(lf)       F.DescrFamilia     as FamiliaProduto,#(lf)       E.SeqEmbalagem,#(lf)       SUM(E.Quantidade) AS QTD,#(lf)       SUM(E.QtdEmbalagem) AS QTDEMBALAGEM,#(lf)       SUM(E.PesoLiquido) AS PESOLIQUIDO,#(lf)       SUM(E.PesoBruto) AS PESOBRUTO,#(lf)       E.DtaRendimento,#(lf)       E.DtaProducao,#(lf)       E.DtaValidade,#(lf)       E.CodigoSIF,#(lf)       E.CodBarraInterno,#(lf)       E.Status,#(lf)       E.DescrStatus,#(lf)       E.StatusLeitura,#(lf)       E.TabLinkEnt,#(lf)       E.DataSai,#(lf)       E.DataHoraEnt,#(lf)       E.Conservacao,#(lf)       E.DescrConservacao,#(lf)       E.Maturado,#(lf)       E.Endereco,#(lf)       E.DescrSetor,#(lf)       E.DtaHoraRegistro#(lf)  FROM DINV_ESTOQUE@DTVIND32 E#(lf)  LEFT JOIN DGE_SUBGRUPOPRODUTO S#(lf)    ON E.SubGrupoProd = S.SubGrupoProd#(lf)  LEFT JOIN DGE_GRUPOPRODUTO G#(lf)    ON E.GrupoProd = G.GrupoProd#(lf)  LEFT JOIN DGE_FAMILIAPRODUTO F#(lf)    ON E.FamiliaProd = F.FamiliaProd#(lf) WHERE E.Status NOT IN (3, 4, 5, 9, 13, 14, 15, 18, 19)#(lf)    AND E.SEQPRODUTO <> 96440       #(lf)GROUP BY#(lf)       E.NroEmpresa,#(lf)       E.SeqProduto,#(lf)       E.DescrProduto,#(lf)       E.Unidade,#(lf)       E.SubGrupoProd,#(lf)       S.Descricao,#(lf)       G.Descricao,#(lf)       F.DescrFamilia,#(lf)       E.SeqEmbalagem,  #(lf)       E.DtaRendimento,#(lf)       E.DtaProducao,#(lf)       E.DtaValidade,#(lf)       E.CodigoSIF,#(lf)       E.CodBarraInterno,#(lf)       E.Status,#(lf)       E.DescrStatus,#(lf)       E.StatusLeitura,#(lf)       E.TabLinkEnt,#(lf)       E.DataSai,#(lf)       E.DataHoraEnt,#(lf)       E.Conservacao,#(lf)       E.DescrConservacao,#(lf)       E.Maturado,#(lf)       E.Endereco,#(lf)       E.DescrSetor,#(lf)       E.DtaHoraRegistro      #(lf)                         #(lf)UNION ALL #(lf)#(lf)SELECT #(lf)E.NroEmpresa,#(lf)       E.SeqProduto,#(lf)       E.DescrProduto,#(lf)       E.Unidade,#(lf)       E.SubGrupoProd,#(lf)       S.Descricao        as SubGrupoProduto,#(lf)       G.Descricao        as GrupoProduto,#(lf)       F.DescrFamilia     as FamiliaProduto,#(lf)       E.SeqEmbalagem,#(lf)       SUM(E.Quantidade) AS QTD,#(lf)       SUM(E.QtdEmbalagem) AS QTDEMBALAGEM,#(lf)       SUM(E.PesoLiquido) AS PESOLIQUIDO,#(lf)       SUM(E.PesoBruto) AS PESOBRUTO,#(lf)       E.DtaRendimento,#(lf)       E.DtaProducao,#(lf)       E.DtaValidade,#(lf)       E.CodigoSIF,#(lf)       E.CodBarraInterno,#(lf)       E.Status,#(lf)       E.DescrStatus,#(lf)       E.StatusLeitura,#(lf)       E.TabLinkEnt,#(lf)       E.DataSai,#(lf)       E.DataHoraEnt,#(lf)       E.Conservacao,#(lf)       E.DescrConservacao,#(lf)       E.Maturado,#(lf)       E.Endereco,#(lf)       E.DescrSetor,#(lf)       E.DtaHoraRegistro#(lf)  FROM DINV_ESTOQUE@DTVIND72 E#(lf)  LEFT JOIN DGE_SUBGRUPOPRODUTO S#(lf)    ON E.SubGrupoProd = S.SubGrupoProd#(lf)  LEFT JOIN DGE_GRUPOPRODUTO G#(lf)    ON E.GrupoProd = G.GrupoProd#(lf)  LEFT JOIN DGE_FAMILIAPRODUTO F#(lf)    ON E.FamiliaProd = F.FamiliaProd#(lf) WHERE E.Status NOT IN (3, 4, 5, 9, 13, 14, 15, 18, 19)#(lf)    AND E.SEQPRODUTO <> 96440#(lf)GROUP BY#(lf)       E.NroEmpresa,#(lf)       E.SeqProduto,#(lf)       E.DescrProduto,#(lf)       E.Unidade,#(lf)       E.SubGrupoProd,#(lf)       S.Descricao,#(lf)       G.Descricao,#(lf)       F.DescrFamilia,#(lf)       E.SeqEmbalagem,  #(lf)       E.DtaRendimento,#(lf)       E.DtaProducao,#(lf)       E.DtaValidade,#(lf)       E.CodigoSIF,#(lf)       E.CodBarraInterno,#(lf)       E.Status,#(lf)       E.DescrStatus,#(lf)       E.StatusLeitura,#(lf)       E.TabLinkEnt,#(lf)       E.DataSai,#(lf)       E.DataHoraEnt,#(lf)       E.Conservacao,#(lf)       E.DescrConservacao,#(lf)       E.Maturado,#(lf)       E.Endereco,#(lf)       E.DescrSetor,#(lf)       E.DtaHoraRegistro                    #(lf)       #(lf)UNION ALL #(lf)#(lf)SELECT #(lf)       E.NroEmpresa,#(lf)       E.SeqProduto,#(lf)       E.DescrProduto,#(lf)       E.Unidade,#(lf)       E.SubGrupoProd,#(lf)       S.Descricao        as SubGrupoProduto,#(lf)       G.Descricao        as GrupoProduto,#(lf)       F.DescrFamilia     as FamiliaProduto,#(lf)       E.SeqEmbalagem,#(lf)       SUM(E.Quantidade) AS QTD,#(lf)       SUM(E.QtdEmbalagem) AS QTDEMBALAGEM,#(lf)       SUM(E.PesoLiquido) AS PESOLIQUIDO,#(lf)       SUM(E.PesoBruto) AS PESOBRUTO,#(lf)       E.DtaRendimento,#(lf)       E.DtaProducao,#(lf)       E.DtaValidade,#(lf)       E.CodigoSIF,#(lf)       E.CodBarraInterno,#(lf)       E.Status,#(lf)       E.DescrStatus,#(lf)       E.StatusLeitura,#(lf)       E.TabLinkEnt,#(lf)       E.DataSai,#(lf)       E.DataHoraEnt,#(lf)       E.Conservacao,#(lf)       E.DescrConservacao,#(lf)       E.Maturado,#(lf)       E.Endereco,#(lf)       E.DescrSetor,#(lf)       E.DtaHoraRegistro#(lf)  FROM DINV_ESTOQUE@DTVIND104 E#(lf)  LEFT JOIN DGE_SUBGRUPOPRODUTO S#(lf)    ON E.SubGrupoProd = S.SubGrupoProd#(lf)  LEFT JOIN DGE_GRUPOPRODUTO G#(lf)    ON E.GrupoProd = G.GrupoProd#(lf)  LEFT JOIN DGE_FAMILIAPRODUTO F#(lf)    ON E.FamiliaProd = F.FamiliaProd#(lf) WHERE E.Status NOT IN (3, 4, 5, 9, 13, 14, 15, 18, 19)#(lf)    AND E.SEQPRODUTO <> 96440#(lf)GROUP BY#(lf)       E.NroEmpresa,#(lf)       E.SeqProduto,#(lf)       E.DescrProduto,#(lf)       E.Unidade,#(lf)       E.SubGrupoProd,#(lf)       S.Descricao,#(lf)       G.Descricao,#(lf)       F.DescrFamilia,#(lf)       E.SeqEmbalagem,  #(lf)       E.DtaRendimento,#(lf)       E.DtaProducao,#(lf)       E.DtaValidade,#(lf)       E.CodigoSIF,#(lf)       E.CodBarraInterno,#(lf)       E.Status,#(lf)       E.DescrStatus,#(lf)       E.StatusLeitura,#(lf)       E.TabLinkEnt,#(lf)       E.DataSai,#(lf)       E.DataHoraEnt,#(lf)       E.Conservacao,#(lf)       E.DescrConservacao,#(lf)       E.Maturado,#(lf)       E.Endereco,#(lf)       E.DescrSetor,#(lf)       E.DtaHoraRegistro                    "]),
+				    #"Data Inserida" = Table.AddColumn(Fonte, "Data", each DateTime.Date([DTAHORAREGISTRO]), type date),
+				    #"Colunas Renomeadas" = Table.RenameColumns(#"Data Inserida",{{"Data", "DataRegistro"}})
+				in
+				    #"Colunas Renomeadas"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navegação
+

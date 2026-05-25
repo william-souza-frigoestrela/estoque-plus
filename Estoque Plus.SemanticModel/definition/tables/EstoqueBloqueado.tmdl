@@ -1,0 +1,122 @@
+table EstoqueBloqueado
+	lineageTag: 616e4ad4-c13f-4c99-95d7-f28a729ead1f
+
+	measure Bloqueado2 = CALCULATE(SUM(EstoqueBloqueado[PESOLIQUIDO]))
+		lineageTag: 6347aa21-4319-430e-907f-61e2e9c69692
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Vlr Unit' =
+			
+			IF(NOT ISBLANK([Bloqueado2]),
+			CALCULATE(AVERAGE(EstoqueBloqueado[Valor])),BLANK())
+		lineageTag: 8bdfb2bc-029a-468b-a259-e9fe2c793efe
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Valor Total' = [Bloqueado2]*[Vlr Unit]
+		lineageTag: b0818b0a-0e27-42af-8d2f-9bbbb35ae50b
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column SEQPRODUTO
+		dataType: int64
+		formatString: 0
+		lineageTag: 8311a5fe-600c-45ef-8b46-586a00ff8cc4
+		summarizeBy: none
+		sourceColumn: SEQPRODUTO
+
+		annotation SummarizationSetBy = Automatic
+
+	column Produto = EstoqueBloqueado[SEQPRODUTO] & " - "&EstoqueBloqueado[DESCRICAO]
+		lineageTag: 7e9327b4-4924-4c5e-97db-89b47f72e7c7
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column SEQEMBALAGEM
+		dataType: int64
+		formatString: 0
+		lineageTag: d774e7df-e0ed-4371-bd37-c70a983a87ca
+		summarizeBy: sum
+		sourceColumn: SEQEMBALAGEM
+
+		annotation SummarizationSetBy = Automatic
+
+	column ProdutoEmbalagem = EstoqueBloqueado[SEQPRODUTO]&" - "&EstoqueBloqueado[SEQEMBALAGEM]
+		lineageTag: 30e6b078-0fb9-425a-a088-68527d0aa852
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column Valor = RELATED(Valorizacao[VLRPRODUTO])
+		lineageTag: 1fc02162-122c-451e-895e-e7d84e6486e4
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Tipo Calculo' = RELATED(Valorizacao[TIPOCALCULO])
+		formatString: 0
+		lineageTag: 0ded65c4-c473-4599-8048-cebd206c5008
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Valor Estoque' =
+			
+			IF(EstoqueBloqueado[Tipo Calculo] = 2, CALCULATE(sum(EstoqueBloqueado[PESOLIQUIDO]) * sum(EstoqueBloqueado[Valor])),
+			CALCULATE(sum(EstoqueBloqueado[QTDEMBALAGEM]) * sum(EstoqueBloqueado[Valor])))
+		lineageTag: ffd93d38-b5a6-42ca-ac13-e83f34f9943a
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column QTDBLOQUEADA
+		dataType: double
+		lineageTag: 58b60c9d-c3a3-4646-9c39-e8b15ce7bc6f
+		summarizeBy: sum
+		sourceColumn: QTDBLOQUEADA
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column PESOBLOQUEADO
+		dataType: double
+		lineageTag: 8195cb89-3dd1-470a-a732-5db0efd19c80
+		summarizeBy: sum
+		sourceColumn: PESOBLOQUEADO
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column NROEMPRESA
+		dataType: int64
+		formatString: 0
+		lineageTag: e3fad3c1-2ab6-4c57-a0ba-b414e80d64da
+		summarizeBy: none
+		sourceColumn: NROEMPRESA
+
+		annotation SummarizationSetBy = Automatic
+
+	column _PK = EstoqueBloqueado[NROEMPRESA]&EstoqueBloqueado[SEQEMBALAGEM]
+		lineageTag: b8e60547-1b9d-4243-a5e5-c0b76b1541fe
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition EstoqueBloqueado = m
+		mode: import
+		source =
+				let
+				    Fonte = Oracle.Database("DATAVALE", [HierarchicalNavigation=true, Query="SELECT E.SEQPRODUTO,#(lf)       E.SEQEMBALAGEM,#(lf)       SUM(E.QUANTIDADE) AS QtdBloqueada,#(lf)       SUM(E.PESOLIQUIDO) AS PesoBloqueado,#(lf)       E.NROEMPRESA#(lf)  From DIN_Estoque@DTVIND02 E#(lf) Where E.Status in (7,17)#(lf) GROUP BY E.SEQPRODUTO, E.SEQEMBALAGEM, E.NROEMPRESA#(lf)#(lf)UNION#(lf)#(lf)SELECT E.SEQPRODUTO,#(lf)       E.SEQEMBALAGEM,#(lf)       SUM(E.QUANTIDADE) AS QtdBloqueada,#(lf)       SUM(E.PESOLIQUIDO) AS PesoBloqueado,#(lf)       E.NROEMPRESA#(lf)  From DIN_Estoque@DTVIND04 E#(lf) Where E.Status in (7,17)#(lf) GROUP BY E.SEQPRODUTO, E.SEQEMBALAGEM, E.NROEMPRESA#(lf)#(lf)UNION#(lf)#(lf)SELECT E.SEQPRODUTO,#(lf)       E.SEQEMBALAGEM,#(lf)       SUM(E.QUANTIDADE) AS QtdBloqueada,#(lf)       SUM(E.PESOLIQUIDO) AS PesoBloqueado,#(lf)       E.NROEMPRESA#(lf)  From DIN_Estoque@DTVIND12 E#(lf) Where E.Status in (7,17)#(lf) GROUP BY E.SEQPRODUTO, E.SEQEMBALAGEM, E.NROEMPRESA#(lf)UNION#(lf)#(lf)SELECT E.SEQPRODUTO,#(lf)       E.SEQEMBALAGEM,#(lf)       SUM(E.QUANTIDADE) AS QtdBloqueada,#(lf)       SUM(E.PESOLIQUIDO) AS PesoBloqueado,#(lf)       E.NROEMPRESA#(lf)  From DIN_Estoque@DTVIND18 E#(lf) Where E.Status in (7,17)#(lf) GROUP BY E.SEQPRODUTO, E.SEQEMBALAGEM, E.NROEMPRESA#(lf)#(lf)UNION#(lf)#(lf)SELECT E.SEQPRODUTO,#(lf)       E.SEQEMBALAGEM,#(lf)       SUM(E.QUANTIDADE) AS QtdBloqueada,#(lf)       SUM(E.PESOLIQUIDO) AS PesoBloqueado,#(lf)       E.NROEMPRESA#(lf)  From DIN_Estoque@DTVIND27 E#(lf) Where E.Status in (7,17)#(lf) GROUP BY E.SEQPRODUTO, E.SEQEMBALAGEM, E.NROEMPRESA#(lf)#(lf)UNION#(lf)#(lf)SELECT E.SEQPRODUTO,#(lf)       E.SEQEMBALAGEM,#(lf)       SUM(E.QUANTIDADE) AS QtdBloqueada,#(lf)       SUM(E.PESOLIQUIDO) AS PesoBloqueado,#(lf)       E.NROEMPRESA#(lf)  From DIN_Estoque@DTVIND32 E#(lf) Where E.Status in (7,17)#(lf) GROUP BY E.SEQPRODUTO, E.SEQEMBALAGEM, E.NROEMPRESA#(lf) #(lf)#(lf)UNION#(lf)#(lf)SELECT E.SEQPRODUTO,#(lf)       E.SEQEMBALAGEM,#(lf)       SUM(E.QUANTIDADE) AS QtdBloqueada,#(lf)       SUM(E.PESOLIQUIDO) AS PesoBloqueado,#(lf)       E.NROEMPRESA#(lf)  From DIN_Estoque@DTVIND72 E#(lf) Where E.Status in (7,17)#(lf) GROUP BY E.SEQPRODUTO, E.SEQEMBALAGEM, E.NROEMPRESA #(lf) #(lf)UNION#(lf)#(lf)SELECT E.SEQPRODUTO,#(lf)       E.SEQEMBALAGEM,#(lf)       SUM(E.QUANTIDADE) AS QtdBloqueada,#(lf)       SUM(E.PESOLIQUIDO) AS PesoBloqueado,#(lf)       E.NROEMPRESA#(lf)  From DIN_Estoque@DTVIND104 E#(lf) Where E.Status in (7,17)#(lf) GROUP BY E.SEQPRODUTO, E.SEQEMBALAGEM, E.NROEMPRESA "])
+				in
+				    Fonte
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navegação
+

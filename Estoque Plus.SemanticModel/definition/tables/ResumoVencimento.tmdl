@@ -1,0 +1,53 @@
+table ResumoVencimento
+	lineageTag: cfb6b265-cea5-4985-ab20-0dc5c43fcd01
+
+	measure 'Valor Prazo' = ```
+			
+			SWITCH(
+			    SELECTEDVALUE(ResumoVencimento[Categoria]),
+			    
+			    "Vencidos",        [EstoqueVencido],
+			    "Até 15 dias",     [DiasVencer15],
+			    "Até 60 dias",     [DiasVencer60],
+			    "Mais de 60 dias", [DiasVencer60+],
+			    
+			    BLANK()
+			)
+			
+			```
+		lineageTag: 2ba572dd-b774-4512-8429-4fa4dcd0fe74
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Categoria
+		lineageTag: f2dcfa90-9c5b-47cc-8c8e-116919cf79e8
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Categoria]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Qtde
+		lineageTag: 9e0bc2c5-a206-4144-bbf0-288c510ea0aa
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Qtde]
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition ResumoVencimento = calculated
+		mode: import
+		source =
+				
+				UNION(
+				    ROW("Categoria","Vencidos", "Qtde",[EstoqueVencido]),
+				    ROW("Categoria","Até 15 dias", "Qtde",[DiasVencer15]),
+				    ROW("Categoria","Até 30 dias", "Qtde",[DiasVencer30]),
+				    ROW("Categoria","Até 60 dias", "Qtde",[DiasVencer60]),
+				    ROW("Categoria","Mais de 60 dias", "Qtde",[DiasVencer60+])
+				)
+
+	annotation PBI_Id = ff8a0a19f6b04563ad8479db440c7627
+

@@ -1,0 +1,218 @@
+table EstoqueBloqueadoMotivo
+	lineageTag: 978ce172-4818-4006-8767-5af49257542c
+
+	column SEQESTOQUE
+		dataType: int64
+		formatString: 0
+		lineageTag: 39d81618-3c4a-452d-98ec-fa8f59bdc960
+		summarizeBy: sum
+		sourceColumn: SEQESTOQUE
+
+		annotation SummarizationSetBy = Automatic
+
+	column SEQEMBALAGEM
+		dataType: int64
+		formatString: 0
+		lineageTag: 65642142-16da-4e2e-a29c-f6a26e79d91e
+		summarizeBy: sum
+		sourceColumn: SEQEMBALAGEM
+
+		annotation SummarizationSetBy = Automatic
+
+	column SEQPRODUTO
+		dataType: int64
+		formatString: 0
+		lineageTag: 17fad9b0-ab3e-49e7-911a-3fb6e3ff9bd4
+		summarizeBy: none
+		sourceColumn: SEQPRODUTO
+
+		annotation SummarizationSetBy = Automatic
+
+	column DESCRICAO
+		dataType: string
+		lineageTag: 85eb822b-be17-4ca3-9675-5da0114a7475
+		summarizeBy: none
+		sourceColumn: DESCRICAO
+
+		annotation SummarizationSetBy = Automatic
+
+	column SUBGRUPOPROD
+		dataType: int64
+		formatString: 0
+		lineageTag: 3c556185-6cf7-4a37-b55d-bfd2d18750e2
+		summarizeBy: sum
+		sourceColumn: SUBGRUPOPROD
+
+		annotation SummarizationSetBy = Automatic
+
+	column SUBGRUPOPRODUTO
+		dataType: string
+		lineageTag: f0081ca8-5f04-4967-ac73-168dbcd5f278
+		summarizeBy: none
+		sourceColumn: SUBGRUPOPRODUTO
+
+		annotation SummarizationSetBy = Automatic
+
+	column GRUPOPROD
+		dataType: int64
+		formatString: 0
+		lineageTag: 52891a13-3629-4a53-a9a4-e3c9cb993502
+		summarizeBy: sum
+		sourceColumn: GRUPOPROD
+
+		annotation SummarizationSetBy = Automatic
+
+	column GRUPOPRODUTO
+		dataType: string
+		lineageTag: 46b54a80-7e0f-4435-bfd5-2a5695afb7ad
+		summarizeBy: none
+		sourceColumn: GRUPOPRODUTO
+
+		annotation SummarizationSetBy = Automatic
+
+	column CODBARRAINTERNO
+		dataType: string
+		lineageTag: b895fae3-eb89-442d-bef4-60e1a8eb62f1
+		summarizeBy: none
+		sourceColumn: CODBARRAINTERNO
+
+		annotation SummarizationSetBy = Automatic
+
+	column DTAPRODUCAO
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		lineageTag: e8a2db5f-cab1-41e9-be87-d1e7c03c4b80
+		summarizeBy: none
+		sourceColumn: DTAPRODUCAO
+
+		variation Variation
+			isDefault
+			relationship: 8f28ad83-d2fb-4484-864d-51cbccb390d9
+			defaultHierarchy: LocalDateTable_89e53cc0-2988-4f70-ae83-7e85ae471805.'Hierarquia de datas'
+
+		changedProperty = DataType
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column DTAVALIDADE
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		lineageTag: eb73e896-43c4-4e87-b375-3c3710c4a003
+		summarizeBy: none
+		sourceColumn: DTAVALIDADE
+
+		variation Variation
+			isDefault
+			relationship: 30d1668d-346f-4778-9266-1c09dd2e0e6c
+			defaultHierarchy: LocalDateTable_b03c2df5-2eea-443a-93f2-14d71b7c3eef.'Hierarquia de datas'
+
+		changedProperty = DataType
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column QUANTIDADE
+		dataType: double
+		lineageTag: c44f3bba-857f-4956-ba3f-c76dff52354f
+		summarizeBy: sum
+		sourceColumn: QUANTIDADE
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column QTDEMBALAGEM
+		dataType: double
+		lineageTag: 0869e076-55ba-472d-8123-b2e9eefe02be
+		summarizeBy: sum
+		sourceColumn: QTDEMBALAGEM
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column PESOLIQUIDO
+		dataType: double
+		lineageTag: f3d04113-4c11-44dc-bbeb-c93dcef2a683
+		summarizeBy: sum
+		sourceColumn: PESOLIQUIDO
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column MAXIMASEQOCO
+		dataType: int64
+		formatString: 0
+		lineageTag: c049701c-77fa-4d2b-9227-60976f16710e
+		summarizeBy: sum
+		sourceColumn: MAXIMASEQOCO
+
+		annotation SummarizationSetBy = Automatic
+
+	column MOTIVO
+		dataType: string
+		lineageTag: 4f105f95-68cc-4759-8fd1-dd053956728c
+		summarizeBy: none
+		sourceColumn: MOTIVO
+
+		annotation SummarizationSetBy = Automatic
+
+	column CODUSUARIO
+		dataType: string
+		lineageTag: 0ea83dae-558f-4ba2-ab8c-3388a61e7c2c
+		summarizeBy: none
+		sourceColumn: CODUSUARIO
+
+		annotation SummarizationSetBy = Automatic
+
+	column USUÁRIO
+		dataType: string
+		lineageTag: a57c59e7-9d8d-4875-8a3e-768d4c966439
+		summarizeBy: none
+		sourceColumn: USUÁRIO
+
+		annotation SummarizationSetBy = Automatic
+
+	column GRUPO
+		dataType: string
+		lineageTag: 843a2027-73ea-48df-9ecc-cc8927bd5e32
+		summarizeBy: none
+		sourceColumn: GRUPO
+
+		annotation SummarizationSetBy = Automatic
+
+	column NROEMPRESA
+		dataType: string
+		lineageTag: f141d899-b34b-4b4f-b01b-4ffd40b52757
+		summarizeBy: none
+		sourceColumn: NROEMPRESA
+
+		annotation SummarizationSetBy = Automatic
+
+	column _PK = EstoqueBloqueadoMotivo[NROEMPRESA]&EstoqueBloqueadoMotivo[SEQEMBALAGEM]
+		lineageTag: 8981b9e1-e2a3-4677-87ae-bbd06403152a
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition EstoqueBloqueadoMotivo = m
+		mode: import
+		source =
+				let
+				    Fonte = Table.Combine({DimBloqueadoEstrela, DimBloquedoTupa, DimBloqueadoSLG}),
+				    RemoverDuplicados = Table.Distinct(Fonte, {"CODBARRAINTERNO"})
+				in
+				    RemoverDuplicados
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

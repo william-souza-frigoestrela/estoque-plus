@@ -1,0 +1,70 @@
+table DimEmpresa
+	lineageTag: 4fef1ced-701b-4bf8-81ec-fc311c20cd2f
+
+	measure 'Qtde Bloqueados' = ```
+			
+			VAR EmpresaSelecionada = SELECTEDVALUE(DimEmpresa[NREmpresa])
+			RETURN
+			SWITCH(
+			    EmpresaSelecionada,
+			    4, COUNTROWS(BloqueadoTupa),
+			    2, COUNTROWS(BloqueadoEstrela),
+			    104, COUNTROWS(BloqueadoSaoLuiz)
+			)
+			
+			```
+		formatString: 0
+		lineageTag: 7caf7a49-d910-4212-99aa-3c9589b16bb6
+
+	measure 'Motivo do Bloqueio' = ```
+			
+			VAR Emp = SELECTEDVALUE ( EstoqueBloqueado[NROEMPRESA] )
+			RETURN
+			SWITCH (
+			    Emp,
+			    4, SELECTEDVALUE ( BloqueadoTupa[MOTIVO] ),
+			    2, SELECTEDVALUE ( BloqueadoEstrela[MOTIVO] ),
+			    104, SELECTEDVALUE ( BloqueadoSaoLuiz[MOTIVO] )
+			)
+			
+			```
+		lineageTag: 395cff2e-a04a-4c8c-96ba-8ba1f4755428
+
+	column Origem
+		dataType: string
+		lineageTag: 48cfe62d-8801-473e-9c28-843c967f0e48
+		summarizeBy: none
+		sourceColumn: Origem
+
+		annotation SummarizationSetBy = Automatic
+
+	column NREMPRESA
+		dataType: int64
+		formatString: 0
+		lineageTag: e1c9efe5-23b3-441c-807a-6def5b816839
+		summarizeBy: sum
+		sourceColumn: NREMPRESA
+
+		annotation SummarizationSetBy = Automatic
+
+	column Empresa
+		dataType: string
+		lineageTag: a74f0d8d-bdfc-4f46-a56d-dc0efdf75eb7
+		summarizeBy: none
+		sourceColumn: Empresa
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DimEmpresa = m
+		mode: import
+		source =
+				let
+				    Fonte = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i45WCgkNcFTSUTIB4pDSgsOLlWJ1opVcg0OCXH1A4kZA7FpcUpSak6gAlgr2cQcKGRqANAQfXpyv4FOaWaUUGwsA", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [Origem = _t, NREMPRESA = _t, Empresa = _t]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(Fonte,{{"Origem", type text}, {"NREMPRESA", Int64.Type}, {"Empresa", type text}})
+				in
+				    #"Tipo Alterado"
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

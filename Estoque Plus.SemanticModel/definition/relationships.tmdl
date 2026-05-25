@@ -1,0 +1,279 @@
+relationship 81ca8680-c259-48a0-8566-ff70b838486b
+	joinOnDateBehavior: datePartOnly
+	fromColumn: EntradaDesossa.DATAENTDESOSSA
+	toColumn: LocalDateTable_8c720913-2664-47e4-ab7d-6cfc8d1ce491.Date
+
+relationship 40ff247d-ec97-4fc3-99a4-93cd9cdaeb5f
+	joinOnDateBehavior: datePartOnly
+	fromColumn: ReservaEstoque.DTAPEDIDO
+	toColumn: LocalDateTable_8b783ec5-6c21-4388-b79c-8bf10f5db2af.Date
+
+relationship 618f6ae5-56e9-4f05-959a-06c1ce8a1112
+	joinOnDateBehavior: datePartOnly
+	fromColumn: ReservaEstoque.DTAEMBARQUE
+	toColumn: LocalDateTable_079c0ce0-95b5-49f6-832c-633833bf752a.Date
+
+relationship 9ef438aa-2247-028e-5d97-b2ca6aa2b649
+	crossFilteringBehavior: bothDirections
+	toCardinality: many
+	fromColumn: Estoque.pk
+	toColumn: ReservaEstoque.Pk
+
+relationship 02b5d04d-cb53-4ae9-9715-5cc26abcd0df
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Valorizacao.DTAULTVENDA
+	toColumn: LocalDateTable_8c397367-af4e-4720-b5f3-2bca285a1460.Date
+
+relationship 4ce72b0a-7b2b-4357-adb3-2d39310cded1
+	joinOnDateBehavior: datePartOnly
+	fromColumn: PedidoADM.DTAPEDIDO
+	toColumn: LocalDateTable_2ac5789a-f8a0-420f-b644-5583d7e020a1.Date
+
+relationship 5c6e69eb-cd26-48ea-8e3f-00181268f01d
+	joinOnDateBehavior: datePartOnly
+	fromColumn: PedidoADM.DTAEMBARQUE
+	toColumn: LocalDateTable_d6bda780-e0ef-4ac6-9359-93c73c497fb2.Date
+
+relationship 6d813047-ea15-4c36-ad56-6b17b197eaf5
+	joinOnDateBehavior: datePartOnly
+	fromColumn: PedidoADM.DTAINCLUSAO
+	toColumn: LocalDateTable_3ab1d016-1112-4b58-b1e4-98d268956726.Date
+
+relationship f4ff95c6-ff51-43e3-ae11-17164c8559ed
+	joinOnDateBehavior: datePartOnly
+	fromColumn: PedidoADM.DTAMINPRODUCAO
+	toColumn: LocalDateTable_28e2becb-86b0-497b-a99b-5bfdcfc96bff.Date
+
+relationship 4d556c32-a736-43df-8ff9-b7047648d6a7
+	joinOnDateBehavior: datePartOnly
+	fromColumn: PedidoADM.DTAMAXPRODUCAO
+	toColumn: LocalDateTable_364c2cae-f6ce-443f-927e-ec21424e94f4.Date
+
+relationship 8831b0ee-d676-66ba-6e14-0ec80768f8a4
+	crossFilteringBehavior: bothDirections
+	fromCardinality: one
+	fromColumn: ReservaEstoque.PKPedido
+	toColumn: PedidoADM.PKPedido
+
+relationship 8f28ad83-d2fb-4484-864d-51cbccb390d9
+	joinOnDateBehavior: datePartOnly
+	fromColumn: EstoqueBloqueadoMotivo.DTAPRODUCAO
+	toColumn: LocalDateTable_89e53cc0-2988-4f70-ae83-7e85ae471805.Date
+
+relationship 30d1668d-346f-4778-9266-1c09dd2e0e6c
+	joinOnDateBehavior: datePartOnly
+	fromColumn: EstoqueBloqueadoMotivo.DTAVALIDADE
+	toColumn: LocalDateTable_b03c2df5-2eea-443a-93f2-14d71b7c3eef.Date
+
+relationship eef187cf-219b-aa27-ac99-05993e203a4b
+	crossFilteringBehavior: bothDirections
+	fromColumn: EstoqueBloqueadoMotivo._PK
+	toColumn: EstoqueBloqueado._PK
+
+relationship a6a03ab6-8590-4a05-8955-8d35bcc0c951
+	joinOnDateBehavior: datePartOnly
+	fromColumn: DGEVPB_CADASTROPRODUTO.DTAINCLUSAO
+	toColumn: LocalDateTable_9e396cc5-fa00-46e1-b14c-c904156b424a.Date
+
+relationship 37762bdf-aff7-1d29-c024-74d1835e10de
+	fromColumn: Estoque.NROEMPRESA
+	toColumn: DGE_EMPRESAMATRIZ.FILIAL
+
+relationship 394b3d90-ebee-951d-22ec-81e765427275
+	fromColumn: Estoque.SEQPRODUTO
+	toColumn: DGEVPB_CADASTROPRODUTO.SEQPRODUTO
+
+relationship b3d8b277-1ec3-5fb4-4a96-42094ef57db5
+	fromColumn: EstoqueBloqueado.NROEMPRESA
+	toColumn: DGE_EMPRESAMATRIZ.FILIAL
+
+relationship 44641130-cb78-df06-ad0d-0f9fdcc02fc7
+	fromColumn: EstoqueBloqueado.SEQPRODUTO
+	toColumn: DGEVPB_CADASTROPRODUTO.SEQPRODUTO
+
+relationship a24d3796-a636-205a-6876-ffc6f559d33d
+	crossFilteringBehavior: bothDirections
+	toCardinality: many
+	fromColumn: Estoque.SEQPRODUTO
+	toColumn: EstoqueBloqueadoMotivo.SEQPRODUTO
+
+relationship 56711ad4-63e4-4e4d-84ec-721c7dd038b6
+	joinOnDateBehavior: datePartOnly
+	fromColumn: BD_CPV_IMP.DATA
+	toColumn: LocalDateTable_a7c1916e-e2ec-4766-9ad0-815c9901f1c1.Date
+
+relationship 796473bb-2b3a-401c-8271-8285c5921161
+	joinOnDateBehavior: datePartOnly
+	fromColumn: ValorizacaoFinal.DTAULTVENDA
+	toColumn: LocalDateTable_176592a6-6d3d-4514-898c-377135addcf6.Date
+
+relationship 8b7e3e29-a2c1-5a69-9ca8-464d20891e95
+	crossFilteringBehavior: bothDirections
+	toCardinality: many
+	fromColumn: Estoque.SEQPRODUTO
+	toColumn: ValorizacaoFinal.SEQPRODUTO
+
+relationship 82649e3d-4d35-398d-50f4-9290e6d88000
+	fromColumn: ValorizacaoFinal.SEQPRODUTO
+	toColumn: DGEVPB_CADASTROPRODUTO.SEQPRODUTO
+
+relationship e846b4b5-35bc-4003-bcab-bfe979a244b5
+	joinOnDateBehavior: datePartOnly
+	fromColumn: CALENDARIO.Data
+	toColumn: LocalDateTable_58023958-3ebf-441f-be3e-6382db9a811a.Date
+
+relationship e98661ff-5615-d71f-7cfb-cb81757d9ff0
+	fromColumn: DEMOSTRATIVOVENDAS.DTAEMISSAO
+	toColumn: CALENDARIO.Data
+
+relationship dff4d6f5-8753-c92d-7d9a-ee65cc043148
+	fromColumn: DEMOSTRATIVOVENDAS.SEQPRODUTO
+	toColumn: DGEVPB_CADASTROPRODUTO.SEQPRODUTO
+
+relationship e3beb294-164f-f267-30a4-1a7ce41c7c4b
+	fromColumn: DEMOSTRATIVOVENDAS._NROEMPRESA
+	toColumn: DGE_EMPRESAMATRIZ.FILIAL
+
+relationship a349cd14-58f1-4c1d-89f8-f18ecdda996d
+	joinOnDateBehavior: datePartOnly
+	fromColumn: FERIADOS.Data
+	toColumn: LocalDateTable_308b914d-4a20-42c1-8f0d-864cade19ebf.Date
+
+relationship b24bdcdb-98f4-60b1-7332-270dcdbe6483
+	fromColumn: FERIADOS.NREMPRESA
+	toColumn: DGE_EMPRESAMATRIZ.FILIAL
+
+relationship 5d3d8afe-174b-4335-bcea-f3341c5f5fe4
+	joinOnDateBehavior: datePartOnly
+	fromColumn: DGEVPB_CADASTROCOMPLETOCLIENTE.DTAATIVACAO
+	toColumn: LocalDateTable_f084e733-44a7-4322-9437-b62222d97a48.Date
+
+relationship 49cdeab9-dd58-ad09-3a70-68d37b567def
+	crossFilteringBehavior: bothDirections
+	fromCardinality: one
+	fromColumn: DGEVPB_CADASTROCOMPLETOCLIENTE.SEQPESSOA
+	toColumn: FPBI_CADASTROCLIENTEEXPORTACAO.SEQPESSOA
+
+relationship 836e8e24-be14-2752-6746-0a99dfa6f997
+	crossFilteringBehavior: bothDirections
+	fromCardinality: one
+	fromColumn: FPBI_PESSOA.SEQPESSOA
+	toColumn: DGEVPB_CADASTROCOMPLETOCLIENTE.SEQPESSOA
+
+relationship 51dcf6b8-a711-4982-8fd6-6a4fcf40e211
+	joinOnDateBehavior: datePartOnly
+	fromColumn: DGE_CLIENTE.DTAALTERACAO
+	toColumn: LocalDateTable_3edbf073-72aa-4b86-b2a9-df515d15ee61.Date
+
+relationship fe3c38e0-76c0-c1be-9f05-69f5858b59d7
+	fromColumn: DEMOSTRATIVOVENDAS.SEQCLIENTE
+	toColumn: DGE_CLIENTE.SEQPESSOA
+
+relationship 33b03f1c-1d11-aa25-71ac-c8035ea5fa55
+	crossFilteringBehavior: bothDirections
+	fromCardinality: one
+	fromColumn: DGE_CLIENTE.SEQPESSOA
+	toColumn: DGEVPB_CADASTROCOMPLETOCLIENTE.SEQPESSOA
+
+relationship c2f058c2-554e-1485-0d3a-6dff22dd9faa
+	crossFilteringBehavior: bothDirections
+	toCardinality: many
+	fromColumn: DEMOSTRATIVOVENDAS._NROEMPRESA
+	toColumn: Estoque.NROEMPRESA
+
+relationship d5c18664-f93b-286d-35ba-47b430739ec9
+	fromColumn: DGEVPB_CADASTROPRODUTO.SUBGRUPOPRODUTO
+	toColumn: Dim_Subgrupo_Status.SUBGRUPO
+
+relationship AutoDetected_384937a0-86c6-4f22-b23f-7a38f960bc9c
+	fromColumn: DCUVQ_COMPARATIVOCUSTOSVENDAS.SEQPRODUTO
+	toColumn: DGEVPB_CADASTROPRODUTO.SEQPRODUTO
+
+relationship c1b72859-fb73-a6ee-0333-a5841eb16815
+	fromColumn: DCUVQ_COMPARATIVOCUSTOSVENDAS.NROEMPRESA
+	toColumn: DGE_EMPRESAMATRIZ.FILIAL
+
+relationship 388a7b16-25a4-ed57-d4a0-fa1c5bdc32ac
+	fromColumn: DCUVQ_COMPARATIVOCUSTOSVENDAS.DTAEMISSAO
+	toColumn: CALENDARIO.Data
+
+relationship acd904da-fc0b-5137-e8c0-df0ed699348a
+	crossFilteringBehavior: bothDirections
+	fromCardinality: one
+	fromColumn: DGE_EMPRESAMATRIZ.FILIAL
+	toColumn: Dim_Empresa_Agrupada.Empresa
+
+relationship 86e21057-362e-48ae-8448-09a0e58b038f
+	joinOnDateBehavior: datePartOnly
+	fromColumn: '_Hora de Atualização'.'Ultima Atulização'
+	toColumn: LocalDateTable_2e1d6b0c-821d-4bf9-a6f9-0f3b60a9e811.Date
+
+relationship cb28df1b-6ef5-4199-8700-c5c18a08542e
+	joinOnDateBehavior: datePartOnly
+	fromColumn: DCEVMPB_ESTOQUEATUAL.DTAULTIMASAIDA
+	toColumn: LocalDateTable_7196b750-6a7c-45a8-a9d9-7ed3509c726c.Date
+
+relationship 3b434ec4-096a-4b78-a748-9e2c98a2f0b7
+	joinOnDateBehavior: datePartOnly
+	fromColumn: DCEVMPB_ESTOQUEATUAL.ULTATUALIZACAO
+	toColumn: LocalDateTable_7c19e312-a0f8-4242-853d-fa9fdbd8a3ec.Date
+
+relationship ec0c3402-63cc-cbd2-a29e-3ec989dfeb19
+	fromColumn: DCEVMPB_ESTOQUEATUAL.SEQPRODUTO
+	toColumn: DGEVPB_CADASTROPRODUTO.SEQPRODUTO
+
+relationship de6f8445-eee3-ebb7-92d3-595a9523fafc
+	fromColumn: DCEVMPB_ESTOQUEATUAL.NROEMPRESA
+	toColumn: DGE_EMPRESAMATRIZ.FILIAL
+
+relationship fe7a0236-6771-e363-d0bb-86b66a478822
+	fromColumn: DCEVMPB_ESTOQUEATUAL.DTAULTIMACOMPRA
+	toColumn: CALENDARIO.Data
+
+relationship d3566ed7-e50d-6b42-f565-1706913775c4
+	crossFilteringBehavior: bothDirections
+	toCardinality: many
+	fromColumn: Valorizacao.SEQPRODUTO
+	toColumn: EstoqueBloqueadoMotivo.SEQPRODUTO
+
+relationship 61931ff7-25ea-4453-a4f2-6df098e161cb
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Estoque.DATAHORAENT
+	toColumn: LocalDateTable_de4c1885-4936-4b04-a138-39837e1660cf.Date
+
+relationship 6b3aa63c-8444-4bff-a145-dc6268846113
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Estoque.DataRegistro
+	toColumn: LocalDateTable_533d27cb-bcee-4e0c-9331-18b7efa7c4ab.Date
+
+relationship 08cdac59-5d62-48c8-bc53-70a64c220132
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Estoque.DATASAI
+	toColumn: LocalDateTable_768235c1-8b9d-4d1e-a18f-e204f54c34d3.Date
+
+relationship dd18c2d9-d072-4ccc-900f-db55568fdd20
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Estoque.DTAHORAREGISTRO
+	toColumn: LocalDateTable_837ceb38-48f4-42df-a8b5-4222e4efce0b.Date
+
+relationship ea996d91-6156-4224-bfb6-b64b2aba3a3f
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Estoque.DTAPRODUCAO
+	toColumn: LocalDateTable_da2b8e1e-82c9-4472-a71d-b43b8cf08cc8.Date
+
+relationship 258a8fb7-3ea1-4415-b201-1833bce163b0
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Estoque.DTARENDIMENTO
+	toColumn: LocalDateTable_3c6e1f7a-55de-415e-8dae-d3c3a3e20486.Date
+
+relationship 549414a4-2ac0-4a66-851d-82be09086f4a
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Estoque.DTAVALIDADE
+	toColumn: LocalDateTable_37175e5f-c9a4-4da8-b05a-4520539eb9d1.Date
+
+relationship 7553567a-af67-5e6e-3bb6-adb0df495445
+	crossFilteringBehavior: bothDirections
+	fromCardinality: one
+	fromColumn: DGEVPB_CADASTROPRODUTO.SEQPRODUTO
+	toColumn: EXCEL_CLASS_PROD.SEQPRODUTO
+

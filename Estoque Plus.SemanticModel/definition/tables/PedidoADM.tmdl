@@ -1,0 +1,337 @@
+table PedidoADM
+	lineageTag: 82811cc2-a905-452f-88ee-9e0b0fbfd9cb
+
+	column SEQPEDIDO
+		dataType: int64
+		formatString: 0
+		lineageTag: 7f165b15-197d-46e0-b095-e8a1efd71ccd
+		summarizeBy: sum
+		sourceColumn: SEQPEDIDO
+
+		annotation SummarizationSetBy = Automatic
+
+	column NROPEDIDO
+		dataType: int64
+		formatString: 0
+		lineageTag: a038c3b2-9096-4c3f-97c5-04e8f054913e
+		summarizeBy: sum
+		sourceColumn: NROPEDIDO
+
+		annotation SummarizationSetBy = Automatic
+
+	column NROPLANTA
+		dataType: int64
+		formatString: 0
+		lineageTag: 91d8ab41-e292-4e99-9cb3-95ea9514530a
+		summarizeBy: sum
+		sourceColumn: NROPLANTA
+
+		annotation SummarizationSetBy = Automatic
+
+	column SEQCLIENTE
+		dataType: int64
+		formatString: 0
+		lineageTag: d5179e8e-cdf5-4014-b673-e12472f32807
+		summarizeBy: sum
+		sourceColumn: SEQCLIENTE
+
+		annotation SummarizationSetBy = Automatic
+
+	column SEQVENDEDOR
+		dataType: int64
+		formatString: 0
+		lineageTag: baf712f4-6531-458c-9598-8da4821cb41b
+		summarizeBy: sum
+		sourceColumn: SEQVENDEDOR
+
+		annotation SummarizationSetBy = Automatic
+
+	column DTAPEDIDO
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: d15ba71d-34c5-4a9c-8082-5674a8fbaa2e
+		summarizeBy: none
+		sourceColumn: DTAPEDIDO
+
+		variation Variation
+			isDefault
+			relationship: 4ce72b0a-7b2b-4357-adb3-2d39310cded1
+			defaultHierarchy: LocalDateTable_2ac5789a-f8a0-420f-b644-5583d7e020a1.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+	column DTAEMBARQUE
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: f30afe4e-75de-4230-9bf7-5f04d5024894
+		summarizeBy: none
+		sourceColumn: DTAEMBARQUE
+
+		variation Variation
+			isDefault
+			relationship: 5c6e69eb-cd26-48ea-8e3f-00181268f01d
+			defaultHierarchy: LocalDateTable_d6bda780-e0ef-4ac6-9359-93c73c497fb2.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+	column DTAINCLUSAO
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 3c2e3f84-ad0f-4c01-a380-9547409a2cb3
+		summarizeBy: none
+		sourceColumn: DTAINCLUSAO
+
+		variation Variation
+			isDefault
+			relationship: 6d813047-ea15-4c36-ad56-6b17b197eaf5
+			defaultHierarchy: LocalDateTable_3ab1d016-1112-4b58-b1e4-98d268956726.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+	column SEQPEDIDOITEM
+		dataType: int64
+		formatString: 0
+		lineageTag: 3721a304-8f11-48bc-b342-ec417dbca47a
+		summarizeBy: sum
+		sourceColumn: SEQPEDIDOITEM
+
+		annotation SummarizationSetBy = Automatic
+
+	column SEQPRODUTO
+		dataType: int64
+		formatString: 0
+		lineageTag: 25d10284-bad5-4851-9ca0-40c8c32fc11f
+		summarizeBy: sum
+		sourceColumn: SEQPRODUTO
+
+		annotation SummarizationSetBy = Automatic
+
+	column SEQEMBALAGEM
+		dataType: int64
+		formatString: 0
+		lineageTag: da7ba185-4f50-4dbb-ad98-a4f4622950a6
+		summarizeBy: sum
+		sourceColumn: SEQEMBALAGEM
+
+		annotation SummarizationSetBy = Automatic
+
+	column TIPONATCOMPRAVENDA
+		dataType: int64
+		formatString: 0
+		lineageTag: 02b86a5e-b36c-48e0-88e1-c18b8047beec
+		summarizeBy: sum
+		sourceColumn: TIPONATCOMPRAVENDA
+
+		annotation SummarizationSetBy = Automatic
+
+	column QTDPEDIDA
+		dataType: double
+		lineageTag: 20285e78-52c5-420f-869e-2cf8a56454a5
+		summarizeBy: sum
+		sourceColumn: QTDPEDIDA
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column PESOPEDIDO
+		dataType: double
+		lineageTag: 081036e2-4491-41bb-8401-462e56ab5332
+		summarizeBy: sum
+		sourceColumn: PESOPEDIDO
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column VLRUNITARIO
+		dataType: double
+		lineageTag: e3ef9e6d-935b-426e-adf7-1f2b065e47c3
+		summarizeBy: sum
+		sourceColumn: VLRUNITARIO
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column PESOMEDIO
+		dataType: double
+		lineageTag: 8e5bc778-ef24-4c80-91f3-975542be793c
+		summarizeBy: sum
+		sourceColumn: PESOMEDIO
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column PESOMEDIOCADASTRO
+		dataType: double
+		lineageTag: 50d374a3-c57d-4c85-bef3-150fd583e7b6
+		summarizeBy: sum
+		sourceColumn: PESOMEDIOCADASTRO
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column TIPOCALCPRODUTO
+		dataType: int64
+		formatString: 0
+		lineageTag: 3523095a-53fd-4437-8095-cbfc45f51f50
+		summarizeBy: sum
+		sourceColumn: TIPOCALCPRODUTO
+
+		annotation SummarizationSetBy = Automatic
+
+	column TIPOEXPEDICAO
+		dataType: int64
+		formatString: 0
+		lineageTag: 01308da4-4d0e-4157-8757-de2f4872556a
+		summarizeBy: sum
+		sourceColumn: TIPOEXPEDICAO
+
+		annotation SummarizationSetBy = Automatic
+
+	column UNIDADE
+		dataType: string
+		lineageTag: 65c9c777-036e-4d3c-9de8-b9ad15f1773a
+		summarizeBy: none
+		sourceColumn: UNIDADE
+
+		annotation SummarizationSetBy = Automatic
+
+	column STATUS
+		dataType: string
+		lineageTag: dfd45e92-84e3-47e8-9ac9-27870dd1d99e
+		summarizeBy: none
+		sourceColumn: STATUS
+
+		annotation SummarizationSetBy = Automatic
+
+	column SEQGRUPOVENDA
+		dataType: int64
+		formatString: 0
+		lineageTag: 8cd47af0-8b35-41d0-a77e-5f1fc5c86ca6
+		summarizeBy: sum
+		sourceColumn: SEQGRUPOVENDA
+
+		annotation SummarizationSetBy = Automatic
+
+	column GRUPOPROD
+		dataType: int64
+		formatString: 0
+		lineageTag: eee1e00a-397c-44b2-aa15-3513a2c27842
+		summarizeBy: sum
+		sourceColumn: GRUPOPROD
+
+		annotation SummarizationSetBy = Automatic
+
+	column SUBGRUPOPROD
+		dataType: int64
+		formatString: 0
+		lineageTag: d7a2496d-84be-478d-b4da-b7669936f2d9
+		summarizeBy: sum
+		sourceColumn: SUBGRUPOPROD
+
+		annotation SummarizationSetBy = Automatic
+
+	column TIPOCOMPRAVENDA
+		dataType: int64
+		formatString: 0
+		lineageTag: 1ebf754f-b755-468c-a5e2-8cd77bdddf43
+		summarizeBy: sum
+		sourceColumn: TIPOCOMPRAVENDA
+
+		annotation SummarizationSetBy = Automatic
+
+	column NROCARGA
+		dataType: int64
+		formatString: 0
+		lineageTag: 268ce7e1-d3ab-4795-9dd3-7920e1b7d12f
+		summarizeBy: sum
+		sourceColumn: NROCARGA
+
+		annotation SummarizationSetBy = Automatic
+
+	column ORIGEM
+		dataType: string
+		lineageTag: fddc084d-90dc-425f-b5a1-142b08ac8d76
+		summarizeBy: none
+		sourceColumn: ORIGEM
+
+		annotation SummarizationSetBy = Automatic
+
+	column MENSAGEM
+		dataType: string
+		lineageTag: a1f92d72-754b-4146-ae16-5327a8cb87b1
+		summarizeBy: none
+		sourceColumn: MENSAGEM
+
+		annotation SummarizationSetBy = Automatic
+
+	column VLRUNITCOMISSAO
+		dataType: double
+		lineageTag: d8a3b464-d1d0-4df5-bb75-d8ede94cc706
+		summarizeBy: sum
+		sourceColumn: VLRUNITCOMISSAO
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column PERCCOMISSAO
+		dataType: double
+		lineageTag: 5cce6efc-08d0-4c36-b8ed-6217561230ee
+		summarizeBy: sum
+		sourceColumn: PERCCOMISSAO
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column DTAMINPRODUCAO
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 85e66fda-89f9-44cf-a8d3-3b2a8c5d66fc
+		summarizeBy: none
+		sourceColumn: DTAMINPRODUCAO
+
+		variation Variation
+			isDefault
+			relationship: f4ff95c6-ff51-43e3-ae11-17164c8559ed
+			defaultHierarchy: LocalDateTable_28e2becb-86b0-497b-a99b-5bfdcfc96bff.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+	column DTAMAXPRODUCAO
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: c1dbbedd-3d7c-46da-8055-4867ad055e3d
+		summarizeBy: none
+		sourceColumn: DTAMAXPRODUCAO
+
+		variation Variation
+			isDefault
+			relationship: 4d556c32-a736-43df-8ff9-b7047648d6a7
+			defaultHierarchy: LocalDateTable_364c2cae-f6ce-443f-927e-ec21424e94f4.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+	column PKPedido = PedidoADM[NROPEDIDO]&"-"&PedidoADM[SEQPRODUTO]
+		lineageTag: 507339ad-ca9d-46a7-a43d-b9e66848ecba
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition PedidoADM = m
+		mode: import
+		source =
+				let
+				    Fonte = Oracle.Database("DATAVALE", [HierarchicalNavigation=true, Query="SELECT pv.SeqPedido,#(lf)       pv.NroPedido,#(lf)       pv.NroPlanta,#(lf)       pv.SeqCliente,#(lf)       pif.SeqVendedor,#(lf)       pv.DtaPedido,#(lf)       pv.DtaEmbarque,#(lf)       pv.DtaInclusao,#(lf)       pi.SeqPedidoItem,#(lf)       pi.SeqProduto,#(lf)       pi.SeqEmbalagem,#(lf)       pv.TipoNatCompraVenda,#(lf)       pi.QtdPedida,#(lf)       pi.PesoPedido,#(lf)       pi.VlrUnitario,#(lf)       DECODE(pi.SeqProdutoKit,#(lf)              NULL,#(lf)              pi.PesoMedio,#(lf)              DPKG_VENDAS.DCVF_PesoMedio(pi.SeqProduto, pi.SeqEmbalagem) /** pi.QtdPedida*/) AS PesoMedio,#(lf)       DPKG_VENDAS.DCVF_PesoMedio(pi.SeqProduto, pi.SeqEmbalagem) AS PesoMedioCadastro,#(lf)       pi.TipoCalcProduto,#(lf)       pe.TipoExpedicao,#(lf)       pe.Unidade,#(lf)       DECODE(pv.StatusCarreg,#(lf)              1,#(lf)              'Digitado',#(lf)              2,#(lf)              'Em Critica',#(lf)              3,#(lf)              'Aprovado',#(lf)              4,#(lf)              'Em Expedic?o',#(lf)              5,#(lf)              'Expedic?o Encerrada',#(lf)              6,#(lf)              'Nota Fiscal Gerada',#(lf)              7,#(lf)              'Fechamento Efetuado',#(lf)              '[Verificar]') AS Status,#(lf)       pr.SeqGrupoVenda,#(lf)       pr.GrupoProd,#(lf)       pr.SubGrupoProd,#(lf)       pif.TipoCompraVenda,#(lf)       pv.NroCarga,#(lf)       'PEDIDO' AS Origem,#(lf)       pm.Mensagem, -- Rodolfo 15/03/2023#(lf)       pi.VlrUnitComissao, -- Rodolfo 15/03/2023#(lf)       pi.PercComissao, -- Rodolfo 15/03/2023,#(lf)       pi.dtaminproducao, --Bruno 05/07#(lf)       pi.dtamaxproducao -- Bruno 05/07#(lf)  FROM DCV_PEDIDO             pv,#(lf)       DCV_PEDIDOINFADICIONAL pif,#(lf)       DCV_PEDIDOITEM         pi,#(lf)       DGE_PRODUTOEMBALAGEM   pe,#(lf)       DGE_PRODUTO            pr,#(lf)       DCV_PEDIDOMSG          pm -- Rodolfo 15/03/2023#(lf) WHERE pif.SeqPedido = pv.SeqPedido#(lf)   AND pi.SeqPedidoInfAdicional = pif.SeqPedidoInfAdicional#(lf)   AND pe.SeqProduto =#(lf)       DECODE(pi.SeqProdutoKit, NULL, pi.SeqProduto, pi.SeqProdutoKit)#(lf)   AND pe.SeqEmbalagem = pi.SeqEmbalagem#(lf)   AND pr.SeqProduto = pi.SeqProduto#(lf)   AND pm.Seqpedido(+) = pv.Seqpedido -- Rodolfo 15/03/2023#(lf)   AND pv.TipoNota = 'S'#(lf)   AND pv.NroPlanta IN (2)#(lf)   AND pv.StatusPedido NOT IN (9)#(lf)   --AND pv.TipoNatCompraVenda IN (1, 3, 4)#(lf)   AND pr.GrupoProd IN (1, 2, 3, 79, 80, 89)#(lf)   And pv.dtaembarque BETWEEN TRUNC(SYSDATE) AND TRUNC(SYSDATE)+4#(lf)"])
+				in
+				    Fonte
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navegação
+

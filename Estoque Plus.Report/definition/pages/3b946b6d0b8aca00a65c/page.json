@@ -1,0 +1,146 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
+  "name": "3b946b6d0b8aca00a65c",
+  "displayName": "Duplicata de 03 - ANALISE FATURAMENTO",
+  "displayOption": "ActualSize",
+  "height": 1250,
+  "width": 1280,
+  "objects": {
+    "outspacePane": [
+      {
+        "properties": {
+          "width": {
+            "expr": {
+              "Literal": {
+                "Value": "314L"
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  "visibility": "HiddenInViewMode",
+  "visualInteractions": [
+    {
+      "source": "6acaa594601bed8a4c6d",
+      "target": "0a2482715e8eb10d08da",
+      "type": "DataFilter"
+    },
+    {
+      "source": "ef5f96b050a04cb5d316",
+      "target": "0a2482715e8eb10d08da",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ef5f96b050a04cb5d316",
+      "target": "95945caec9173377d0e7",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ef5f96b050a04cb5d316",
+      "target": "b5644ab406710665e57d",
+      "type": "NoFilter"
+    },
+    {
+      "source": "68ab9bd6bb8498d02477",
+      "target": "95945caec9173377d0e7",
+      "type": "NoFilter"
+    },
+    {
+      "source": "68ab9bd6bb8498d02477",
+      "target": "b5644ab406710665e57d",
+      "type": "NoFilter"
+    },
+    {
+      "source": "3f4604bfb4293e0ce6ed",
+      "target": "95945caec9173377d0e7",
+      "type": "NoFilter"
+    },
+    {
+      "source": "3f4604bfb4293e0ce6ed",
+      "target": "b5644ab406710665e57d",
+      "type": "NoFilter"
+    },
+    {
+      "source": "426a94a698ea06031ab7",
+      "target": "95945caec9173377d0e7",
+      "type": "NoFilter"
+    },
+    {
+      "source": "426a94a698ea06031ab7",
+      "target": "b5644ab406710665e57d",
+      "type": "NoFilter"
+    },
+    {
+      "source": "2cd1185262d65b70602b",
+      "target": "95945caec9173377d0e7",
+      "type": "NoFilter"
+    },
+    {
+      "source": "2cd1185262d65b70602b",
+      "target": "b5644ab406710665e57d",
+      "type": "NoFilter"
+    },
+    {
+      "source": "3733d38e4dc9866ae4c8",
+      "target": "95945caec9173377d0e7",
+      "type": "NoFilter"
+    },
+    {
+      "source": "3733d38e4dc9866ae4c8",
+      "target": "b5644ab406710665e57d",
+      "type": "NoFilter"
+    },
+    {
+      "source": "22a183b4ccc82346e89c",
+      "target": "95945caec9173377d0e7",
+      "type": "NoFilter"
+    },
+    {
+      "source": "22a183b4ccc82346e89c",
+      "target": "b5644ab406710665e57d",
+      "type": "NoFilter"
+    },
+    {
+      "source": "9b1f78a14687c75b2951",
+      "target": "95945caec9173377d0e7",
+      "type": "NoFilter"
+    },
+    {
+      "source": "9b1f78a14687c75b2951",
+      "target": "b5644ab406710665e57d",
+      "type": "NoFilter"
+    },
+    {
+      "source": "6acaa594601bed8a4c6d",
+      "target": "95945caec9173377d0e7",
+      "type": "NoFilter"
+    },
+    {
+      "source": "6acaa594601bed8a4c6d",
+      "target": "b5644ab406710665e57d",
+      "type": "NoFilter"
+    },
+    {
+      "source": "38a9e279811d8c374c92",
+      "target": "95945caec9173377d0e7",
+      "type": "NoFilter"
+    },
+    {
+      "source": "38a9e279811d8c374c92",
+      "target": "b5644ab406710665e57d",
+      "type": "NoFilter"
+    },
+    {
+      "source": "95945caec9173377d0e7",
+      "target": "b5644ab406710665e57d",
+      "type": "NoFilter"
+    },
+    {
+      "source": "b5644ab406710665e57d",
+      "target": "95945caec9173377d0e7",
+      "type": "NoFilter"
+    }
+  ]
+}

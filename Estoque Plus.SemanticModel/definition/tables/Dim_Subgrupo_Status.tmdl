@@ -1,0 +1,61 @@
+table Dim_Subgrupo_Status
+	lineageTag: 7110d1fc-0cb7-4264-b5d6-eb1cb298a289
+
+	column SUBGRUPO
+		lineageTag: 2cc65fad-34e7-4fca-99ba-28c5166afc6e
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [SUBGRUPO]
+
+		annotation SummarizationSetBy = Automatic
+
+	column STATUS
+		lineageTag: 39c7be80-61e7-4bae-94fe-496c80d84996
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [STATUS]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Dim_Subgrupo_Status = calculated
+		mode: import
+		source = ```
+				
+				DATATABLE(
+				    "SUBGRUPO", STRING,
+				    "STATUS", STRING,
+				    {
+				        { "08-MIÚDOS CONGELADOS MI", "FORA ESCOPO" },
+				        { "09-MIÚDOS - CONG. EXPORTAÇÃO", "FORA ESCOPO" },
+				        { "13-SUB-PRODUTOS BOVINOS - TRIP", "FORA ESCOPO" },
+				        { "13-SUB-PRODUTOS BOVINOS -DESOS", "FORA ESCOPO" },
+				        { "13-SUB-PRODUTOS BOVINOS- MIUDO", "FORA ESCOPO" },
+				        { "13-SUB-PRODUTOS SUINOS-DESOSSA", "FORA ESCOPO" },
+				        { "14-GRAXARIA", "FORA ESCOPO" },
+				        { "17-TRIPAS BOVINAS EXPORTAÇÃO", "FORA ESCOPO" },
+				        { "51- MATERIA PRIMA -MIUDOS", "FORA ESCOPO" },
+				        { "62-MIUDOS RESFRIADOS MI", "FORA ESCOPO" },
+				        { "66-MIÚDOS AGUS SELECTIONS", "FORA ESCOPO" },
+				        { "DESPOJOS DE MIUDOS", "FORA ESCOPO" },
+				        { "MATERIA-PRIMA TRIPARIA", "FORA ESCOPO" },
+				        { "MIUDO SUINO CONG EXP", "FORA ESCOPO" },
+				        { "MIUDO SUINO CONG MI", "FORA ESCOPO" },
+				        { "MIÚDOS - CONG. EXPORTAÇÃO", "FORA ESCOPO" },
+				        { "MIÚDOS - RESFRIADOS", "FORA ESCOPO" },
+				        { "MIÚDOS SUINO- CONG. MERC. INT.", "FORA ESCOPO" },
+				        { "MIÚDOS SUINO SALG. MERC. INT.", "FORA ESCOPO" },
+				        { "SUBPRODUTO SUINO DESOSSA", "FORA ESCOPO" },
+				        { "SUBPRODUTO SUINO N/COMESTIVEL", "FORA ESCOPO" },
+				        { "SUBPRODUTOS", "FORA ESCOPO" },
+				        { "SUB-PRODUTOS EXPORTAÇÃO", "FORA ESCOPO" },
+				        { "SUB-PRODUTOS MERC. INTERNO", "FORA ESCOPO" },
+				        { "SUBPRODUTOS MIUDOS - TCHE", "FORA ESCOPO" },
+				        { "SUB-PRODUTOS P/ EXPORTAÇÃO", "FORA ESCOPO" },
+				        { "MATERIA PRIMA MIUDOS - TCHE", "FORA ESCOPO" }
+				    }
+				)
+				
+				```
+
+	annotation PBI_Id = eccce8ab283249bab61f93ac69719ded
+

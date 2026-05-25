@@ -1,0 +1,1113 @@
+table Medidas
+	lineageTag: 0b68c50e-3f8b-42f3-8ee3-2c1738b43097
+
+	measure Peso = CALCULATE(sum(Estoque[PESOLIQUIDO]))
+		lineageTag: 3fbd7e87-9e5d-4c62-9e10-4dd6b47b5d27
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure Bloqueado = CALCULATE([Peso],Estoque[Etapa] = "Bloqueado")
+		lineageTag: 25abb5c7-5b2f-4ada-9537-616184e446ec
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Disponível Venda' = CALCULATE([Peso],Estoque[Etapa] = "Disponível Venda")
+		lineageTag: 016072b9-b3fe-433f-9444-5608b538c190
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Em Congelamento' = CALCULATE([Peso],Estoque[Etapa] = "Em Congelamento")
+		lineageTag: 9b4abf24-d233-4508-bd95-a74afc986419
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Em Maturação' = CALCULATE([Peso],Estoque[Etapa] = "Em Maturação")
+		lineageTag: 11ac39e6-0d87-4385-ab04-49f765221e67
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Em Transito' = CALCULATE([Peso],Estoque[Etapa] = "Em Transito")
+		lineageTag: fbb142e7-b41c-41e3-9fa3-5393441aeb8f
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Reservando Estoque' = CALCULATE(sum(ReservaEstoque[PESOPEDIDO]))
+		lineageTag: 91c45115-0e46-4a0d-8c32-59c2e5c4a1f2
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Maturação - Vlr Unit' =
+			
+			//IF(NOT ISBLANK([Em Maturação]),
+			//CALCULATE(AVERAGE(Estoque[Valor])),BLANK())
+			
+			DIVIDE(
+			    [Maturação Valor Total],
+			    CALCULATE(
+			        SUM(Estoque[PESOLIQUIDO]),
+			        Estoque[Etapa] = "Em Maturação"
+			    )
+			)
+		lineageTag: aa323a6d-37a1-4921-98c1-5e964cd6f211
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Maturação Valor Total' =
+			
+			
+			//IF(NOT ISBLANK([Em Maturação]),
+			//CALCULATE(sum(Estoque[Valor Estoque])),BLANK())
+			
+			SUMX(
+			    FILTER(
+			        Estoque,
+			        Estoque[Etapa] IN {
+			            "Em Maturação"
+			        }
+			    ),
+			    Estoque[PESOLIQUIDO] * Estoque[Valor]
+			)
+		lineageTag: 63b552cc-14d2-4cfe-a342-a084739a2f43
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Em Congelamento - Vlr Unit' = ```
+			
+			//IF(NOT ISBLANK([Em Congelamento]),
+			//CALCULATE(AVERAGE(Estoque[Valor])),BLANK())
+			
+			
+			DIVIDE(
+			    [Em Congelamento Valor Total],
+			    CALCULATE(
+			        SUM(Estoque[PESOLIQUIDO]),
+			        Estoque[Etapa] = "Em Congelamento"
+			    )
+			)
+			
+			
+			```
+		lineageTag: 5dffeb32-e667-464a-8ddc-98df1d2464dc
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Em Congelamento Valor Total' =
+			
+			
+			//IF(NOT ISBLANK([Em Congelamento]),
+			//CALCULATE(sum(Estoque[Valor Estoque])),BLANK())
+			
+			SUMX(
+			    FILTER(
+			        Estoque,
+			        Estoque[Etapa] IN {
+			            "Em Congelamento"
+			        }
+			    ),
+			    Estoque[PESOLIQUIDO] * Estoque[Valor]
+			)
+		lineageTag: 7716a8ba-0f9d-4b59-b946-7ca565ceb40e
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Bloqueado - Vlr Unit' = ```
+			
+			//IF(NOT ISBLANK([Bloqueado]),
+			//CALCULATE(AVERAGE(Estoque[Valor])),BLANK())
+			
+			//DIVIDE(
+			//    SUMX(
+			//        EstoqueBloqueadoMotivo,
+			//        EstoqueBloqueadoMotivo[PESOLIQUIDO] * RELATED(Valorizacaofinal[VLRPRODUTO])
+			//    ),
+			//    SUM(EstoqueBloqueadoMotivo[PESOLIQUIDO])
+			//)
+			
+			DIVIDE(
+			    [Bloqueado Valor Total],
+			    CALCULATE(
+			        SUM(Estoque[PESOLIQUIDO]),
+			        Estoque[Etapa] = "Bloqueado"
+			    )
+			)
+			
+			```
+		lineageTag: e3aa7003-ffdc-404f-8e30-d2697d11e513
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Bloqueado Valor Total' = ```
+			
+			//SUMX(
+			//    FILTER(
+			//        Estoque,
+			//        Estoque[Etapa] IN {
+			//            "Bloqueado"
+			//        }
+			//    ),
+			//    Estoque[PESOLIQUIDO] * Estoque[Valor]
+			//)
+			
+			SUMX(
+			    FILTER(
+			        Estoque,
+			        Estoque[Etapa] IN {
+			            "Bloqueado"
+			        }
+			    ),
+			    Estoque[PESOLIQUIDO] * Estoque[Valor]
+			)
+			
+			
+			```
+		lineageTag: 3fcf8367-15e9-44d6-8025-9743031a92e6
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Em Transito - Vlr Unit' = ```
+			
+			//IF(NOT ISBLANK([Em Transito]),
+			//CALCULATE(AVERAGE(Estoque[Valor])),BLANK())
+			
+			
+			DIVIDE(
+			    [Em Transito Valor Total],
+			    CALCULATE(
+			        SUM(Estoque[PESOLIQUIDO]),
+			        Estoque[Etapa] = "Em Transito"
+			    )
+			)
+			
+			```
+		lineageTag: a3212762-9019-4be3-8dc4-24e7f79c48ed
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Em Transito Valor Total' =
+			
+			
+			//IF(NOT ISBLANK([Em Transito]),
+			//CALCULATE(sum(Estoque[Valor Estoque])),BLANK())
+			
+			
+			SUMX(
+			    FILTER(
+			        Estoque,
+			        Estoque[Etapa] IN {
+			            "Em Transito"
+			        }
+			    ),
+			    Estoque[PESOLIQUIDO] * Estoque[Valor]
+			)
+		lineageTag: 0815ed47-53ae-408e-b226-fc2563efc103
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Disponivel Venda - Vlr Unit' = ```
+			
+			//IF(NOT ISBLANK([Disponível Venda]),
+			//CALCULATE(AVERAGE(Estoque[Valor])),BLANK())
+			
+			
+			DIVIDE(
+			    [Disponivel Venda Valor Total],
+			    CALCULATE(
+			        SUM(Estoque[PESOLIQUIDO]),
+			        Estoque[Etapa] = "Disponível Venda"
+			    )
+			)
+			
+			```
+		lineageTag: ff76b029-6534-4d77-94c5-6409eee8fae4
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Disponivel Venda Valor Total' =
+			
+			
+			//IF(NOT ISBLANK([Disponível Venda]),
+			//CALCULATE(sum(Estoque[Valor Estoque])),BLANK())
+			
+			
+			SUMX(
+			    FILTER(
+			        Estoque,
+			        Estoque[Etapa] IN {
+			            "Disponível Venda"
+			
+			        }
+			    ),
+			    Estoque[PESOLIQUIDO] * Estoque[Valor]
+			)
+		lineageTag: b4ab7a66-14d0-4169-abe8-dbb9c6e287e1
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure Saldo = [Disponível Venda] - [Reservando Estoque]
+		lineageTag: df9505be-56b4-41e6-877c-354e91edb80f
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Saldo - Vlr Unit' =
+			
+			IF(NOT ISBLANK([Saldo]) && [Saldo] > 0,
+			CALCULATE(AVERAGE(Estoque[Valor])),BLANK())
+		lineageTag: dc9e81b5-6a39-4b0c-a0f6-6aedf57b93ef
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Saldo Valor Total' = SUMX(Estoque,[Saldo]*[Saldo - Vlr Unit])
+		lineageTag: e92df208-af15-487d-ba8f-7091a865c1ef
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure Total = ```
+			[Em Maturação] + [Em Congelamento] + [Bloqueado] +[Em Transito] + [Disponível Venda]
+			
+			```
+		lineageTag: bae92ea9-9e2e-4334-8b45-bdf5c5482b64
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Total - Vlr Unit' = ```
+			
+			//IF(NOT ISBLANK([Total]),
+			//CALCULATE(AVERAGE(Estoque[Valor])),BLANK())
+			
+			DIVIDE(
+			    SUMX(
+			        Estoque,
+			        Estoque[PESOLIQUIDO] * Estoque[Valor]
+			    ),
+			    SUM(Estoque[PESOLIQUIDO])
+			)
+			
+			
+			```
+		lineageTag: 1e2f06fb-fd52-41d3-a3a9-5bfdc2554bd1
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Total Valor Total' = ```
+			//SUMX(Estoque,[Total]*[Total - Vlr Unit])//
+			//IF(
+			//    NOT ISBLANK([Total]),
+			//    [Total] * [Total - Vlr Unit],
+			//    BLANK()
+			//)
+			
+			
+			SUMX(
+			    FILTER(
+			        Estoque,
+			        Estoque[Etapa] IN {
+			            "Disponível Venda",
+			            "Embalagem",
+			            "Bloqueado",
+			            "Em Congelamento",
+			            "Em Transito",
+			            "Em Maturação"
+			        }
+			    ),
+			    Estoque[PESOLIQUIDO] * Estoque[Valor]
+			)
+			
+			
+			```
+		lineageTag: e6f2cb4e-d6bf-4d4c-90cb-4d1483ab714c
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure DiasVencer = ```
+			
+			//DATEDIFF(
+			//    TODAY(),
+			//    MAX(Estoque[DTAVALIDADE]),
+			//    DAY
+			//)
+			IF(
+			    ISINSCOPE(DGEVPB_CADASTROPRODUTO[CodProduto]),
+			    VAR DataVal =
+			        [DataValidade]
+			    RETURN
+			        IF (
+			            NOT ISBLANK ( DataVal ),
+			            DATEDIFF (
+			                TODAY (),
+			                DataVal,
+			                DAY
+			            ),
+			            BLANK ()
+			        ),
+			    BLANK()
+			)
+			
+			```
+		formatString: 0
+		lineageTag: 36cc46b7-29bc-492a-ae42-979681304ba3
+
+	measure DiasEstoque = ```
+			
+			DATEDIFF(
+			    MIN(Estoque[DataRegistro]),
+			    TODAY(),
+			    DAY
+			)
+			
+			```
+		formatString: 0
+		lineageTag: 374559ca-1803-486d-bf37-ac2087427eee
+
+	measure DiasVencer15 = ```
+			
+			/// ESTOQUE A VENCER DE 15 DIAS
+			
+			CALCULATE(
+			    SUM(Estoque[PESOLIQUIDO]),
+			    Estoque[DTAVALIDADE] > TODAY(),
+			    Estoque[DTAVALIDADE] <= TODAY() + 15,
+			    Estoque[Etapa] IN {
+			        "Disponível Venda",
+			        "Embalagem",
+			        "Bloqueado",
+			        "Em Congelamento",
+			        "Em Transito",
+			        "Em Maturação"
+			    }
+			)
+			
+			```
+		lineageTag: 248338e2-560c-46bc-aae8-73d808990ee8
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure DiasVencer30 = ```
+			
+			/// ESTOQUE A VENCER DE 16 A 30 DIAS
+			
+			CALCULATE(
+			    SUM(Estoque[PESOLIQUIDO]),
+			    Estoque[DTAVALIDADE] > TODAY() + 15,
+			    Estoque[DTAVALIDADE] <= TODAY() + 30,
+			    Estoque[Etapa] IN {
+			        "Disponível Venda",
+			        "Embalagem",
+			        "Bloqueado",
+			        "Em Congelamento",
+			        "Em Transito",
+			        "Em Maturação"
+			    }
+			)
+			
+			
+			```
+		lineageTag: 73d7429d-4929-4a2e-9bc0-424471f6d454
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure DiasVencer60 = ```
+			
+			/// ESTOQUE A VENCER DE 31 A 60 DIAS
+			CALCULATE(
+			    SUM(Estoque[PESOLIQUIDO]),
+			    Estoque[DTAVALIDADE] > TODAY() + 30,
+			    Estoque[DTAVALIDADE] <= TODAY() + 60,
+			    Estoque[Etapa] IN {
+			        "Disponível Venda",
+			        "Embalagem",
+			        "Bloqueado",
+			        "Em Congelamento",
+			        "Em Transito",
+			        "Em Maturação"
+			    }
+			)
+			
+			
+			```
+		lineageTag: 13add972-9c33-44e2-a557-4d29001fe84c
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure DiasVencer60+ = ```
+			
+			/// ESTOQUE A VENCER MAIS DE 61 DIAS
+			CALCULATE(
+			    SUM(Estoque[PESOLIQUIDO]),
+			    Estoque[DTAVALIDADE] > TODAY() + 60,
+			    Estoque[Etapa] IN {
+			        "Disponível Venda",
+			        "Embalagem",
+			        "Bloqueado",
+			        "Em Congelamento",
+			        "Em Transito",
+			        "Em Maturação"
+			    }
+			)
+			
+			```
+		lineageTag: 7992c1e4-3259-480a-9d0e-4939bffcb098
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure EstoqueVencido = ```
+			
+			
+			CALCULATE(
+			    SUM(Estoque[PESOLIQUIDO]),
+			    Estoque[DTAVALIDADE] < TODAY(),
+			    Estoque[Etapa] IN {
+			        "Disponível Venda",
+			        "Embalagem",
+			        "Bloqueado",
+			        "Em Congelamento",
+			        "Em Transito",
+			        "Em Maturação"
+			    }
+			)
+			
+			```
+		lineageTag: e45d0bd4-1676-4411-a781-672d9517bfab
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure ResumoFiltrosSelecionados = ```
+			
+			
+			VAR vEmpresa =
+			IF(
+			    COUNTROWS(ALLSELECTED('DGE_EMPRESAMATRIZ'[NOMEFILIAL]))
+			        < COUNTROWS(ALL('DGE_EMPRESAMATRIZ'[NOMEFILIAL])),
+			    CONCATENATEX(
+			        ALLSELECTED('DGE_EMPRESAMATRIZ'[NOMEFILIAL]),
+			        'DGE_EMPRESAMATRIZ'[NOMEFILIAL],
+			        ", "
+			    )
+			)
+			
+			VAR vGrupoProduto =
+			IF (
+			    ISFILTERED ( 'DGEVPB_CADASTROPRODUTO'[GRUPOPRODUTO] )
+			        && NOT ISCROSSFILTERED ( 'DGEVPB_CADASTROPRODUTO'[GRUPOPRODUTO] ),
+			    CONCATENATEX (
+			        VALUES ( 'DGEVPB_CADASTROPRODUTO'[GRUPOPRODUTO] ),
+			        'DGEVPB_CADASTROPRODUTO'[GRUPOPRODUTO],
+			        ", "
+			    )
+			)
+			
+			VAR vSubGrupoProduto =
+			IF(
+			    COUNTROWS(ALLSELECTED('DGEVPB_CADASTROPRODUTO'[SUBGRUPOPRODUTO]))
+			        < COUNTROWS(ALL('DGEVPB_CADASTROPRODUTO'[SUBGRUPOPRODUTO])),
+			    CONCATENATEX(
+			        ALLSELECTED('DGEVPB_CADASTROPRODUTO'[SUBGRUPOPRODUTO]),
+			        'DGEVPB_CADASTROPRODUTO'[SUBGRUPOPRODUTO],
+			        ", "
+			    )
+			)
+			
+			VAR vCodProduto =
+			IF(
+			    COUNTROWS(ALLSELECTED('DGEVPB_CADASTROPRODUTO'[CodProduto]))
+			        < COUNTROWS(ALL('DGEVPB_CADASTROPRODUTO'[CodProduto])),
+			    CONCATENATEX(
+			        ALLSELECTED('DGEVPB_CADASTROPRODUTO'[CodProduto]),
+			        'DGEVPB_CADASTROPRODUTO'[CodProduto],
+			        ", "
+			    )
+			)
+			
+			VAR vConservacao =
+			IF(
+			    COUNTROWS(ALLSELECTED(Estoque[DESCRCONSERVACAO]))
+			        < COUNTROWS(ALL(Estoque[DESCRCONSERVACAO])),
+			    CONCATENATEX(
+			        ALLSELECTED(Estoque[DESCRCONSERVACAO]),
+			        Estoque[DESCRCONSERVACAO],
+			        ", "
+			    )
+			)
+			
+			VAR vMercado =
+			IF(
+			    COUNTROWS(ALLSELECTED(DGEVPB_CADASTROPRODUTO[_Mercado]))
+			        < COUNTROWS(ALL(DGEVPB_CADASTROPRODUTO[_Mercado])),
+			    CONCATENATEX(
+			        ALLSELECTED(DGEVPB_CADASTROPRODUTO[_Mercado]),
+			        DGEVPB_CADASTROPRODUTO[_Mercado],
+			        ", "
+			    )
+			)
+			
+			RETURN
+			    IF(NOT ISBLANK(vEmpresa), "Empresa: " & vEmpresa & " | ", "") &
+			    IF(NOT ISBLANK(vGrupoProduto), "Grupo: " & vGrupoProduto & " | ", "") &
+			    IF(NOT ISBLANK(vSubGrupoProduto), "Subgrupo: " & vSubGrupoProduto & " | ", "") &
+			    IF(NOT ISBLANK(vCodProduto), "Produto: " & vCodProduto & " | ", "") &
+			    IF(NOT ISBLANK(vConservacao), "Conservação: " & vConservacao, "") &
+			    IF(NOT ISBLANK(vMercado), "Mercado: " & vMercado, "")
+			
+			```
+		lineageTag: 57fa1e5e-b705-4c30-a1e5-f15b45f6dea0
+
+	measure 'Em MaturacaoDataEntrada' = ```
+			
+			IF (
+			    HASONEVALUE ( DGEVPB_CADASTROPRODUTO[SEQPRODUTO] ),
+			    MAX ( Estoque[DATAHORAENT] ),
+			    BLANK ()
+			)
+			
+			
+			
+			```
+		formatString: General Date
+		lineageTag: 0a4f7b5c-663a-40a2-8ee0-55ab7868c58a
+
+	measure 'Em CongelamentoDataEntrada' =
+			
+			IF (
+			    HASONEVALUE ( DGEVPB_CADASTROPRODUTO[SEQPRODUTO] ),
+			    MAX ( Estoque[DATAHORAENT] ),
+			    BLANK ()
+			)
+		formatString: General Date
+		lineageTag: 7229d3bc-24ac-4817-9bfd-8fc2d0d535c1
+
+	measure DiasUteisMesAnt =
+			
+			
+			VAR DataHoje = TODAY()
+			
+			VAR InicioMesAnterior =
+			    DATE ( YEAR ( EDATE ( DataHoje, -1 ) ), MONTH ( EDATE ( DataHoje, -1 ) ), 1 )
+			
+			VAR FimMesAnterior =
+			    EOMONTH ( DataHoje, -1 )
+			
+			RETURN
+			CALCULATE (
+			    SUM ( CALENDARIO[Dia Util] ),
+			    CALENDARIO[Data] >= InicioMesAnterior,
+			    CALENDARIO[Data] <= FimMesAnterior
+			)
+		formatString: 0
+		lineageTag: 9fc7dce8-d218-4f11-9eaa-564eb8e661b7
+
+	measure PesoVendasMesAnt = ```
+			
+			VAR DataHoje = TODAY()
+			
+			VAR InicioMesAnterior =
+			    DATE (
+			        YEAR ( EDATE ( DataHoje, -1 ) ),
+			        MONTH ( EDATE ( DataHoje, -1 ) ),
+			        1
+			    )
+			
+			VAR FimMesAnterior =
+			    EOMONTH ( DataHoje, -1 )
+			
+			RETURN
+			CALCULATE (
+			    SUM ( DEMOSTRATIVOVENDAS[PESO] ),
+			    CALENDARIO[Data] >= InicioMesAnterior,
+			    CALENDARIO[Data] <= FimMesAnterior
+			)
+			
+			```
+		lineageTag: 76aeff8b-8352-43e2-abb9-c0ca2833e633
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure DiasDeEstoque = ```
+			//[Peso]/([PesoVendasMesAnt]/[DiasUteisMesAnt]) 
+			DIVIDE (
+			    [Peso],
+			    DIVIDE ( [PesoVendasMesAnt], [DiasUteisMesAnt] ),
+			    0
+			)
+			
+			```
+		formatString: 0
+		lineageTag: 256e669c-67c0-4175-95cd-f84abe52eafc
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure _Faturamento = ```
+			SUM(DEMOSTRATIVOVENDAS[Vlr Real])
+			
+			```
+		lineageTag: f832e116-b2ae-4926-8f18-d6e0f79855b1
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure _PesoFaturado = SUM(DEMOSTRATIVOVENDAS[PESO])
+		lineageTag: 219b4526-ab4f-48bb-9e76-97c9f334c9cb
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure _VlrUnitFaturado = ```
+			
+			DIVIDE ([_Faturamento], [_PesoFaturado])
+			
+			
+			```
+		lineageTag: 64f238bf-1d46-4674-ac44-b79cb1c892b1
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure _FaturamentoMes =
+			
+			CALCULATE(
+			    [_Faturamento],
+			    DATESMTD(CALENDARIO[Data])
+			)
+		lineageTag: e532613a-8b13-429a-809a-a46bc325f521
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure _PesoFaturadoMes =
+			
+			CALCULATE(
+			    [_PesoFaturado],
+			    DATESMTD(CALENDARIO[Data])
+			)
+		lineageTag: 8c1731ef-2bba-4302-b0d0-e6b01bf2b175
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure _VlrUnitFaturadoMes =
+			
+			DIVIDE([_FaturamentoMes],+[_PesoFaturadoMes])
+		lineageTag: a576715c-9089-46c8-9cfa-26a5539d3f52
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure _%Faturado = ```
+			
+			DIVIDE(
+			    [_Faturamento],
+			    CALCULATE(
+			        [_Faturamento],
+			        ALLSELECTED( DGEVPB_CADASTROPRODUTO[GRUPOPRODUTO] )   -- ou a dimensão usada na linha
+			    )
+			)
+			
+			```
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: 74dc1df7-4cee-4d8b-825a-3dac1e1893f4
+
+	measure _%FaturadoMes =
+			
+			DIVIDE(
+			    [_FaturamentoMes],
+			    CALCULATE(
+			        [_FaturamentoMes],
+			        ALLSELECTED( DGEVPB_CADASTROPRODUTO[GRUPOPRODUTO] )   -- ou a dimensão usada na linha
+			    )
+			)
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: 12d0de51-0eb4-448f-8720-7c6a5cc51fc4
+
+	measure _%FaturadoEmpresa = ```
+			
+			DIVIDE(
+			    [_Faturamento],
+			CALCULATE(  
+			    [_Faturamento], 
+			    ALLSELECTED(DEMOSTRATIVOVENDAS)
+			    )
+			)
+			```
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: f1dab903-ff61-47ff-a919-5e80a8515cae
+
+	measure _%FaturadoEmpresaMes = ```
+			
+			
+			DIVIDE(
+			    [_FaturamentoMes],
+			    CALCULATE(
+			        [_FaturamentoMes],
+			        ALLSELECTED( DEMOSTRATIVOVENDAS )
+			    )
+			)
+			
+			
+			```
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: 383b841c-a28e-4c79-b8ee-5c230bf90bc1
+
+	measure _FatBoutique =
+			
+			CALCULATE(SUMX(DCUVQ_COMPARATIVOCUSTOSVENDAS,DCUVQ_COMPARATIVOCUSTOSVENDAS[_Quantidade/Peso]*DCUVQ_COMPARATIVOCUSTOSVENDAS[VLRVENDA])-[_DescontoVendaBoutique])
+		lineageTag: 71196079-cad7-4c34-9440-1cab6d0f5502
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure _PesoBoutique = SUM(DCUVQ_COMPARATIVOCUSTOSVENDAS[PESO])
+		lineageTag: 61222755-989a-4e53-b777-6aabb0949616
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure _DescontoVendaBoutique = SUM(DCUVQ_COMPARATIVOCUSTOSVENDAS[RATEIODESCONTO])
+		lineageTag: 11a9a503-c470-4546-b3e5-362f600f1ba5
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure _FatBoutiqueMes =
+			
+			CALCULATE(
+			    [_FatBoutique],
+			    DATESMTD(CALENDARIO[Data])
+			)
+		lineageTag: f4906bf2-3ca3-4e8e-bd50-e8862ea5b00c
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure _%FatBoutique = ```
+			
+			//VAR Total =
+			//    IF(
+			//        ISINSCOPE(CALENDARIO[Data]),
+			//        CALCULATE(
+			//            [_FatBoutique],
+			//            DATESMTD(CALENDARIO[Data]),
+			//            ALL(DCUVQ_COMPARATIVOCUSTOSVENDAS[EmpresaNome])
+			//        ),
+			//        CALCULATE(
+			//            [_FatBoutique],
+			//            ALL(DCUVQ_COMPARATIVOCUSTOSVENDAS[EmpresaNome])
+			//        )
+			//    )
+			//RETURN
+			//DIVIDE(
+			//    [_FatBoutique],
+			//    Total
+			//)
+			
+			
+			DIVIDE(
+			    [_FatBoutiqueMes],
+			    CALCULATE(
+			        [_FatBoutiqueMes],
+			        ALL ( DCUVQ_COMPARATIVOCUSTOSVENDAS[EmpresaNome] )
+			    )
+			)
+			
+			
+			```
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: edd83e8b-66eb-4276-8d59-e34a4f7565d7
+
+	measure VlrTotalAlmox = ```
+			
+			SUMX(
+			    DCEVMPB_ESTOQUEATUAL,
+			    DCEVMPB_ESTOQUEATUAL[CUSTO]
+			        * DCEVMPB_ESTOQUEATUAL[QUANTIDADE]
+			)
+			
+			```
+		lineageTag: 4d3526eb-ffb2-46df-beac-8dc7cf2a1887
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure VlrTotalGeral =
+			
+			[VlrTotalAlmox] + [Total Valor Total]
+		lineageTag: 49e06ff0-e172-4bd2-b07c-1d01a919309c
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Bloqueado Motivo Valor Total' = ```
+			
+			
+			SUMX (
+			    EstoqueBloqueadoMotivo,
+			    EstoqueBloqueadoMotivo[PESOLIQUIDO]
+			        * LOOKUPVALUE (
+			            ValorizacaoFinal[VLRPRODUTO],
+			            ValorizacaoFinal[SEQPRODUTO], EstoqueBloqueadoMotivo[SEQPRODUTO]
+			        )
+			)
+			
+			
+			```
+		lineageTag: b6ac1ddc-4f50-4b05-8751-f18183a19282
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Bloqueado Motivo - Vlr Unit' = ```
+			
+			DIVIDE (
+			    [Bloqueado Motivo Valor Total],
+			    [BloqueadoMotivo] 
+			)
+			
+			```
+		lineageTag: c0edc5a0-31e1-4ef3-9c0e-49e87edfb39c
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure BloqueadoMotivo = SUM(EstoqueBloqueadoMotivo[PESOLIQUIDO])
+		lineageTag: 4ef760a0-e1f2-49b4-bbfb-f579182db46e
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Reservando Estoque Vlr total' = ```
+			CALCULATE(SUM(ReservaEstoque[Valor Total]))
+			
+			```
+		lineageTag: 948a7cf5-92ef-4274-9f2a-3c5df13a9f46
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Reservando Estoque Vlr Unit' =
+			
+			DIVIDE(
+			    [Reservando Estoque Vlr total],[Reservando Estoque]
+			)
+		lineageTag: ca2841eb-6211-49d2-9a12-b7a447d7438d
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure MediaVendas3Meses = ```
+			
+			//DIVIDE(
+			//    CALCULATE(
+			//        SUM(DEMOSTRATIVOVENDAS[PESO]),
+			//        DATESINPERIOD(
+			//            DEMOSTRATIVOVENDAS[DTAEMISSAO],
+			//            MAX(DEMOSTRATIVOVENDAS[DTAEMISSAO]),
+			//            -3,
+			//            MONTH
+			//        )
+			//    ),
+			//    3
+			//)
+			
+			VAR MesAtual = MAX(CALENDARIO[Data])
+			VAR DataInicial = EDATE(MesAtual,-3)
+			VAR DataFim = EDATE(MesAtual, -1)
+			
+			RETURN
+			CALCULATE(
+			    AVERAGEX(
+			        VALUES(CALENDARIO[AnoMes]), 
+			        [_PesoFaturado]
+			    ),
+			    DATESBETWEEN(CALENDARIO[Data], DataInicial, DataFim)
+			)
+			```
+		lineageTag: f72b8faa-c445-487e-89b9-f20872bbe80d
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure DataValidade = ```
+			
+			    IF (
+			    HASONEVALUE ( DGEVPB_CADASTROPRODUTO[SEQPRODUTO] ),
+			    MAX ( Estoque[DTAVALIDADE] ),
+			    BLANK ()
+			)
+			
+			
+			```
+		formatString: dd/mm/yyyy
+		lineageTag: 3741f3e1-e627-42d3-be1d-9b7bf16999c7
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	measure _%AtingimentoShelfLife = ```
+			
+			
+			//VAR DiasRestantes =
+			//    [DiasVencer]
+			//
+			//VAR ShelfLifeTotal =
+			//    MAX ( Estoque[_ShelfLifeTotalDias] )
+			//
+			//RETURN
+			//    IF (
+			//        NOT ISBLANK ( DiasRestantes )
+			//            && ShelfLifeTotal > 0,
+			//        DIVIDE ( DiasRestantes, ShelfLifeTotal ),
+			//        BLANK ()
+			//    )
+			
+			IF(
+			    ISINSCOPE(DGEVPB_CADASTROPRODUTO[CodProduto]),
+			    VAR DiasRestantes =
+			        [DiasVencer]
+			
+			    VAR ShelfLifeTotal =
+			        MAX ( Estoque[_ShelfLifeTotalDias] )
+			
+			    RETURN
+			        SWITCH(
+			            TRUE(),
+			
+			            ISBLANK(DiasRestantes), BLANK(),
+			
+			            ShelfLifeTotal = 0 && DiasRestantes < 0, -1,   -- já venceu
+			            ShelfLifeTotal = 0 && DiasRestantes >= 0, 0,   -- vence hoje ou ainda válido
+			
+			            ShelfLifeTotal > 0,
+			                DIVIDE ( DiasRestantes, ShelfLifeTotal ),
+			
+			            BLANK()
+			        ),
+			        BLANK()
+			)
+			
+			```
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 4cdf3fc1-dee8-43f0-85f5-ecbecd875146
+
+	measure _Top10MaiorVolEstoque = ```
+			
+			VAR TopProdutos =
+			    TOPN(
+			        10,
+			        ALL(DGEVPB_CADASTROPRODUTO[CodProduto]),
+			        [Total],
+			        DESC
+			    )
+			RETURN
+			CALCULATE(
+			    [Total],
+			    KEEPFILTERS(TopProdutos)
+			)
+			
+			
+			
+			```
+		lineageTag: 74aec81e-18df-401e-83cf-709d76548496
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure _Top10ProximoVencimento = ```
+			
+			
+			VAR TabelaFiltrada =
+			    FILTER(
+			        ALLSELECTED(DGEVPB_CADASTROPRODUTO[CodProduto]),
+			        [Total] > 1 &&
+			        [_%AtingimentoShelfLife] <= 0.70
+			    )
+			
+			VAR Top10 =
+			    TOPN(
+			        10,
+			        TabelaFiltrada,
+			        [Total],
+			        DESC
+			    )
+			
+			VAR ProdutoAtual =
+			    SELECTEDVALUE(DGEVPB_CADASTROPRODUTO[CodProduto])
+			
+			RETURN
+			IF(
+			    ProdutoAtual IN
+			        SELECTCOLUMNS(
+			            Top10,
+			            "Cod", DGEVPB_CADASTROPRODUTO[CodProduto]
+			        ),
+			    [Total]
+			)
+			
+			
+			```
+		formatString: 0
+		lineageTag: 0addc1cd-1a0c-4c05-ad09-1b30e1bd4ac4
+
+	measure _ScoreVencimento = ```
+			
+			DIVIDE(
+			    [Disponível Venda],
+			    DATEDIFF(TODAY(), MAX(Estoque[DTAVALIDADE]), DAY) + 1
+			)
+			
+			```
+		lineageTag: ebdab742-4190-468c-bb1d-4a087af56411
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure _Top10ProdVendido =
+			
+			VAR TopProdutos =
+			    TOPN(
+			        10,
+			        ALL(DGEVPB_CADASTROPRODUTO[CodProduto]),
+			        [MediaVendas3Meses],
+			        DESC
+			    )
+			RETURN
+			CALCULATE(
+			    [MediaVendas3Meses],
+			    KEEPFILTERS(TopProdutos)
+			)
+		lineageTag: baab4d03-7e8b-4965-a69a-cdf07c61d7f2
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure _Top10MenosVendidosMaiorVolume = ```
+			
+			
+			
+			VAR LimiteEstoque = 15000
+			
+			VAR BaseComValoresFixos =
+			    ADDCOLUMNS(
+			        ALLSELECTED(DGEVPB_CADASTROPRODUTO[CodProduto]),
+			        "VendaCalc", CALCULATE([MediaVendas3Meses]),
+			        "EstoqueCalc", CALCULATE([Total])
+			    )
+			
+			VAR TabelaFiltrada =
+			    FILTER(
+			        BaseComValoresFixos,
+			        [EstoqueCalc] > LimiteEstoque &&
+			        [VendaCalc] > 0
+			    )
+			
+			VAR Top10 =
+			    TOPN(
+			        10,
+			        TabelaFiltrada,
+			        [VendaCalc], ASC,
+			        [EstoqueCalc], DESC
+			    )
+			
+			VAR ProdutoAtual =
+			    SELECTEDVALUE(DGEVPB_CADASTROPRODUTO[CodProduto])
+			
+			RETURN
+			IF(
+			    ProdutoAtual IN
+			        SELECTCOLUMNS(Top10, "Cod", DGEVPB_CADASTROPRODUTO[CodProduto]),
+			    [MediaVendas3Meses]
+			)
+			
+			```
+		lineageTag: dbe5847d-9475-45aa-b953-50e2867cc0ea
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition Medidas = m
+		mode: import
+		source =
+				let
+				    Fonte = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i44FAA==", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [#"Coluna 1" = _t]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(Fonte,{{"Coluna 1", type text}}),
+				    #"Colunas Removidas" = Table.RemoveColumns(#"Tipo Alterado",{"Coluna 1"})
+				in
+				    #"Colunas Removidas"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navegação
+

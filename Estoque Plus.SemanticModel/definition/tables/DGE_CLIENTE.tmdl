@@ -1,0 +1,354 @@
+table DGE_CLIENTE
+	lineageTag: 207b9fa2-a23f-4dd3-a2f1-053f73274510
+
+	column SEQPESSOA
+		dataType: int64
+		formatString: 0
+		lineageTag: c953b456-715c-4420-90e5-43ed48586a61
+		summarizeBy: none
+		sourceColumn: SEQPESSOA
+
+		annotation SummarizationSetBy = Automatic
+
+	column VENDADIFERENCIADA
+		dataType: string
+		lineageTag: 02081b99-ae0d-4d10-b716-a8601c98f6e0
+		summarizeBy: none
+		sourceColumn: VENDADIFERENCIADA
+
+		annotation SummarizationSetBy = Automatic
+
+	column REGIAO
+		dataType: int64
+		formatString: 0
+		lineageTag: 15494887-8275-4d5d-8090-bd4764faaef2
+		summarizeBy: sum
+		sourceColumn: REGIAO
+
+		annotation SummarizationSetBy = Automatic
+
+	column SUFRAMA
+		dataType: string
+		lineageTag: cc53299e-0181-4279-bd06-5e7639e123cf
+		summarizeBy: none
+		sourceColumn: SUFRAMA
+
+		annotation SummarizationSetBy = Automatic
+
+	column DESCCOMERCIAL
+		dataType: double
+		lineageTag: 3ff1b345-217a-408f-80b6-d0520a61a305
+		summarizeBy: sum
+		sourceColumn: DESCCOMERCIAL
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column UNIDADE
+		dataType: int64
+		formatString: 0
+		lineageTag: 6ebdd043-9960-4a6b-b225-dec8a7fbf1e0
+		summarizeBy: sum
+		sourceColumn: UNIDADE
+
+		annotation SummarizationSetBy = Automatic
+
+	column PERCDESCBOLETO
+		dataType: double
+		lineageTag: 1f324366-b92a-4bdd-b382-885d7528d08a
+		summarizeBy: sum
+		sourceColumn: PERCDESCBOLETO
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column DIALIMITEDESCBOLETO
+		dataType: int64
+		formatString: 0
+		lineageTag: 08bb88b7-932b-41fd-8ab0-eca39d25ade9
+		summarizeBy: sum
+		sourceColumn: DIALIMITEDESCBOLETO
+
+		annotation SummarizationSetBy = Automatic
+
+	column SEQROTEIRO
+		dataType: int64
+		formatString: 0
+		lineageTag: 882ff0d1-8ee5-48e5-b396-733f24159fa7
+		summarizeBy: sum
+		sourceColumn: SEQROTEIRO
+
+		annotation SummarizationSetBy = Automatic
+
+	column RAZAOSOCIAL
+		dataType: string
+		lineageTag: 4a2e2662-990e-4cc2-941c-0463c72aca45
+		summarizeBy: none
+		sourceColumn: RAZAOSOCIAL
+
+		annotation SummarizationSetBy = Automatic
+
+	column ZONA
+		dataType: string
+		lineageTag: f06db42f-2ca1-4664-998b-cb51bc15da17
+		summarizeBy: none
+		sourceColumn: ZONA
+
+		annotation SummarizationSetBy = Automatic
+
+	column DISTRITO
+		dataType: string
+		lineageTag: bfc290da-80f8-403a-ac83-ff6d777d63be
+		summarizeBy: none
+		sourceColumn: DISTRITO
+
+		annotation SummarizationSetBy = Automatic
+
+	column INFOGUIA
+		dataType: string
+		lineageTag: 56efdb1d-df2b-4fc3-ae6c-77d9f6fd792f
+		summarizeBy: none
+		sourceColumn: INFOGUIA
+
+		annotation SummarizationSetBy = Automatic
+
+	column SEQMERCHANT
+		dataType: int64
+		formatString: 0
+		lineageTag: 8c3c33e5-6da1-453d-9349-3e1add93b2a6
+		summarizeBy: sum
+		sourceColumn: SEQMERCHANT
+
+		annotation SummarizationSetBy = Automatic
+
+	column SEQREGIME
+		dataType: int64
+		formatString: 0
+		lineageTag: b6643b5a-0f36-42a4-9ec9-6f60e325a720
+		summarizeBy: sum
+		sourceColumn: SEQREGIME
+
+		annotation SummarizationSetBy = Automatic
+
+	column CODEDI
+		dataType: string
+		lineageTag: f3e5ba83-df15-44b4-bc16-11d6f4a3eab7
+		summarizeBy: none
+		sourceColumn: CODEDI
+
+		annotation SummarizationSetBy = Automatic
+
+	column GERARINFSERASA
+		dataType: string
+		lineageTag: 36a4b0b2-8a5d-4ae0-9755-999be324d40b
+		summarizeBy: none
+		sourceColumn: GERARINFSERASA
+
+		annotation SummarizationSetBy = Automatic
+
+	column OBSERVACAOENTREGA
+		dataType: string
+		lineageTag: 350ebe83-f7d4-4b40-bc6f-cb3dd79ffc42
+		summarizeBy: none
+		sourceColumn: OBSERVACAOENTREGA
+
+		annotation SummarizationSetBy = Automatic
+
+	column DESCSUBSTTRIBUTARIA
+		dataType: string
+		lineageTag: e701a0e0-df59-43b3-9196-5c495a6c8627
+		summarizeBy: none
+		sourceColumn: DESCSUBSTTRIBUTARIA
+
+		annotation SummarizationSetBy = Automatic
+
+	column UTILIZALIMITECOMPRA
+		dataType: string
+		lineageTag: 9add971d-1096-4a98-8df8-501d0a7f2fe2
+		summarizeBy: none
+		sourceColumn: UTILIZALIMITECOMPRA
+
+		annotation SummarizationSetBy = Automatic
+
+	column EMITIRETIQUETAADICIONAL
+		dataType: string
+		lineageTag: d27ac71d-999b-43fe-b7fd-0f2036af6533
+		summarizeBy: none
+		sourceColumn: EMITIRETIQUETAADICIONAL
+
+		annotation SummarizationSetBy = Automatic
+
+	column UTILIZAPALETIZAREMBARQUE
+		dataType: string
+		lineageTag: 739aec31-d505-4ab5-86ea-14ef5aa7c107
+		summarizeBy: none
+		sourceColumn: UTILIZAPALETIZAREMBARQUE
+
+		annotation SummarizationSetBy = Automatic
+
+	column HORAENTREGAINICIAL
+		dataType: int64
+		formatString: 0
+		lineageTag: 09def5e7-0abc-4bc0-bdb3-f800a46f0884
+		summarizeBy: sum
+		sourceColumn: HORAENTREGAINICIAL
+
+		annotation SummarizationSetBy = Automatic
+
+	column HORAENTREGAFINAL
+		dataType: int64
+		formatString: 0
+		lineageTag: eddb70a8-e80d-40b4-9fe7-35fec003a87f
+		summarizeBy: sum
+		sourceColumn: HORAENTREGAFINAL
+
+		annotation SummarizationSetBy = Automatic
+
+	column EMITIRDESCCOMERCIALBOLETO
+		dataType: string
+		lineageTag: 9e0634f4-67c8-46ce-803a-59c72004409c
+		summarizeBy: none
+		sourceColumn: EMITIRDESCCOMERCIALBOLETO
+
+		annotation SummarizationSetBy = Automatic
+
+	column MSGNOTAFISCAL
+		dataType: string
+		lineageTag: 40f8d01e-6bb8-46c2-b1e0-87b9a43fb0d7
+		summarizeBy: none
+		sourceColumn: MSGNOTAFISCAL
+
+		annotation SummarizationSetBy = Automatic
+
+	column NROCARGAINICIAL
+		dataType: int64
+		formatString: 0
+		lineageTag: 655a2949-92cb-4ab9-b3e2-5828eeb0a36c
+		summarizeBy: sum
+		sourceColumn: NROCARGAINICIAL
+
+		annotation SummarizationSetBy = Automatic
+
+	column NROCARGAFINAL
+		dataType: int64
+		formatString: 0
+		lineageTag: 1df1245e-e092-43dc-9c5c-2b5765613fe8
+		summarizeBy: sum
+		sourceColumn: NROCARGAFINAL
+
+		annotation SummarizationSetBy = Automatic
+
+	column UTILIZAMETA
+		dataType: string
+		lineageTag: 6b03a896-e797-4e01-8548-f041d433c6a2
+		summarizeBy: none
+		sourceColumn: UTILIZAMETA
+
+		annotation SummarizationSetBy = Automatic
+
+	column MSGPEDIDO
+		dataType: string
+		lineageTag: 2e139ec0-9201-4b36-85b1-5f79d9a7ba79
+		summarizeBy: none
+		sourceColumn: MSGPEDIDO
+
+		annotation SummarizationSetBy = Automatic
+
+	column APLICPERCDESCCOMERCIAL
+		dataType: int64
+		formatString: 0
+		lineageTag: fe2f3967-3ec4-4350-b0fe-773d56734135
+		summarizeBy: sum
+		sourceColumn: APLICPERCDESCCOMERCIAL
+
+		annotation SummarizationSetBy = Automatic
+
+	column CLASSIFICARPESO
+		dataType: string
+		lineageTag: 98cf78ac-6c41-4bd3-a617-2ab8541b79eb
+		summarizeBy: none
+		sourceColumn: CLASSIFICARPESO
+
+		annotation SummarizationSetBy = Automatic
+
+	column PERCDESCDEVOLUCAO
+		dataType: double
+		lineageTag: 11880ab7-140a-4844-ba61-f2d1f4c00d35
+		summarizeBy: sum
+		sourceColumn: PERCDESCDEVOLUCAO
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column SEQGRUPODESCONTO
+		dataType: int64
+		formatString: 0
+		lineageTag: efe76e28-9c93-4aff-81f9-fd9b750344f5
+		summarizeBy: sum
+		sourceColumn: SEQGRUPODESCONTO
+
+		annotation SummarizationSetBy = Automatic
+
+	column TIPOINTRASTR
+		dataType: int64
+		formatString: 0
+		lineageTag: 9e978866-a827-4ac9-b6c1-a38f28a39bdd
+		summarizeBy: sum
+		sourceColumn: TIPOINTRASTR
+
+		annotation SummarizationSetBy = Automatic
+
+	column CODINTRASTR
+		dataType: string
+		lineageTag: c6b69c40-71dc-4ec8-a6dd-03bdf019b412
+		summarizeBy: none
+		sourceColumn: CODINTRASTR
+
+		annotation SummarizationSetBy = Automatic
+
+	column CONVNAOPERMOUTROPAGTO
+		dataType: string
+		lineageTag: 4e665102-95c0-4304-be7c-e46fe3b530a1
+		summarizeBy: none
+		sourceColumn: CONVNAOPERMOUTROPAGTO
+
+		annotation SummarizationSetBy = Automatic
+
+	column DTAALTERACAO
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 728ca7e5-4718-4c9c-84ff-3678e3bd0e15
+		summarizeBy: none
+		sourceColumn: DTAALTERACAO
+
+		variation Variation
+			isDefault
+			relationship: 51dcf6b8-a711-4982-8fd6-6a4fcf40e211
+			defaultHierarchy: LocalDateTable_3edbf073-72aa-4b86-b2a9-df515d15ee61.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+	column ENDERECO
+		dataType: string
+		lineageTag: e6c6b5a4-626a-4874-aca8-3c35e35fca6f
+		summarizeBy: none
+		sourceColumn: ENDERECO
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DGE_CLIENTE = m
+		mode: import
+		source =
+				let
+				    Fonte = Oracle.Database("datavale", [HierarchicalNavigation=true, Query="select * from datavale.DGE_CLIENTE"]),
+				    #"Duplicatas Removidas" = Table.Distinct(Fonte, {"SEQPESSOA"})
+				in
+				    #"Duplicatas Removidas"
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

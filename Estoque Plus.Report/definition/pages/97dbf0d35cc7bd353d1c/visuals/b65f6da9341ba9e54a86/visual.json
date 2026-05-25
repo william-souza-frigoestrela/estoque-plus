@@ -1,0 +1,472 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
+  "name": "b65f6da9341ba9e54a86",
+  "position": {
+    "x": 220.29850746268656,
+    "y": 112.83582089552239,
+    "z": 4000,
+    "height": 607.16417910447763,
+    "width": 1053.1343283582089,
+    "tabOrder": 4000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DGEVPB_CADASTROPRODUTO"
+                    }
+                  },
+                  "Property": "GRUPOPRODUTO"
+                }
+              },
+              "queryRef": "DGEVPB_CADASTROPRODUTO.GRUPOPRODUTO",
+              "nativeQueryRef": "Grupo de Produtos",
+              "displayName": "Grupo de Produtos"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DGEVPB_CADASTROPRODUTO"
+                    }
+                  },
+                  "Property": "CodProduto"
+                }
+              },
+              "queryRef": "DGEVPB_CADASTROPRODUTO.CodProduto",
+              "nativeQueryRef": "Código - Produtos",
+              "displayName": "Código - Produtos"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DGEVPB_CADASTROPRODUTO"
+                    }
+                  },
+                  "Property": "UNIDADE"
+                }
+              },
+              "queryRef": "DGEVPB_CADASTROPRODUTO.UNIDADE",
+              "nativeQueryRef": "Un.",
+              "displayName": "Un."
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas"
+                    }
+                  },
+                  "Property": "Peso"
+                }
+              },
+              "queryRef": "Medidas.Peso",
+              "nativeQueryRef": "Kg",
+              "displayName": "Kg"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "ValorizacaoFinal"
+                    }
+                  },
+                  "Property": "VLRPRODUTO"
+                }
+              },
+              "queryRef": "Sum(ValorizacaoFinal.VLRPRODUTO)",
+              "nativeQueryRef": "R$/Unit.",
+              "displayName": "R$/Unit."
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "ValorizacaoFinal"
+                    }
+                  },
+                  "Property": "DTAULTVENDA"
+                }
+              },
+              "queryRef": "ValorizacaoFinal.DTAULTVENDA",
+              "nativeQueryRef": "Data ",
+              "displayName": "Data "
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "ValorizacaoFinal"
+                    }
+                  },
+                  "Property": "BASE"
+                }
+              },
+              "queryRef": "ValorizacaoFinal.BASE",
+              "nativeQueryRef": "Fonte",
+              "displayName": "Fonte"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "DGEVPB_CADASTROPRODUTO"
+                  }
+                },
+                "Property": "GRUPOPRODUTO"
+              }
+            },
+            "direction": "Ascending"
+          }
+        ]
+      }
+    },
+    "objects": {
+      "grid": [
+        {
+          "properties": {
+            "gridHorizontal": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "gridVertical": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "values": [
+        {
+          "properties": {
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "10D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "columnHeaders": [
+        {
+          "properties": {
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#FFFFFF'"
+                    }
+                  }
+                }
+              }
+            },
+            "backColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "ThemeDataColor": {
+                      "ColorId": 3,
+                      "Percent": 0
+                    }
+                  }
+                }
+              }
+            },
+            "bold": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "10D"
+                }
+              }
+            },
+            "autoSizeColumnWidth": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "columnWidth": [
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "391.5380768337616D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "DGEVPB_CADASTROPRODUTO.CodProduto"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "179.3206490229964D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "DGEVPB_CADASTROPRODUTO.GRUPOPRODUTO"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "85.56968623600855D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Medidas.Peso"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "139.97791988064074D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "ValorizacaoFinal.DTAULTVENDA"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "116.65005539194092D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Sum(ValorizacaoFinal.VLRPRODUTO)"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "32D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "DGEVPB_CADASTROPRODUTO.UNIDADE"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "86D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "ValorizacaoFinal.BASE"
+          }
+        }
+      ],
+      "total": [
+        {
+          "properties": {
+            "totals": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "''"
+                }
+              }
+            },
+            "bold": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "07c10d0b30c8c76d2b41",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "DGEVPB_CADASTROPRODUTO"
+              }
+            },
+            "Property": "GRUPOPRODUTO"
+          }
+        },
+        "type": "Categorical",
+        "filter": {
+          "Version": 2,
+          "From": [
+            {
+              "Name": "d",
+              "Entity": "DGEVPB_CADASTROPRODUTO",
+              "Type": 0
+            }
+          ],
+          "Where": [
+            {
+              "Condition": {
+                "In": {
+                  "Expressions": [
+                    {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Source": "d"
+                          }
+                        },
+                        "Property": "GRUPOPRODUTO"
+                      }
+                    }
+                  ],
+                  "Values": [
+                    [
+                      {
+                        "Literal": {
+                          "Value": "'BOVINOS'"
+                        }
+                      }
+                    ],
+                    [
+                      {
+                        "Literal": {
+                          "Value": "'INDUSTRIALIZADOS'"
+                        }
+                      }
+                    ],
+                    [
+                      {
+                        "Literal": {
+                          "Value": "'SUINOS'"
+                        }
+                      }
+                    ],
+                    [
+                      {
+                        "Literal": {
+                          "Value": "'SUINOS - TCHE'"
+                        }
+                      }
+                    ],
+                    [
+                      {
+                        "Literal": {
+                          "Value": "'INDUSTRIALIZADOS - TCHE'"
+                        }
+                      }
+                    ],
+                    [
+                      {
+                        "Literal": {
+                          "Value": "'OVINOS'"
+                        }
+                      }
+                    ],
+                    [
+                      {
+                        "Literal": {
+                          "Value": "'GRAXARIA'"
+                        }
+                      }
+                    ]
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

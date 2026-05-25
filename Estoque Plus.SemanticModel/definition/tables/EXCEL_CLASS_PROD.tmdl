@@ -1,0 +1,83 @@
+table EXCEL_CLASS_PROD
+	lineageTag: 325b868e-6a18-4261-9cef-6cbebf9ba358
+
+	column SEQPRODUTO
+		dataType: int64
+		formatString: 0
+		lineageTag: 4f4ed8a0-e80d-4deb-bf33-818376091a51
+		summarizeBy: none
+		sourceColumn: SEQPRODUTO
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Nome Produto'
+		dataType: string
+		lineageTag: 881a983c-d3e4-4260-82b4-4557ec16951f
+		summarizeBy: none
+		sourceColumn: Nome Produto
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Grupo P'
+		dataType: string
+		lineageTag: 0608d2f5-51f9-4e9a-b4e5-a1737d991d2a
+		summarizeBy: none
+		sourceColumn: Grupo P
+
+		annotation SummarizationSetBy = Automatic
+
+	column Subgrupo
+		dataType: string
+		lineageTag: 26162420-6fcb-4b3f-82eb-6e2b39c2f7a8
+		summarizeBy: none
+		sourceColumn: Subgrupo
+
+		annotation SummarizationSetBy = Automatic
+
+	column Familia
+		dataType: string
+		lineageTag: 41280186-efdc-4240-a8bb-d6e00d1745d2
+		summarizeBy: none
+		sourceColumn: Familia
+
+		annotation SummarizationSetBy = Automatic
+
+	column Mercado
+		dataType: string
+		lineageTag: e293d108-eeed-4b04-b5a5-4c63c695dfb9
+		summarizeBy: none
+		sourceColumn: Mercado
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Categoria para BI'
+		dataType: string
+		lineageTag: 1d84309d-7936-4fc5-a899-7dd4722f6a16
+		summarizeBy: none
+		sourceColumn: Categoria para BI
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Produto Vendido'
+		dataType: string
+		lineageTag: b3b28d80-3169-48d1-a252-8b83db09784e
+		summarizeBy: none
+		sourceColumn: Produto Vendido
+
+		annotation SummarizationSetBy = Automatic
+
+	partition EXCEL_CLASS_PROD = m
+		mode: import
+		source =
+				let
+				    Fonte = Excel.Workbook(File.Contents("\\192.168.2.167\Controladoria\C.I. - CEP\BI- Estoque\EXCEL_CLASS_PROD.xlsx"), null, true),
+				    EXCEL_CLASS_PROD_Sheet = Fonte{[Item="EXCEL_CLASS_PROD",Kind="Sheet"]}[Data],
+				    #"Cabeçalhos Promovidos" = Table.PromoteHeaders(EXCEL_CLASS_PROD_Sheet, [PromoteAllScalars=true]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(#"Cabeçalhos Promovidos",{{"SEQPRODUTO", Int64.Type}, {"Nome Produto", type text}, {"Grupo P", type text}, {"Subgrupo", type text}, {"Familia", type text}, {"Mercado", type text}, {"Categoria para BI", type text}, {"Produto Vendido", type text}})
+				in
+				    #"Tipo Alterado"
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

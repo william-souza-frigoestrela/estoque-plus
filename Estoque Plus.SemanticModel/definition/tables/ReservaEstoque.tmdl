@@ -1,0 +1,158 @@
+table ReservaEstoque
+	lineageTag: 01e6f0e4-ca42-4698-8228-788b1980c5fb
+
+	column NROPEDIDO
+		dataType: int64
+		formatString: 0
+		lineageTag: 78fd13eb-06ad-4e20-bd17-0fb9e9092c4c
+		summarizeBy: sum
+		sourceColumn: NROPEDIDO
+
+		annotation SummarizationSetBy = Automatic
+
+	column SEQPESSOA
+		dataType: int64
+		formatString: 0
+		lineageTag: bafe0741-c20c-42b8-bf4f-30db73524ecd
+		summarizeBy: sum
+		sourceColumn: SEQPESSOA
+
+		annotation SummarizationSetBy = Automatic
+
+	column CLIENTE
+		dataType: string
+		lineageTag: ac54beb4-fbeb-4f19-ac68-48da785b356c
+		summarizeBy: none
+		sourceColumn: CLIENTE
+
+		annotation SummarizationSetBy = Automatic
+
+	column DTAPEDIDO
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: c2be3621-952e-43e5-9606-650f49efc8dc
+		summarizeBy: none
+		sourceColumn: DTAPEDIDO
+
+		variation Variation
+			isDefault
+			relationship: 40ff247d-ec97-4fc3-99a4-93cd9cdaeb5f
+			defaultHierarchy: LocalDateTable_8b783ec5-6c21-4388-b79c-8bf10f5db2af.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+	column DTAEMBARQUE
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 763c1731-f53a-46b5-9697-00de4d16faba
+		summarizeBy: none
+		sourceColumn: DTAEMBARQUE
+
+		variation Variation
+			isDefault
+			relationship: 618f6ae5-56e9-4f05-959a-06c1ce8a1112
+			defaultHierarchy: LocalDateTable_079c0ce0-95b5-49f6-832c-633833bf752a.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+	column SEQPRODUTO
+		dataType: int64
+		formatString: 0
+		lineageTag: d9e23987-593f-4c8e-bc8b-0175b08a667f
+		summarizeBy: sum
+		sourceColumn: SEQPRODUTO
+
+		annotation SummarizationSetBy = Automatic
+
+	column PRODUTO
+		dataType: string
+		lineageTag: 9c5bc1d1-ea41-4142-b459-ce836c42aec0
+		summarizeBy: none
+		sourceColumn: PRODUTO
+
+		annotation SummarizationSetBy = Automatic
+
+	column QTDPEDIDA
+		dataType: double
+		lineageTag: 14c6711b-2dfe-484d-8743-6d5ed8a02fbc
+		summarizeBy: sum
+		sourceColumn: QTDPEDIDA
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column PESOPEDIDO
+		dataType: double
+		lineageTag: 83d8f756-4bcc-45c5-8318-11dc4448d92e
+		summarizeBy: sum
+		sourceColumn: PESOPEDIDO
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column SEQEMBALAGEM
+		dataType: int64
+		formatString: 0
+		lineageTag: 61332169-f71a-4783-932c-62a6ddbe7a38
+		summarizeBy: sum
+		sourceColumn: SEQEMBALAGEM
+
+		annotation SummarizationSetBy = Automatic
+
+	column Pk = ReservaEstoque[SEQPRODUTO]&"-"&ReservaEstoque[SEQEMBALAGEM]
+		lineageTag: 80fdfaca-9d25-40dc-b374-9b6e4bb372ac
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column PKPedido = ReservaEstoque[NROPEDIDO]&"-"&ReservaEstoque[SEQPRODUTO]
+		lineageTag: 0d63c6f4-6d70-4617-8f1c-614024b2e0e4
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Vlr Unitario' = RELATED(PedidoADM[VLRUNITARIO])
+		lineageTag: 630f9af8-4d9b-48bb-b39b-0cacc901d2bc
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Tipo Calculo' = RELATED(PedidoADM[TIPOCALCPRODUTO])
+		formatString: 0
+		lineageTag: 54ccb0ba-be87-4166-9e3e-8debd20dd88a
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Valor Total' = ```
+			
+			IF(
+			    ReservaEstoque[Tipo Calculo] = 2,
+			    ReservaEstoque[PesoPedido] * ReservaEstoque[Vlr Unitario],
+			    ReservaEstoque[QtdPedida] * ReservaEstoque[Vlr Unitario]
+			)
+			
+			```
+		lineageTag: e27b7553-4e99-4584-9b11-53b3c0104e33
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition ReservaEstoque = m
+		mode: import
+		source =
+				let
+				    Fonte = Oracle.Database("DATAVALE", [HierarchicalNavigation=true, Query="#(lf)Select p.nropedido,#(lf)       p.seqpessoa,#(lf)       ps.nomerazao  as cliente,#(lf)       p.dtapedido,#(lf)       p.dtaembarque,#(lf)       pi.seqproduto,#(lf)       pi.seqembalagem,#(lf)       pr.descricao  as produto,#(lf)       #(lf)       Round(Decode(NVL(Pi.QtdPedida, 0),#(lf)                    0,#(lf)                    Round(Pi.PesoPedido / Pei.PesoMedio, 3),#(lf)                    Pi.QtdPedida) -#(lf)           DPKG_INDUSTRIA.DINF_Estoque@DTVIND02('DIN_PEDIDOITEM',#(lf)                                         Pi.SeqPedidoItem,#(lf)                                         P.TipoNota,#(lf)                                         'Quantidade',#(lf)                                         P.NroPlanta),#(lf)             decode(U.MovimentaDecimal, 'S', 3, 0)) as QtdPedida,#(lf)       Decode(NVL(Pi.PesoPedido, 0),#(lf)              0,#(lf)              Round(Pi.QtdPedida * Pe.PesoMedio, 3),#(lf)              Pi.PesoPedido) -#(lf)       DPKG_INDUSTRIA.DINF_Estoque@DTVIND02('DIN_PEDIDOITEM',#(lf)                                   Pi.SeqPedidoItem,#(lf)                                   P.TipoNota,#(lf)                                   'PesoLiquido',#(lf)                                   P.NroPlanta) as PesoPedido#(lf)  From DIN_PedidoItem@Dtvind02 Pi,#(lf)       DIN_Pedido@Dtvind02           P,#(lf)       DIN_ProdutoEmbalagem@Dtvind02 Pe,#(lf)       DIN_ProdutoEmbalagem@Dtvind02 Pei,#(lf)       DIN_Unidade@Dtvind02          U,#(lf)       DIN_PRODUTO@Dtvind02          PR,#(lf)       DIN_PESSOA@Dtvind02           PS#(lf) Where U.Unidade = Pe.Unidade#(lf)   And Pei.EmbalagemIndustriaPadrao = 'S'#(lf)   And Pei.SeqProduto = Pi.SeqProduto#(lf)   And Pi.SeqPedido = P.SeqPedido#(lf)   And P.Status In (1, 2, 3, 9)#(lf)   And Pe.SeqEmbalagem = Pi.SeqEmbalagem#(lf)   and pi.seqproduto = pr.seqproduto#(lf)   and p.seqpessoa = ps.seqpessoa#(lf)   And P.TipoNota = 'S'#(lf)   And p.dtaembarque >= TRUNC(SYSDATE)#(lf)   AND pr.GrupoProd IN (1, 2, 3, 79, 80, 89)#(lf)   And Decode(P.Status, 9, SysDate, P.DtaEmbarque) <=#(lf)       Decode(P.Status,#(lf)              9,#(lf)              P.DtaHoraCancelamento + 0 / 1440,#(lf)              Trunc(SysDate) + 2)#(lf)              #(lf)UNION ALL #(lf)#(lf)Select p.nropedido,#(lf)       p.seqpessoa,#(lf)       ps.nomerazao  as cliente,#(lf)       p.dtapedido,#(lf)       p.dtaembarque,#(lf)       pi.seqproduto,#(lf)       pi.seqembalagem,#(lf)       pr.descricao  as produto,#(lf)       #(lf)       Round(Decode(NVL(Pi.QtdPedida, 0),#(lf)                    0,#(lf)                    Round(Pi.PesoPedido / Pei.PesoMedio, 3),#(lf)                    Pi.QtdPedida) -#(lf)             DPKG_INDUSTRIA.DINF_Estoque@DTVIND04('DIN_PEDIDOITEM',#(lf)                                         Pi.SeqPedidoItem,#(lf)                                         P.TipoNota,#(lf)                                         'Quantidade',#(lf)                                         P.NroPlanta),#(lf)             decode(U.MovimentaDecimal, 'S', 3, 0)) as QtdPedida,#(lf)       Decode(NVL(Pi.PesoPedido, 0),#(lf)              0,#(lf)              Round(Pi.QtdPedida * Pe.PesoMedio, 3),#(lf)              Pi.PesoPedido) -#(lf)       DPKG_INDUSTRIA.DINF_Estoque@DTVIND04('DIN_PEDIDOITEM',#(lf)                                   Pi.SeqPedidoItem,#(lf)                                   P.TipoNota,#(lf)                                   'PesoLiquido',#(lf)                                   P.NroPlanta) as PesoPedido#(lf)  From DIN_PedidoItem@Dtvind04 Pi,#(lf)       DIN_Pedido@Dtvind04           P,#(lf)       DIN_ProdutoEmbalagem@Dtvind04 Pe,#(lf)       DIN_ProdutoEmbalagem@Dtvind04 Pei,#(lf)       DIN_Unidade@Dtvind04          U,#(lf)       DIN_PRODUTO@Dtvind04          PR,#(lf)       DIN_PESSOA@Dtvind04           PS#(lf) Where U.Unidade = Pe.Unidade#(lf)   And Pei.EmbalagemIndustriaPadrao = 'S'#(lf)   And Pei.SeqProduto = Pi.SeqProduto#(lf)   And Pi.SeqPedido = P.SeqPedido#(lf)   And P.Status In (1, 2, 3, 9)#(lf)   And Pe.SeqEmbalagem = Pi.SeqEmbalagem#(lf)   and pi.seqproduto = pr.seqproduto#(lf)   and p.seqpessoa = ps.seqpessoa#(lf)   And P.TipoNota = 'S'#(lf)   And p.dtaembarque >= TRUNC(SYSDATE)#(lf)   AND pr.GrupoProd IN (1, 2, 3, 79, 80, 89)#(lf)   And Decode(P.Status, 9, SysDate, P.DtaEmbarque) <=#(lf)       Decode(P.Status,#(lf)              9,#(lf)              P.DtaHoraCancelamento + 0 / 1440,#(lf)              Trunc(SysDate) + 2)   #(lf)              #(lf)UNION ALL #(lf)#(lf)Select p.nropedido,#(lf)       p.seqpessoa,#(lf)       ps.nomerazao  as cliente,#(lf)       p.dtapedido,#(lf)       p.dtaembarque,#(lf)       pi.seqproduto,#(lf)       pi.seqembalagem,#(lf)       pr.descricao  as produto,#(lf)       #(lf)       Round(Decode(NVL(Pi.QtdPedida, 0),#(lf)                    0,#(lf)                    Round(Pi.PesoPedido / Pei.PesoMedio, 3),#(lf)                    Pi.QtdPedida) -#(lf)             DPKG_INDUSTRIA.DINF_Estoque@DTVIND12('DIN_PEDIDOITEM',#(lf)                                         Pi.SeqPedidoItem,#(lf)                                         P.TipoNota,#(lf)                                         'Quantidade',#(lf)                                         P.NroPlanta),#(lf)             decode(U.MovimentaDecimal, 'S', 3, 0)) as QtdPedida,#(lf)       Decode(NVL(Pi.PesoPedido, 0),#(lf)              0,#(lf)              Round(Pi.QtdPedida * Pe.PesoMedio, 3),#(lf)              Pi.PesoPedido) -#(lf)       DPKG_INDUSTRIA.DINF_Estoque@DTVIND12('DIN_PEDIDOITEM',#(lf)                                   Pi.SeqPedidoItem,#(lf)                                   P.TipoNota,#(lf)                                   'PesoLiquido',#(lf)                                   P.NroPlanta) as PesoPedido#(lf)  From DIN_PedidoItem@Dtvind12 Pi,#(lf)       DIN_Pedido@Dtvind12           P,#(lf)       DIN_ProdutoEmbalagem@Dtvind12 Pe,#(lf)       DIN_ProdutoEmbalagem@Dtvind12 Pei,#(lf)       DIN_Unidade@Dtvind12          U,#(lf)       DIN_PRODUTO@Dtvind12          PR,#(lf)       DIN_PESSOA@Dtvind12           PS#(lf) Where U.Unidade = Pe.Unidade#(lf)   And Pei.EmbalagemIndustriaPadrao = 'S'#(lf)   And Pei.SeqProduto = Pi.SeqProduto#(lf)   And Pi.SeqPedido = P.SeqPedido#(lf)   And P.Status In (1, 2, 3, 9)#(lf)   And Pe.SeqEmbalagem = Pi.SeqEmbalagem#(lf)   and pi.seqproduto = pr.seqproduto#(lf)   and p.seqpessoa = ps.seqpessoa#(lf)   And P.TipoNota = 'S'#(lf)   And p.dtaembarque >= TRUNC(SYSDATE)#(lf)   AND pr.GrupoProd IN (1, 2, 3, 79, 80, 89)#(lf)   And Decode(P.Status, 9, SysDate, P.DtaEmbarque) <=#(lf)       Decode(P.Status,#(lf)              9,#(lf)              P.DtaHoraCancelamento + 0 / 1440,#(lf)              Trunc(SysDate) + 2)              #(lf)                         #(lf)UNION ALL #(lf)#(lf)Select p.nropedido,#(lf)       p.seqpessoa,#(lf)       ps.nomerazao  as cliente,#(lf)       p.dtapedido,#(lf)       p.dtaembarque,#(lf)       pi.seqproduto,#(lf)       pi.seqembalagem,#(lf)       pr.descricao  as produto,#(lf)       #(lf)       Round(Decode(NVL(Pi.QtdPedida, 0),#(lf)                    0,#(lf)                    Round(Pi.PesoPedido / Pei.PesoMedio, 3),#(lf)                    Pi.QtdPedida) -#(lf)             DPKG_INDUSTRIA.DINF_Estoque@DTVIND18('DIN_PEDIDOITEM',#(lf)                                         Pi.SeqPedidoItem,#(lf)                                         P.TipoNota,#(lf)                                         'Quantidade',#(lf)                                         P.NroPlanta),#(lf)             decode(U.MovimentaDecimal, 'S', 3, 0)) as QtdPedida,#(lf)       Decode(NVL(Pi.PesoPedido, 0),#(lf)              0,#(lf)              Round(Pi.QtdPedida * Pe.PesoMedio, 3),#(lf)              Pi.PesoPedido) -#(lf)       DPKG_INDUSTRIA.DINF_Estoque@DTVIND18('DIN_PEDIDOITEM',#(lf)                                   Pi.SeqPedidoItem,#(lf)                                   P.TipoNota,#(lf)                                   'PesoLiquido',#(lf)                                   P.NroPlanta) as PesoPedido#(lf)  From DIN_PedidoItem@Dtvind18 Pi,#(lf)       DIN_Pedido@Dtvind18           P,#(lf)       DIN_ProdutoEmbalagem@Dtvind18 Pe,#(lf)       DIN_ProdutoEmbalagem@Dtvind18 Pei,#(lf)       DIN_Unidade@Dtvind18          U,#(lf)       DIN_PRODUTO@Dtvind18          PR,#(lf)       DIN_PESSOA@Dtvind18           PS#(lf) Where U.Unidade = Pe.Unidade#(lf)   And Pei.EmbalagemIndustriaPadrao = 'S'#(lf)   And Pei.SeqProduto = Pi.SeqProduto#(lf)   And Pi.SeqPedido = P.SeqPedido#(lf)   And P.Status In (1, 2, 3, 9)#(lf)   And Pe.SeqEmbalagem = Pi.SeqEmbalagem#(lf)   and pi.seqproduto = pr.seqproduto#(lf)   and p.seqpessoa = ps.seqpessoa#(lf)   And P.TipoNota = 'S'#(lf)   And p.dtaembarque >= TRUNC(SYSDATE)#(lf)   AND pr.GrupoProd IN (1, 2, 3, 79, 80, 89)#(lf)   And Decode(P.Status, 9, SysDate, P.DtaEmbarque) <=#(lf)       Decode(P.Status,#(lf)              9,#(lf)              P.DtaHoraCancelamento + 0 / 1440,#(lf)              Trunc(SysDate) + 2)#(lf)              #(lf)UNION ALL #(lf)#(lf)Select p.nropedido,#(lf)       p.seqpessoa,#(lf)       ps.nomerazao  as cliente,#(lf)       p.dtapedido,#(lf)       p.dtaembarque,#(lf)       pi.seqproduto,#(lf)       pi.seqembalagem,#(lf)       pr.descricao  as produto,#(lf)       #(lf)       Round(Decode(NVL(Pi.QtdPedida, 0),#(lf)                    0,#(lf)                    Round(Pi.PesoPedido / Pei.PesoMedio, 3),#(lf)                    Pi.QtdPedida) -#(lf)             DPKG_INDUSTRIA.DINF_Estoque@DTVIND27('DIN_PEDIDOITEM',#(lf)                                         Pi.SeqPedidoItem,#(lf)                                         P.TipoNota,#(lf)                                         'Quantidade',#(lf)                                         P.NroPlanta),#(lf)             decode(U.MovimentaDecimal, 'S', 3, 0)) as QtdPedida,#(lf)       Decode(NVL(Pi.PesoPedido, 0),#(lf)              0,#(lf)              Round(Pi.QtdPedida * Pe.PesoMedio, 3),#(lf)              Pi.PesoPedido) -#(lf)       DPKG_INDUSTRIA.DINF_Estoque@DTVIND27('DIN_PEDIDOITEM',#(lf)                                   Pi.SeqPedidoItem,#(lf)                                   P.TipoNota,#(lf)                                   'PesoLiquido',#(lf)                                   P.NroPlanta) as PesoPedido#(lf)  From DIN_PedidoItem@Dtvind27 Pi,#(lf)       DIN_Pedido@Dtvind27           P,#(lf)       DIN_ProdutoEmbalagem@Dtvind27 Pe,#(lf)       DIN_ProdutoEmbalagem@Dtvind27 Pei,#(lf)       DIN_Unidade@Dtvind27          U,#(lf)       DIN_PRODUTO@Dtvind27          PR,#(lf)       DIN_PESSOA@Dtvind27           PS#(lf) Where U.Unidade = Pe.Unidade#(lf)   And Pei.EmbalagemIndustriaPadrao = 'S'#(lf)   And Pei.SeqProduto = Pi.SeqProduto#(lf)   And Pi.SeqPedido = P.SeqPedido#(lf)   And P.Status In (1, 2, 3, 9)#(lf)   And Pe.SeqEmbalagem = Pi.SeqEmbalagem#(lf)   and pi.seqproduto = pr.seqproduto#(lf)   and p.seqpessoa = ps.seqpessoa#(lf)   And P.TipoNota = 'S'#(lf)   And p.dtaembarque >= TRUNC(SYSDATE)#(lf)   AND pr.GrupoProd IN (1, 2, 3, 79, 80, 89)#(lf)   And Decode(P.Status, 9, SysDate, P.DtaEmbarque) <=#(lf)       Decode(P.Status,#(lf)              9,#(lf)              P.DtaHoraCancelamento + 0 / 1440,#(lf)              Trunc(SysDate) + 2)              #(lf)                         #(lf)                            #(lf)UNION ALL #(lf)#(lf)Select p.nropedido,#(lf)       p.seqpessoa,#(lf)       ps.nomerazao  as cliente,#(lf)       p.dtapedido,#(lf)       p.dtaembarque,#(lf)       pi.seqproduto,#(lf)       pi.seqembalagem,#(lf)       pr.descricao  as produto,#(lf)       #(lf)       Round(Decode(NVL(Pi.QtdPedida, 0),#(lf)                    0,#(lf)                    Round(Pi.PesoPedido / Pei.PesoMedio, 3),#(lf)                    Pi.QtdPedida) -#(lf)             DPKG_INDUSTRIA.DINF_Estoque@DTVIND32('DIN_PEDIDOITEM',#(lf)                                         Pi.SeqPedidoItem,#(lf)                                         P.TipoNota,#(lf)                                         'Quantidade',#(lf)                                         P.NroPlanta),#(lf)             decode(U.MovimentaDecimal, 'S', 3, 0)) as QtdPedida,#(lf)       Decode(NVL(Pi.PesoPedido, 0),#(lf)              0,#(lf)              Round(Pi.QtdPedida * Pe.PesoMedio, 3),#(lf)              Pi.PesoPedido) -#(lf)       DPKG_INDUSTRIA.DINF_Estoque@DTVIND32('DIN_PEDIDOITEM',#(lf)                                   Pi.SeqPedidoItem,#(lf)                                   P.TipoNota,#(lf)                                   'PesoLiquido',#(lf)                                   P.NroPlanta) as PesoPedido#(lf)  From DIN_PedidoItem@Dtvind32 Pi,#(lf)       DIN_Pedido@Dtvind32           P,#(lf)       DIN_ProdutoEmbalagem@Dtvind32 Pe,#(lf)       DIN_ProdutoEmbalagem@Dtvind32 Pei,#(lf)       DIN_Unidade@Dtvind32          U,#(lf)       DIN_PRODUTO@Dtvind32          PR,#(lf)       DIN_PESSOA@Dtvind32           PS#(lf) Where U.Unidade = Pe.Unidade#(lf)   And Pei.EmbalagemIndustriaPadrao = 'S'#(lf)   And Pei.SeqProduto = Pi.SeqProduto#(lf)   And Pi.SeqPedido = P.SeqPedido#(lf)   And P.Status In (1, 2, 3, 9)#(lf)   And Pe.SeqEmbalagem = Pi.SeqEmbalagem#(lf)   and pi.seqproduto = pr.seqproduto#(lf)   and p.seqpessoa = ps.seqpessoa#(lf)   And P.TipoNota = 'S'#(lf)   And p.dtaembarque >= TRUNC(SYSDATE)#(lf)   AND pr.GrupoProd IN (1, 2, 3, 79, 80, 89)#(lf)   And Decode(P.Status, 9, SysDate, P.DtaEmbarque) <=#(lf)       Decode(P.Status,#(lf)              9,#(lf)              P.DtaHoraCancelamento + 0 / 1440,#(lf)              Trunc(SysDate) + 2)   #(lf)              #(lf)                         #(lf)UNION ALL #(lf)#(lf)Select p.nropedido,#(lf)       p.seqpessoa,#(lf)       ps.nomerazao  as cliente,#(lf)       p.dtapedido,#(lf)       p.dtaembarque,#(lf)       pi.seqproduto,#(lf)       pi.seqembalagem,#(lf)       pr.descricao  as produto,#(lf)       #(lf)       Round(Decode(NVL(Pi.QtdPedida, 0),#(lf)                    0,#(lf)                    Round(Pi.PesoPedido / Pei.PesoMedio, 3),#(lf)                    Pi.QtdPedida) -#(lf)             DPKG_INDUSTRIA.DINF_Estoque@DTVIND72('DIN_PEDIDOITEM',#(lf)                                         Pi.SeqPedidoItem,#(lf)                                         P.TipoNota,#(lf)                                         'Quantidade',#(lf)                                         P.NroPlanta),#(lf)             decode(U.MovimentaDecimal, 'S', 3, 0)) as QtdPedida,#(lf)       Decode(NVL(Pi.PesoPedido, 0),#(lf)              0,#(lf)              Round(Pi.QtdPedida * Pe.PesoMedio, 3),#(lf)              Pi.PesoPedido) -#(lf)       DPKG_INDUSTRIA.DINF_Estoque@DTVIND72('DIN_PEDIDOITEM',#(lf)                                   Pi.SeqPedidoItem,#(lf)                                   P.TipoNota,#(lf)                                   'PesoLiquido',#(lf)                                   P.NroPlanta) as PesoPedido#(lf)  From DIN_PedidoItem@Dtvind72 Pi,#(lf)       DIN_Pedido@Dtvind72           P,#(lf)       DIN_ProdutoEmbalagem@Dtvind72 Pe,#(lf)       DIN_ProdutoEmbalagem@Dtvind72 Pei,#(lf)       DIN_Unidade@Dtvind72          U,#(lf)       DIN_PRODUTO@Dtvind72          PR,#(lf)       DIN_PESSOA@Dtvind72           PS#(lf) Where U.Unidade = Pe.Unidade#(lf)   And Pei.EmbalagemIndustriaPadrao = 'S'#(lf)   And Pei.SeqProduto = Pi.SeqProduto#(lf)   And Pi.SeqPedido = P.SeqPedido#(lf)   And P.Status In (1, 2, 3, 9)#(lf)   And Pe.SeqEmbalagem = Pi.SeqEmbalagem#(lf)   and pi.seqproduto = pr.seqproduto#(lf)   and p.seqpessoa = ps.seqpessoa#(lf)   And P.TipoNota = 'S'#(lf)   And p.dtaembarque >= TRUNC(SYSDATE)#(lf)   AND pr.GrupoProd IN (1, 2, 3, 79, 80, 89)#(lf)   And Decode(P.Status, 9, SysDate, P.DtaEmbarque) <=#(lf)       Decode(P.Status,#(lf)              9,#(lf)              P.DtaHoraCancelamento + 0 / 1440,#(lf)              Trunc(SysDate) + 2)#(lf)              #(lf)UNION ALL #(lf)#(lf)Select p.nropedido,#(lf)       p.seqpessoa,#(lf)       ps.nomerazao  as cliente,#(lf)       p.dtapedido,#(lf)       p.dtaembarque,#(lf)       pi.seqproduto,#(lf)       pi.seqembalagem,#(lf)       pr.descricao  as produto,#(lf)       #(lf)       Round(Decode(NVL(Pi.QtdPedida, 0),#(lf)                    0,#(lf)                    Round(Pi.PesoPedido / Pei.PesoMedio, 3),#(lf)                    Pi.QtdPedida) -#(lf)             DPKG_INDUSTRIA.DINF_Estoque@DTVIND104('DIN_PEDIDOITEM',#(lf)                                         Pi.SeqPedidoItem,#(lf)                                         P.TipoNota,#(lf)                                         'Quantidade',#(lf)                                         P.NroPlanta),#(lf)             decode(U.MovimentaDecimal, 'S', 3, 0)) as QtdPedida,#(lf)       Decode(NVL(Pi.PesoPedido, 0),#(lf)              0,#(lf)              Round(Pi.QtdPedida * Pe.PesoMedio, 3),#(lf)              Pi.PesoPedido) -#(lf)       DPKG_INDUSTRIA.DINF_Estoque@DTVIND104('DIN_PEDIDOITEM',#(lf)                                   Pi.SeqPedidoItem,#(lf)                                   P.TipoNota,#(lf)                                   'PesoLiquido',#(lf)                                   P.NroPlanta) as PesoPedido#(lf)  From DIN_PedidoItem@Dtvind104 Pi,#(lf)       DIN_Pedido@Dtvind104           P,#(lf)       DIN_ProdutoEmbalagem@Dtvind104 Pe,#(lf)       DIN_ProdutoEmbalagem@Dtvind104 Pei,#(lf)       DIN_Unidade@Dtvind104          U,#(lf)       DIN_PRODUTO@Dtvind104          PR,#(lf)       DIN_PESSOA@Dtvind104           PS#(lf) Where U.Unidade = Pe.Unidade#(lf)   And Pei.EmbalagemIndustriaPadrao = 'S'#(lf)   And Pei.SeqProduto = Pi.SeqProduto#(lf)   And Pi.SeqPedido = P.SeqPedido#(lf)   And P.Status In (1, 2, 3, 9)#(lf)   And Pe.SeqEmbalagem = Pi.SeqEmbalagem#(lf)   and pi.seqproduto = pr.seqproduto#(lf)   and p.seqpessoa = ps.seqpessoa#(lf)   And P.TipoNota = 'S'#(lf)   And p.dtaembarque >= TRUNC(SYSDATE)#(lf)   AND pr.GrupoProd IN (1, 2, 3, 79, 80, 89)#(lf)   And Decode(P.Status, 9, SysDate, P.DtaEmbarque) <=#(lf)       Decode(P.Status,#(lf)              9,#(lf)              P.DtaHoraCancelamento + 0 / 1440,#(lf)              Trunc(SysDate) + 2)              #(lf)                         #(lf)                            #(lf)                         #(lf)                         #(lf)                        #(lf)"])
+				in
+				    Fonte
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navegação
+

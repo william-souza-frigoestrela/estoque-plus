@@ -1,0 +1,31 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
+  "name": "fd4060e0672a34deb4c2",
+  "position": {
+    "x": 0,
+    "y": 92.855661137008425,
+    "z": 12000,
+    "height": 543.6952380952381,
+    "width": 212.11428571428573,
+    "tabOrder": 5000
+  },
+  "visualGroup": {
+    "displayName": "MenuFiltrosInicial",
+    "groupMode": "ScaleMode",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "altText": {
+              "expr": {
+                "Literal": {
+                  "Value": "''"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

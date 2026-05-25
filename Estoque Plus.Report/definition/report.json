@@ -1,0 +1,154 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/report/3.3.0/schema.json",
+  "themeCollection": {
+    "baseTheme": {
+      "name": "CY25SU10",
+      "reportVersionAtImport": {
+        "visual": "2.1.0",
+        "report": "3.0.0",
+        "page": "2.3.0"
+      },
+      "type": "SharedResources"
+    }
+  },
+  "objects": {
+    "section": [
+      {
+        "properties": {
+          "verticalAlignment": {
+            "expr": {
+              "Literal": {
+                "Value": "'Top'"
+              }
+            }
+          }
+        }
+      }
+    ],
+    "outspacePane": [
+      {
+        "properties": {
+          "expanded": {
+            "expr": {
+              "Literal": {
+                "Value": "false"
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  "resourcePackages": [
+    {
+      "name": "RegisteredResources",
+      "type": "RegisteredResources",
+      "items": [
+        {
+          "name": "_VendasMI94950122178664.png",
+          "path": "_VendasMI94950122178664.png",
+          "type": "Image"
+        },
+        {
+          "name": "Bloqueado5116383889400514.png",
+          "path": "Bloqueado5116383889400514.png",
+          "type": "Image"
+        },
+        {
+          "name": "Conferencia_Preco6791112678655019.png",
+          "path": "Conferencia_Preco6791112678655019.png",
+          "type": "Image"
+        },
+        {
+          "name": "Conggelamento09545631928533171.png",
+          "path": "Conggelamento09545631928533171.png",
+          "type": "Image"
+        },
+        {
+          "name": "Controladoria4534706236277759.png",
+          "path": "Controladoria4534706236277759.png",
+          "type": "Image"
+        },
+        {
+          "name": "Designer_(3)08336867295846362.png",
+          "path": "Designer_(3)08336867295846362.png",
+          "type": "Image"
+        },
+        {
+          "name": "Detalhado9124377241099835.png",
+          "path": "Detalhado9124377241099835.png",
+          "type": "Image"
+        },
+        {
+          "name": "DisponivelVenda5358039853794416.png",
+          "path": "DisponivelVenda5358039853794416.png",
+          "type": "Image"
+        },
+        {
+          "name": "Estoque_Venda2792003082130641.png",
+          "path": "Estoque_Venda2792003082130641.png",
+          "type": "Image"
+        },
+        {
+          "name": "Estrela37016036886474035.png",
+          "path": "Estrela37016036886474035.png",
+          "type": "Image"
+        },
+        {
+          "name": "LogoMakr-8t0DlO21689978488844397.png",
+          "path": "LogoMakr-8t0DlO21689978488844397.png",
+          "type": "Image"
+        },
+        {
+          "name": "Maturacao09571163488408119.png",
+          "path": "Maturacao09571163488408119.png",
+          "type": "Image"
+        },
+        {
+          "name": "Tecnologia_da_Informa__o3202987349288645.svg",
+          "path": "Tecnologia_da_Informa__o3202987349288645.svg",
+          "type": "Image"
+        },
+        {
+          "name": "Tecnologia_da_Informa__o5721361955696351.png",
+          "path": "Tecnologia_da_Informa__o5721361955696351.png",
+          "type": "Image"
+        },
+        {
+          "name": "Tecnologia_da_Informa__o8582226800612714.png",
+          "path": "Tecnologia_da_Informa__o8582226800612714.png",
+          "type": "Image"
+        },
+        {
+          "name": "Transito5869546658267101.png",
+          "path": "Transito5869546658267101.png",
+          "type": "Image"
+        },
+        {
+          "name": "Valide_Produtos03145826370677285.png",
+          "path": "Valide_Produtos03145826370677285.png",
+          "type": "Image"
+        }
+      ]
+    },
+    {
+      "name": "SharedResources",
+      "type": "SharedResources",
+      "items": [
+        {
+          "name": "CY25SU10",
+          "path": "BaseThemes/CY25SU10.json",
+          "type": "BaseTheme"
+        }
+      ]
+    }
+  ],
+  "settings": {
+    "useStylableVisualContainerHeader": true,
+    "exportDataMode": "AllowSummarized",
+    "defaultDrillFilterOtherVisuals": true,
+    "allowChangeFilterTypes": true,
+    "useEnhancedTooltips": true,
+    "useDefaultAggregateDisplayName": true
+  }
+}

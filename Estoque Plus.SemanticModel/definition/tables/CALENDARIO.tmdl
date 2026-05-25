@@ -1,0 +1,179 @@
+table CALENDARIO
+	lineageTag: 12dba7b9-2d87-406d-accf-f44c1f592592
+
+	column Data
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		lineageTag: dfb7308c-2637-40ca-a0b4-91fa3b94ff3c
+		summarizeBy: none
+		sourceColumn: Data
+
+		variation Variation
+			isDefault
+			relationship: e846b4b5-35bc-4003-bcab-bfe979a244b5
+			defaultHierarchy: LocalDateTable_58023958-3ebf-441f-be3e-6382db9a811a.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column Ano
+		dataType: int64
+		formatString: 0
+		lineageTag: dff14ac2-022e-475a-ba8b-741de5a33e3a
+		summarizeBy: sum
+		sourceColumn: Ano
+
+		annotation SummarizationSetBy = Automatic
+
+	column Mês
+		dataType: int64
+		formatString: 0
+		lineageTag: 3104f291-1d93-4bf3-a883-dc34d2a6ebfd
+		summarizeBy: sum
+		sourceColumn: Mês
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Nome do Mês'
+		dataType: string
+		lineageTag: 3f60970c-6715-4f37-a006-228dc1714e93
+		summarizeBy: none
+		sourceColumn: Nome do Mês
+
+		annotation SummarizationSetBy = Automatic
+
+	column Dia
+		dataType: int64
+		formatString: 0
+		lineageTag: a9079b09-3ab0-4c7e-b0e0-5b06bc6a7b92
+		summarizeBy: sum
+		sourceColumn: Dia
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Dia da Semana'
+		dataType: int64
+		formatString: 0
+		lineageTag: 86e0a6b6-4cad-49ff-8399-5835d59697c1
+		summarizeBy: sum
+		sourceColumn: Dia da Semana
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Nome do Dia'
+		dataType: string
+		lineageTag: 5ecb1f9b-ad19-405b-a6b4-b46cd7ff5b68
+		summarizeBy: none
+		sourceColumn: Nome do Dia
+
+		annotation SummarizationSetBy = Automatic
+
+	column Mês/Ano
+		dataType: string
+		lineageTag: a27ac4bb-aebc-472b-a553-b112e74e6d5a
+		summarizeBy: none
+		sourceColumn: Mês/Ano
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Contador MesAno'
+		dataType: int64
+		formatString: 0
+		lineageTag: 26516bee-7e47-421c-9d47-6b4d4eefdb5c
+		summarizeBy: sum
+		sourceColumn: Contador MesAno
+
+		annotation SummarizationSetBy = Automatic
+
+	column AnoMes
+		dataType: int64
+		formatString: 0
+		lineageTag: f4bda42c-aa14-4be7-86d3-fa8351d3f6a6
+		summarizeBy: sum
+		sourceColumn: AnoMes
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Mês Abrev.'
+		dataType: string
+		lineageTag: 4f61a3a9-a7e7-4c3f-a1b5-30b0bd73d214
+		summarizeBy: none
+		sourceColumn: Mês Abrev.
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Semana do Ano'
+		dataType: int64
+		formatString: 0
+		lineageTag: 9c45d779-85d5-4427-aa0f-7125810fbbca
+		summarizeBy: sum
+		sourceColumn: Semana do Ano
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Dia Util' = ```
+			
+			VAR EhFinalDeSemana =
+			    WEEKDAY ( CALENDARIO[Data], 2 ) >= 6
+			
+			VAR EhFeriado =
+			    CALCULATE (
+			        COUNTROWS ( FERIADOS ),
+			        FILTER (
+			            ALL ( FERIADOS ),
+			            FERIADOS[Data] = CALENDARIO[Data]
+			        )
+			    ) > 0
+			
+			RETURN
+			IF (
+			    EhFinalDeSemana || EhFeriado,
+			    0,
+			    1
+			)
+			
+			
+			```
+		formatString: 0
+		lineageTag: 94b32dcc-a5fe-4b15-bd71-bc91614a8777
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	partition CALENDARIO = m
+		mode: import
+		source =
+				let
+				    DataInicial = #date(2021, 01, 01),
+				    DataFinal = #date(2026, 12, 31),
+				    Duracao = Duration.Days(DataFinal - DataInicial) + 1,
+				    Fonte = List.Dates( DataInicial, Duracao, #duration(1, 0, 0, 0)),
+				    #"Convertido para Tabela" = Table.FromList(Fonte, Splitter.SplitByNothing(), null, null, ExtraValues.Error),
+				    #"Colunas Renomeadas" = Table.RenameColumns(#"Convertido para Tabela",{{"Column1", "Data"}}),
+				    #"Ano Inserido" = Table.AddColumn(#"Colunas Renomeadas", "Ano", each Date.Year([Data]), Int64.Type),
+				    #"Mês Inserido" = Table.AddColumn(#"Ano Inserido", "Mês", each Date.Month([Data]), Int64.Type),
+				    #"Nome do Mês Inserido" = Table.AddColumn(#"Mês Inserido", "Nome do Mês", each Date.MonthName([Data]), type text),
+				    #"Dia Inserido" = Table.AddColumn(#"Nome do Mês Inserido", "Dia", each Date.Day([Data]), Int64.Type),
+				    #"Dia da Semana Inserido" = Table.AddColumn(#"Dia Inserido", "Dia da Semana", each Date.DayOfWeek([Data]), Int64.Type),
+				    #"Nome do Dia Inserido" = Table.AddColumn(#"Dia da Semana Inserido", "Nome do Dia", each Date.DayOfWeekName([Data]), type text),
+				    #"Coluna Personalizada Adicionada" = Table.AddColumn(#"Nome do Dia Inserido", "Mês/Ano", each Text.Combine({Text.Start([Nome do Mês], 3), "/", Text.From([Ano], "pt-BR")}), type text),
+				    #"Personalização Adicionada" = Table.AddColumn(#"Coluna Personalizada Adicionada", "Contador MesAno", each ([Ano] - 2017) * 12 + [Mês]),
+				    #"Personalização Adicionada1" = Table.AddColumn(#"Personalização Adicionada", "AnoMes", each [Ano] * 100 + [Mês]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(#"Personalização Adicionada1",{{"Contador MesAno", Int64.Type}, {"AnoMes", Int64.Type}, {"Data", type date}}),
+				    #"Primeiros Caracteres Inseridos" = Table.AddColumn(#"Tipo Alterado", "Mês Abrev.", each Text.Start([Nome do Mês], 3), type text),
+				    #"Semana do Ano Inserida" = Table.AddColumn(#"Primeiros Caracteres Inseridos", "Semana do Ano", each Date.WeekOfYear([Data]), Int64.Type),
+				    #"Personalização Adicionada2" = Table.AddColumn(#"Semana do Ano Inserida", "DuaUtil", each if Date.DayOfWeek([Data], Day.Monday) >= 5 then 0
+				else if [Tipo] <> null then 0
+				else 1),
+				    #"Colunas Removidas" = Table.RemoveColumns(#"Personalização Adicionada2",{"DuaUtil"}),
+				    #"Consultas Mescladas" = Table.NestedJoin(#"Colunas Removidas", {"Data"}, FERIADOS, {"Data"}, "FERIADOS", JoinKind.LeftOuter)
+				in
+				    #"Consultas Mescladas"
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

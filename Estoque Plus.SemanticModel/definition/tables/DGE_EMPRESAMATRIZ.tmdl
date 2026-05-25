@@ -1,0 +1,60 @@
+table DGE_EMPRESAMATRIZ
+	lineageTag: d6d2a1fc-0991-4576-9631-a3e71a5c8cc9
+
+	column NROEMPRESA
+		dataType: int64
+		formatString: 0
+		lineageTag: c5767196-8042-442a-8f69-519802e3fb25
+		summarizeBy: sum
+		sourceColumn: NROEMPRESA
+
+		annotation SummarizationSetBy = Automatic
+
+	column NOMEMATRIZ
+		dataType: string
+		lineageTag: 50df6299-05c5-42ce-90d1-9e2706a73ae0
+		summarizeBy: none
+		sourceColumn: NOMEMATRIZ
+
+		annotation SummarizationSetBy = Automatic
+
+	column FILIAL
+		dataType: int64
+		formatString: 0
+		lineageTag: e2ff0deb-98a6-4343-ae3a-ad2b28c714de
+		summarizeBy: none
+		sourceColumn: FILIAL
+
+		annotation SummarizationSetBy = Automatic
+
+	column NOMEFILIAL
+		dataType: string
+		lineageTag: fd3810d8-b6a4-45c6-8751-cbead13cf0d8
+		summarizeBy: none
+		sourceColumn: NOMEFILIAL
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DGE_EMPRESAMATRIZ = m
+		mode: import
+		source =
+				let
+				    Fonte = Oracle.Database("datavale", [HierarchicalNavigation=true, Query="Select distinct R.NROEMPRESA,
+				                E.NOMEREDUZIDO as NOMEMATRIZ,
+				                R.FILIAL,
+				                M.NOMEREDUZIDO as NOMEFILIAL
+				  From DATAVALE.DCTVPB_RAZAO R
+				  LEFT JOIN DATAVALE.DGEPB_EMPRESA E
+				    ON R.NROEMPRESA = E.NROEMPRESA
+				  LEFT JOIN DATAVALE.DGEPB_EMPRESA M
+				    ON R.FILIAL = M.NROEMPRESA
+				
+				"]),
+				    #"Duplicatas Removidas" = Table.Distinct(Fonte, {"FILIAL"})
+				in
+				    #"Duplicatas Removidas"
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

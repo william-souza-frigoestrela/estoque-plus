@@ -1,0 +1,203 @@
+table DGEVPB_CADASTROPRODUTO
+	lineageTag: 28a2189e-c936-4379-a80b-ec0c2107d3ff
+
+	column SEQPRODUTO
+		dataType: double
+		lineageTag: 00cc3f9c-d646-4047-b8f4-863046e15eb9
+		summarizeBy: none
+		sourceColumn: SEQPRODUTO
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column PRODUTO
+		dataType: string
+		lineageTag: d6c227ff-f266-439f-9da4-550ce4cb027c
+		summarizeBy: none
+		sourceColumn: PRODUTO
+
+		annotation SummarizationSetBy = Automatic
+
+	column STATUSPRODUTO
+		dataType: string
+		lineageTag: 2bdb8bf4-ba2d-47a9-ac37-f11220d6bb83
+		summarizeBy: none
+		sourceColumn: STATUSPRODUTO
+
+		annotation SummarizationSetBy = Automatic
+
+	column GRUPOPRODUTO
+		dataType: string
+		lineageTag: b8ad540c-c247-419b-be2b-67a13165a2f4
+		summarizeBy: none
+		sourceColumn: GRUPOPRODUTO
+
+		annotation SummarizationSetBy = Automatic
+
+	column SUBGRUPOPRODUTO
+		dataType: string
+		lineageTag: 52722d5b-f2fb-4045-b7ac-f6e803c5ea8d
+		summarizeBy: none
+		sourceColumn: SUBGRUPOPRODUTO
+
+		annotation SummarizationSetBy = Automatic
+
+	column TRIBUTACAO
+		dataType: string
+		lineageTag: 380d06ba-4cde-4c6b-a788-6ed1e2e0ac1a
+		summarizeBy: none
+		sourceColumn: TRIBUTACAO
+
+		annotation SummarizationSetBy = Automatic
+
+	column TIPOPROD
+		dataType: string
+		lineageTag: 11d9a05b-21f9-45fb-bf0e-154eeeea3400
+		summarizeBy: none
+		sourceColumn: TIPOPROD
+
+		annotation SummarizationSetBy = Automatic
+
+	column FAMILIAPRODUTO
+		dataType: string
+		lineageTag: 7a9af8c8-7dd3-4ebc-b0a1-949b6f4a4511
+		summarizeBy: none
+		sourceColumn: FAMILIAPRODUTO
+
+		annotation SummarizationSetBy = Automatic
+
+	column TIPOPRODUTO
+		dataType: string
+		lineageTag: e9e70b12-42ca-4815-af2f-091474735aa0
+		summarizeBy: none
+		sourceColumn: TIPOPRODUTO
+
+		annotation SummarizationSetBy = Automatic
+
+	column GRUPOCONTABILPRODUTO
+		dataType: string
+		lineageTag: c4dc6041-d313-4321-a046-3654a6eaecd2
+		summarizeBy: none
+		sourceColumn: GRUPOCONTABILPRODUTO
+
+		annotation SummarizationSetBy = Automatic
+
+	column NCM
+		dataType: string
+		lineageTag: c5969c6c-6bef-466c-a9f4-b5649cd7bdf3
+		summarizeBy: none
+		sourceColumn: NCM
+
+		annotation SummarizationSetBy = Automatic
+
+	column DESCRICAONCM
+		dataType: string
+		lineageTag: 2ceb08f7-f505-4bdd-8e1a-5bdbcd0f5686
+		summarizeBy: none
+		sourceColumn: DESCRICAONCM
+
+		annotation SummarizationSetBy = Automatic
+
+	column USUINCLUSAO
+		dataType: string
+		lineageTag: 4ce1027d-732a-4f6c-b173-f7a634039045
+		summarizeBy: none
+		sourceColumn: USUINCLUSAO
+
+		annotation SummarizationSetBy = Automatic
+
+	column DTAINCLUSAO
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 927b9d0c-97d8-4b3b-aa6d-d40868f081f7
+		summarizeBy: none
+		sourceColumn: DTAINCLUSAO
+
+		variation Variation
+			isDefault
+			relationship: a6a03ab6-8590-4a05-8955-8d35bcc0c951
+			defaultHierarchy: LocalDateTable_9e396cc5-fa00-46e1-b14c-c904156b424a.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+	column CONSERVACAO
+		dataType: string
+		lineageTag: 36189757-8b89-4f1e-8e32-479aef8c407e
+		summarizeBy: none
+		sourceColumn: CONSERVACAO
+
+		annotation SummarizationSetBy = Automatic
+
+	column CodProduto = DGEVPB_CADASTROPRODUTO[SEQPRODUTO]& " - " & DGEVPB_CADASTROPRODUTO[PRODUTO]
+		lineageTag: c5077d61-2271-44c9-bdc1-8fb4fdce93a7
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column UNIDADE
+		dataType: string
+		lineageTag: e7f98f03-380c-49df-8be7-4b90bdbdc2da
+		summarizeBy: none
+		sourceColumn: UNIDADE
+
+		annotation SummarizationSetBy = Automatic
+
+	column _Mercado
+		dataType: string
+		lineageTag: 43153b85-a707-46c5-b2a3-5342ba358d54
+		summarizeBy: none
+		sourceColumn: _Mercado
+
+		annotation SummarizationSetBy = Automatic
+
+	column _MercadoRevisado = ```
+			
+			SWITCH (
+			    TRUE(),
+			    [_Mercado] = "MI", "Mercado Interno",
+			    [_Mercado] = "ME", "Exportação",
+			    BLANK()
+			)
+			
+			```
+		lineageTag: d76f11ff-c308-41d0-b24e-2b9e7073a289
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column _GrupoProdutoAgrupado =
+			
+			
+			SWITCH (
+			    TRUE(),
+			    [GRUPOPRODUTO] = "SUINOS","SUINOS",
+			    [GRUPOPRODUTO] = "SUINOS - TCHE","SUINOS",
+			    [GRUPOPRODUTO] = "INDUSTRIALIZADOS", "EMBUTIDOS",
+			    [GRUPOPRODUTO] = "INDUSTRIALIZADOS - TCHE", "EMBUTIDOS",
+			    [GRUPOPRODUTO]              -- fallback: mantém o valor original
+			)
+		lineageTag: 489d7119-3393-4c7f-9b55-cdf75e10adc0
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DGEVPB_CADASTROPRODUTO = m
+		mode: import
+		source =
+				let
+				    Fonte = Oracle.Database("datavale", [HierarchicalNavigation=true]),
+				    DATAVALE = Fonte{[Schema="DATAVALE"]}[Data],
+				    DGEVPB_CADASTROPRODUTO1 = DATAVALE{[Name="DGEVPB_CADASTROPRODUTO"]}[Data],
+				    #"Consultas Mescladas" = Table.NestedJoin(DGEVPB_CADASTROPRODUTO1, {"SEQPRODUTO"}, FPBI_CADASTROPRODUTO, {"SEQPRODUTO"}, "FPBI_CADASTROPRODUTO", JoinKind.LeftOuter),
+				    #"FPBI_CADASTROPRODUTO Expandido" = Table.ExpandTableColumn(#"Consultas Mescladas", "FPBI_CADASTROPRODUTO", {"UNIDADE"}, {"FPBI_CADASTROPRODUTO.UNIDADE"}),
+				    #"Colunas Renomeadas" = Table.RenameColumns(#"FPBI_CADASTROPRODUTO Expandido",{{"FPBI_CADASTROPRODUTO.UNIDADE", "UNIDADE"}}),
+				    #"Duplicatas Removidas" = Table.Distinct(#"Colunas Renomeadas", {"SEQPRODUTO"}),
+				    #"Personalização Adicionada" = Table.AddColumn(#"Duplicatas Removidas", "_Mercado", each if Text.Contains([SUBGRUPOPRODUTO], "EXP") then "ME" else "MI")
+				in
+				    #"Personalização Adicionada"
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

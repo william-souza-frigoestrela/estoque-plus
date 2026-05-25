@@ -1,0 +1,151 @@
+table Valorizacao
+	lineageTag: 0cf6976d-9b56-4692-b6ae-47d04e8c1a79
+
+	measure Variação = DIVIDE(CALCULATE(sum(Valorizacao[VLRPRODUTO])),CALCULATE(sum(Valorizacao[valor 2])),0) - 1
+		formatString: #,0.00%;-#,0.00%;#,0.00%
+		lineageTag: d85ac88b-66d8-4f57-9132-5de05f2fa94e
+
+	column NROEMPRESA
+		dataType: double
+		lineageTag: 26fe6c76-a684-4904-8610-9bf0a59bbf29
+		summarizeBy: sum
+		sourceColumn: NROEMPRESA
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column SEQPRODUTO
+		dataType: int64
+		lineageTag: 8df09490-7ade-467f-9b35-5c30e49cfd7d
+		summarizeBy: none
+		sourceColumn: SEQPRODUTO
+
+		changedProperty = DataType
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column SEQEMBALAGEM
+		dataType: double
+		lineageTag: 567c9ff4-499e-415e-bde2-f465017c14fb
+		summarizeBy: sum
+		sourceColumn: SEQEMBALAGEM
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column QUANTIDADE
+		dataType: double
+		lineageTag: 7b6108a0-c0f3-47f7-9133-0076c584ee40
+		summarizeBy: sum
+		sourceColumn: QUANTIDADE
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column PESOLIQUIDO
+		dataType: double
+		lineageTag: ddd98d17-28b5-4fb3-9a9a-0053139d6dd6
+		summarizeBy: sum
+		sourceColumn: PESOLIQUIDO
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column QTDTRANSITO
+		dataType: double
+		lineageTag: f751ae33-5d3d-4996-aba4-54b51dc2ec0d
+		summarizeBy: sum
+		sourceColumn: QTDTRANSITO
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column PESOTRANSITO
+		dataType: double
+		lineageTag: a1787114-ad4f-4a85-8b57-0fed8d33017b
+		summarizeBy: sum
+		sourceColumn: PESOTRANSITO
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column VLRPRODUTO
+		dataType: double
+		lineageTag: 47823cfe-c71a-436e-b8e3-529f344ae873
+		summarizeBy: sum
+		sourceColumn: VLRPRODUTO
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column ProdutoEmbalagem = Valorizacao[SEQPRODUTO]&" - "&Valorizacao[SEQEMBALAGEM]
+		lineageTag: 361b6fb2-9f54-4138-8e1f-0ec9f152243d
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column TIPOCALCULO
+		dataType: int64
+		formatString: 0
+		lineageTag: 34af91c2-5c5b-44f4-892d-b21b696cdc18
+		summarizeBy: sum
+		sourceColumn: TIPOCALCULO
+
+		annotation SummarizationSetBy = Automatic
+
+	column DTAULTVENDA
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: 56714b45-4d04-4f86-8f7b-4d5ea456418c
+		summarizeBy: none
+		sourceColumn: DTAULTVENDA
+
+		variation Variation
+			isDefault
+			relationship: 02b5d04d-cb53-4ae9-9715-5cc26abcd0df
+			defaultHierarchy: LocalDateTable_8c397367-af4e-4720-b5f3-2bca285a1460.'Hierarquia de datas'
+
+		changedProperty = DataType
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column UNIDADE
+		dataType: string
+		lineageTag: 02df5782-575c-406e-98a9-9aeb1c80863f
+		summarizeBy: none
+		sourceColumn: UNIDADE
+
+		annotation SummarizationSetBy = Automatic
+
+	column BASE
+		dataType: string
+		lineageTag: 1c86b0a5-3cdc-4583-9aae-298491bae0ec
+		summarizeBy: none
+		sourceColumn: BASE
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Valorizacao = m
+		mode: import
+		source =
+				let
+				    Fonte = Oracle.Database("DATAVALE", [HierarchicalNavigation=true, Query="  SELECT E.NROEMPRESA,#(lf)         E.SEQPRODUTO,#(lf)         E.SEQEMBALAGEM,#(lf)         P.TIPOCALCULO,#(lf)         p.unidade,#(lf)         E.DTAULTVENDA,#(lf)         SUM(E.QUANTIDADE) AS QUANTIDADE,#(lf)         SUM(E.PESOLIQUIDO) AS PESOLIQUIDO,#(lf)         SUM(E.QTDTRANSITO) AS QTDTRANSITO,#(lf)         SUM(E.PESOTRANSITO) AS PESOTRANSITO,#(lf)         MAX(E.VLRPRODUTO) AS VLRPRODUTO#(lf)          FROM DINT_ESTOQUEDIARIO E#(lf)          LEFT JOIN DGE_PRODUTOEMBALAGEM P#(lf)            ON E.SEQPRODUTO = P.SEQPRODUTO#(lf)           AND E.SEQEMBALAGEM = P.SEQEMBALAGEM#(lf)         WHERE E.NROEMPRESA = 2#(lf)           and e.dtaestoque =#(lf)               (select max(dtaestoque) from DINT_ESTOQUEDIARIO)#(lf)         GROUP BY E.NROEMPRESA, E.SEQPRODUTO, E.SEQEMBALAGEM,p.unidade, P.TIPOCALCULO, E.DTAULTVENDA"]),
+				    #"Personalização Adicionada" = Table.AddColumn(Fonte, "BASE", each "Valorizacao")
+				in
+				    #"Personalização Adicionada"
+
+	annotation PBI_ResultType = Exception
+
+	annotation PBI_NavigationStepName = Navegação
+

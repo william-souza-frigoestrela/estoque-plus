@@ -1,0 +1,321 @@
+table DGEVPB_CADASTROCOMPLETOCLIENTE
+	lineageTag: 5e9f5774-e562-4576-9bc4-36fbdffa6807
+
+	column SEQPESSOA
+		dataType: int64
+		formatString: 0
+		lineageTag: 24718ff6-adb4-4e93-9361-a730f18772ee
+		summarizeBy: none
+		sourceColumn: SEQPESSOA
+
+		annotation SummarizationSetBy = Automatic
+
+	column NOMERAZAO
+		dataType: string
+		lineageTag: c999ad6a-0a38-40de-8a09-e056c321db69
+		summarizeBy: none
+		sourceColumn: NOMERAZAO
+
+		annotation SummarizationSetBy = Automatic
+
+	column FANTASIA
+		dataType: string
+		lineageTag: d0a60017-647e-44d4-9feb-5562e0964da2
+		summarizeBy: none
+		sourceColumn: FANTASIA
+
+		annotation SummarizationSetBy = Automatic
+
+	column DTAATIVACAO
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: bd3ccdc2-ea74-4fe4-973d-ab4c8e2716a1
+		summarizeBy: none
+		sourceColumn: DTAATIVACAO
+
+		variation Variation
+			isDefault
+			relationship: 5d3d8afe-174b-4335-bcea-f3341c5f5fe4
+			defaultHierarchy: LocalDateTable_f084e733-44a7-4322-9437-b62222d97a48.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+	column NROCGCCPF
+		dataType: int64
+		formatString: 0
+		lineageTag: 6c16da2c-f8c7-4ec1-a3c1-c2d1715bc8ac
+		summarizeBy: sum
+		sourceColumn: NROCGCCPF
+
+		annotation SummarizationSetBy = Automatic
+
+	column DIGCGCCPF
+		dataType: int64
+		formatString: 0
+		lineageTag: 4f8250cf-310b-4e7c-a681-fec2faff095d
+		summarizeBy: sum
+		sourceColumn: DIGCGCCPF
+
+		annotation SummarizationSetBy = Automatic
+
+	column FISICAJURIDICA
+		dataType: string
+		lineageTag: f78e6fc8-4e78-4d4e-8471-12ac593e07e9
+		summarizeBy: none
+		sourceColumn: FISICAJURIDICA
+
+		annotation SummarizationSetBy = Automatic
+
+	column INSCRICAORG
+		dataType: string
+		lineageTag: 72f1a023-145e-4d96-b142-c016d73c5d0c
+		summarizeBy: none
+		sourceColumn: INSCRICAORG
+
+		annotation SummarizationSetBy = Automatic
+
+	column STATUS
+		dataType: string
+		lineageTag: 494752da-d80c-4c61-adf1-18c00f41f733
+		summarizeBy: none
+		sourceColumn: STATUS
+
+		annotation SummarizationSetBy = Automatic
+
+	column UF
+		dataType: string
+		lineageTag: fc35bd82-0628-49dd-91d9-937319f9e4d0
+		summarizeBy: none
+		sourceColumn: UF
+
+		annotation SummarizationSetBy = Automatic
+
+	column BAIRRO
+		dataType: string
+		lineageTag: 3af905e2-df17-4407-8843-98f76a69ac69
+		summarizeBy: none
+		sourceColumn: BAIRRO
+
+		annotation SummarizationSetBy = Automatic
+
+	column LOGRADOURO
+		dataType: string
+		lineageTag: 66f77b96-73f0-4415-984c-c66b02e1bfd0
+		summarizeBy: none
+		sourceColumn: LOGRADOURO
+
+		annotation SummarizationSetBy = Automatic
+
+	column NROLOGRADOURO
+		dataType: string
+		lineageTag: bce33d52-e351-4f45-b61a-51dc67a3c6b6
+		summarizeBy: none
+		sourceColumn: NROLOGRADOURO
+
+		annotation SummarizationSetBy = Automatic
+
+	column CEP
+		dataType: string
+		lineageTag: 81190a10-05aa-4bc4-a74f-620e11d99445
+		summarizeBy: none
+		sourceColumn: CEP
+
+		annotation SummarizationSetBy = Automatic
+
+	column SEQVENDEDOR
+		dataType: int64
+		formatString: 0
+		lineageTag: a2f608f1-1496-4a6b-ba15-1d0a3fead690
+		summarizeBy: sum
+		sourceColumn: SEQVENDEDOR
+
+		annotation SummarizationSetBy = Automatic
+
+	column VENDEDOR
+		dataType: string
+		lineageTag: e54b2f7b-36fc-4f55-af05-82af5f7d9204
+		summarizeBy: none
+		sourceColumn: VENDEDOR
+
+		annotation SummarizationSetBy = Automatic
+
+	column CONDPAGTO
+		dataType: string
+		lineageTag: da1ab3a2-9781-4427-8130-dd7053588a11
+		summarizeBy: none
+		sourceColumn: CONDPAGTO
+
+		annotation SummarizationSetBy = Automatic
+
+	column SEQREDE
+		dataType: int64
+		formatString: 0
+		lineageTag: 3c9c1eba-ce4e-42b8-a4eb-bd0457f07430
+		summarizeBy: sum
+		sourceColumn: SEQREDE
+
+		annotation SummarizationSetBy = Automatic
+
+	column REDE
+		dataType: string
+		lineageTag: 3e787b72-25ee-4397-9d8b-5e0561e8b029
+		summarizeBy: none
+		sourceColumn: REDE
+
+		annotation SummarizationSetBy = Automatic
+
+	column ATIVIDADE
+		dataType: string
+		lineageTag: cb958152-8759-4b19-87c9-3512b799c06a
+		summarizeBy: none
+		sourceColumn: ATIVIDADE
+
+		annotation SummarizationSetBy = Automatic
+
+	column GRUPO
+		dataType: string
+		lineageTag: fac4b5fc-f431-46fb-be1d-8c965a5ae1ff
+		summarizeBy: none
+		sourceColumn: GRUPO
+
+		annotation SummarizationSetBy = Automatic
+
+	column PORTE
+		dataType: string
+		lineageTag: c39535ee-f707-4ccf-9eaf-8701f9c37319
+		summarizeBy: none
+		sourceColumn: PORTE
+
+		annotation SummarizationSetBy = Automatic
+
+	column PAIS
+		dataType: string
+		lineageTag: 92feb1c4-b8a7-489e-99b5-3692db88f303
+		summarizeBy: none
+		sourceColumn: PAIS
+
+		annotation SummarizationSetBy = Automatic
+
+	column LIMITECREDITO
+		dataType: int64
+		formatString: 0
+		lineageTag: 45a39c0e-acb6-479c-a90e-ee44a261cbe1
+		summarizeBy: sum
+		sourceColumn: LIMITECREDITO
+
+		annotation SummarizationSetBy = Automatic
+
+	column SEQSUPERVISOR
+		dataType: int64
+		formatString: 0
+		lineageTag: fad61a5d-1ee5-4e7f-b0ca-71cb15457ca1
+		summarizeBy: sum
+		sourceColumn: SEQSUPERVISOR
+
+		annotation SummarizationSetBy = Automatic
+
+	column SUPERVISOR
+		dataType: string
+		lineageTag: 503e1b2b-1eb0-4cfc-8b59-d55c8d6ac672
+		summarizeBy: none
+		sourceColumn: SUPERVISOR
+
+		annotation SummarizationSetBy = Automatic
+
+	column SEQGERENTEVENDAS
+		dataType: int64
+		formatString: 0
+		lineageTag: b765ce12-5eb6-4ea4-b95a-a4abdbc30ae9
+		summarizeBy: sum
+		sourceColumn: SEQGERENTEVENDAS
+
+		annotation SummarizationSetBy = Automatic
+
+	column GERENTEVENDAS
+		dataType: string
+		lineageTag: cd5a9680-7f5c-430d-b221-44e98f7427d4
+		summarizeBy: none
+		sourceColumn: GERENTEVENDAS
+
+		annotation SummarizationSetBy = Automatic
+
+	column SEQGERENTECOMERCIAL
+		dataType: int64
+		formatString: 0
+		lineageTag: aab6ca45-57f3-4037-aacd-ea14a8a2e937
+		summarizeBy: sum
+		sourceColumn: SEQGERENTECOMERCIAL
+
+		annotation SummarizationSetBy = Automatic
+
+	column GERENTECOMERCIAL
+		dataType: string
+		lineageTag: 39062ba1-54e7-4102-99e6-e0887aefc895
+		summarizeBy: none
+		sourceColumn: GERENTECOMERCIAL
+
+		annotation SummarizationSetBy = Automatic
+
+	column SITCREDITO
+		dataType: string
+		lineageTag: 751fb647-b0f1-442e-bd32-0b85785ebb2d
+		summarizeBy: none
+		sourceColumn: SITCREDITO
+
+		annotation SummarizationSetBy = Automatic
+
+	column CNPJ
+		dataType: string
+		lineageTag: 674d87c4-e6da-4010-90ff-973a2d809885
+		summarizeBy: none
+		sourceColumn: CNPJ
+
+		annotation SummarizationSetBy = Automatic
+
+	column TELEFONE
+		dataType: string
+		lineageTag: 1f3b7bf6-714d-4127-baa1-2865bff1b833
+		summarizeBy: none
+		sourceColumn: TELEFONE
+
+		annotation SummarizationSetBy = Automatic
+
+	column CIDADE
+		dataType: string
+		lineageTag: 1144032f-adae-458b-bec5-b0722bfa3afd
+		summarizeBy: none
+		sourceColumn: CIDADE
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DGEVPB_CADASTROCOMPLETOCLIENTE = m
+		mode: import
+		source =
+				let
+				    Fonte = Oracle.Database("DATAVALE", [HierarchicalNavigation=true]),
+				    DATAVALE = Fonte{[Schema="DATAVALE"]}[Data],
+				    DGEVPB_CADASTROCOMPLETOCLIENTE1 = DATAVALE{[Name="DGEVPB_CADASTROCOMPLETOCLIENTE"]}[Data],
+				    #"Consulta Acrescentada" = Table.Combine({DGEVPB_CADASTROCOMPLETOCLIENTE1, FPBI_CADASTROCLIENTEEXPORTACAO}),
+				    #"Duplicatas Removidas" = Table.Distinct(#"Consulta Acrescentada", {"SEQPESSOA"}),
+				    #"Texto Aparado" = Table.TransformColumns(#"Duplicatas Removidas",{{"CIDADE", Text.Trim, type text}, {"UF", Text.Trim, type text}}),
+				    #"Texto Limpo" = Table.TransformColumns(#"Texto Aparado",{{"CIDADE", Text.Clean, type text}, {"UF", Text.Clean, type text}}),
+				    #"Função Personalizada Invocada" = Table.AddColumn(#"Texto Limpo", "CIDADE NOVA", each #"Remove Acentos"([CIDADE])),
+				    #"Colunas Removidas" = Table.RemoveColumns(#"Função Personalizada Invocada",{"CIDADE"}),
+				    #"Colunas Renomeadas" = Table.RenameColumns(#"Colunas Removidas",{{"CIDADE NOVA", "CIDADE"}}),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(#"Colunas Renomeadas",{{"CIDADE", type text}}),
+				    #"Erros Substituídos" = Table.ReplaceErrorValues(#"Tipo Alterado", {{"CIDADE", null}}),
+				    #"Texto Aparado1" = Table.TransformColumns(#"Erros Substituídos",{{"CIDADE", Text.Trim, type text}}),
+				    #"Texto Limpo1" = Table.TransformColumns(#"Texto Aparado1",{{"CIDADE", Text.Clean, type text}}),
+				    #"Valor Substituído" = Table.ReplaceValue(#"Texto Limpo1","SAO BERNARDO  DO CAMPO","SAO BERNARDO DO CAMPO",Replacer.ReplaceText,{"CIDADE"}),
+				    #"Valor Substituído1" = Table.ReplaceValue(#"Valor Substituído","SAO  BERNARDO DO CAMPO","SAO BERNARDO DO CAMPO",Replacer.ReplaceText,{"CIDADE"}),
+				    #"Consulta Acrescentada1" = Table.Combine({#"Valor Substituído1", FPBI_PESSOA}),
+				    #"Consulta Acrescentada2" = Table.Combine({#"Consulta Acrescentada1", #"CLIENTES MANUAIS"}),
+				    #"Tipo Alterado1" = Table.TransformColumnTypes(#"Consulta Acrescentada2",{{"SEQPESSOA", Int64.Type}, {"NOMERAZAO", type text}, {"FANTASIA", type text}, {"DTAATIVACAO", type datetime}, {"NROCGCCPF", Int64.Type}, {"DIGCGCCPF", Int64.Type}, {"FISICAJURIDICA", type text}, {"INSCRICAORG", type text}, {"STATUS", type text}, {"UF", type text}, {"BAIRRO", type text}, {"LOGRADOURO", type text}, {"NROLOGRADOURO", type text}, {"CEP", type text}, {"SEQVENDEDOR", Int64.Type}, {"VENDEDOR", type text}, {"CONDPAGTO", type text}, {"SEQREDE", Int64.Type}, {"REDE", type text}, {"ATIVIDADE", type text}, {"GRUPO", type text}, {"PORTE", type text}, {"PAIS", type text}, {"LIMITECREDITO", Int64.Type}, {"SEQSUPERVISOR", Int64.Type}, {"SUPERVISOR", type text}, {"SEQGERENTEVENDAS", Int64.Type}, {"GERENTEVENDAS", type text}, {"SEQGERENTECOMERCIAL", Int64.Type}, {"GERENTECOMERCIAL", type text}, {"SITCREDITO", type text}, {"CNPJ", type text}, {"TELEFONE", type text}, {"CIDADE", type text}}),
+				    #"Duplicatas Removidas1" = Table.Distinct(#"Tipo Alterado1", {"SEQPESSOA"})
+				in
+				    #"Duplicatas Removidas1"
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

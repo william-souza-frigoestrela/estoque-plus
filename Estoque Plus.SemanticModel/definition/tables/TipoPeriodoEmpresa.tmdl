@@ -1,0 +1,87 @@
+table TipoPeriodoEmpresa
+	lineageTag: 6ecbf3a8-c15a-43a1-a3bf-607bc5491ffc
+
+	measure 'Peso Exibido' = ```
+			
+			SWITCH(
+			    SELECTEDVALUE( TipoPeriodoEmpresa[Periodo] ),
+			    "Dia", [_PesoFaturado],
+			    "Acumulado", [_PesoFaturadoMes]
+			)
+			
+			```
+		lineageTag: fca79550-f6b1-4422-9aea-697f74baa2b6
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Faturamento Exibido' = ```
+			
+			SWITCH(
+			    SELECTEDVALUE( TipoPeriodoEmpresa[Periodo] ),
+			    "Dia", [_Faturamento],
+			    "Acumulado", [_FaturamentoMes]
+			)
+			
+			```
+		lineageTag: 50ef59ef-c5d8-4636-a059-37da55dce401
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Vlr Unit Exibido' = ```
+			
+			SWITCH(
+			    SELECTEDVALUE( TipoPeriodoEmpresa[Periodo] ),
+			    "Dia", [_VlrUnitFaturado],
+			    "Acumulado", [_VlrUnitFaturadoMes]
+			)
+			
+			```
+		lineageTag: b59c3423-dbb7-4b3d-ac47-8ff7974e6183
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure '% Faturamento Exibido' =
+			
+			SWITCH(
+			    SELECTEDVALUE( TipoPeriodoEmpresa[Periodo] ),
+			    "Dia", [_%FaturadoEmpresa],
+			    "Acumulado", [_%FaturadoEmpresaMes]
+			)
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: 8fc78d1e-865a-4521-ab69-95a28962fa02
+
+	column Periodo
+		lineageTag: c8fff69b-3d03-439d-83e5-f0f7424515e3
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Periodo]
+		sortByColumn: Ordem
+
+		annotation SummarizationSetBy = Automatic
+
+	column Ordem
+		formatString: 0
+		lineageTag: bde2435d-9ae1-4caa-b021-70665d6da241
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Ordem]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition TipoPeriodoEmpresa = calculated
+		mode: import
+		source = ```
+				
+				DATATABLE(
+				    "Periodo", STRING,
+				    "Ordem", INTEGER,
+				    {
+				        { "Dia",1 },
+				        { "Acumulado",2 }
+				    }
+				)
+				
+				```
+
+	annotation PBI_Id = d6c1e2b11bcd4d1d87875b24a09230fe
+

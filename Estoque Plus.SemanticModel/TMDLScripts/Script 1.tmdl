@@ -1,0 +1,19 @@
+createOrReplace
+
+	ref table EntradaDesossa
+
+		measure 'Em Processo de Desossa' = ```
+				
+				CALCULATE(
+				    SUM(EntradaDesossa[PESOLIQUIENT])
+				)
+				- CALCULATE(
+				    SUM(Estoque[PESOLIQUIDO]),
+				    Estoque[DataRegistro] = TODAY() && Estoque[TABLINKENT] = "DIN_PROGPRODUCAOITEM"
+				)
+				
+				```
+			lineageTag: 5c0f355b-c855-4b29-b281-748fa4b91e25
+
+			annotation PBI_FormatHint = {"isGeneralNumber":true}
+

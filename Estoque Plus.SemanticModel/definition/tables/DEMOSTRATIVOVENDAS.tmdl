@@ -1,0 +1,318 @@
+table DEMOSTRATIVOVENDAS
+	lineageTag: 3b2ae02a-2a5b-463e-abee-c42ec68265d6
+
+	column NROEMPRESA
+		dataType: int64
+		formatString: 0
+		lineageTag: 9259b9d6-3987-4cd5-b125-99aeef182e48
+		summarizeBy: sum
+		sourceColumn: NROEMPRESA
+
+		annotation SummarizationSetBy = Automatic
+
+	column SEQCLIENTE
+		dataType: int64
+		formatString: 0
+		lineageTag: 3f0aa1dd-2328-41ce-ba41-ef8b71748bda
+		summarizeBy: none
+		sourceColumn: SEQCLIENTE
+
+		annotation SummarizationSetBy = Automatic
+
+	column SEQNOTAFISCAL
+		dataType: int64
+		formatString: 0
+		lineageTag: 57a5fb7e-9171-4377-bf25-56cc76ae0672
+		summarizeBy: sum
+		sourceColumn: SEQNOTAFISCAL
+
+		annotation SummarizationSetBy = Automatic
+
+	column NRONOTAFISCAL
+		dataType: int64
+		formatString: 0
+		lineageTag: bff30b01-3f30-4a34-aea6-8758d452a0e3
+		summarizeBy: sum
+		sourceColumn: NRONOTAFISCAL
+
+		annotation SummarizationSetBy = Automatic
+
+	column SERIE
+		dataType: string
+		lineageTag: c15ebc1d-568e-4053-a010-f6a599d537a3
+		summarizeBy: none
+		sourceColumn: SERIE
+
+		annotation SummarizationSetBy = Automatic
+
+	column DTAEMISSAO
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 43b41ea8-5cc6-4834-aaae-44c130fab0ea
+		summarizeBy: none
+		sourceColumn: DTAEMISSAO
+
+		annotation SummarizationSetBy = Automatic
+
+	column VLRMERCADORIA
+		dataType: double
+		lineageTag: 9c97a966-7a88-4e64-97e1-8461c769718a
+		summarizeBy: sum
+		sourceColumn: VLRMERCADORIA
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column VLRTOTALNF
+		dataType: double
+		lineageTag: 0f01b631-ef2e-4bc8-9108-27afac1d5ee2
+		summarizeBy: sum
+		sourceColumn: VLRTOTALNF
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column SEQNATOPERACAO
+		dataType: int64
+		formatString: 0
+		lineageTag: 567687c6-9985-410b-a6a0-d88b4e98ba15
+		summarizeBy: sum
+		sourceColumn: SEQNATOPERACAO
+
+		annotation SummarizationSetBy = Automatic
+
+	column MSGNATOPERACAO
+		dataType: string
+		lineageTag: 8906c0b8-91cc-4803-89b5-28c91ba0eab8
+		summarizeBy: none
+		sourceColumn: MSGNATOPERACAO
+
+		annotation SummarizationSetBy = Automatic
+
+	column SEQPRODUTO
+		dataType: int64
+		formatString: 0
+		lineageTag: d1de9402-c709-4102-b9ca-f15f456d7cae
+		summarizeBy: none
+		sourceColumn: SEQPRODUTO
+
+		annotation SummarizationSetBy = Automatic
+
+	column SEQEMBALAGEM
+		dataType: int64
+		formatString: 0
+		lineageTag: 4acdeda4-b973-4fd7-965d-acbe6b5f8b51
+		summarizeBy: sum
+		sourceColumn: SEQEMBALAGEM
+
+		annotation SummarizationSetBy = Automatic
+
+	column QUANTIDADE
+		dataType: double
+		lineageTag: 8f189ddc-1bd5-4e68-a29a-82d332ec87dc
+		summarizeBy: sum
+		sourceColumn: QUANTIDADE
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column PESO
+		dataType: double
+		lineageTag: 8b8a9624-cea3-4006-8e25-0c052d572786
+		summarizeBy: sum
+		sourceColumn: PESO
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column VLRPRODUTO
+		dataType: double
+		lineageTag: b805e391-1189-4a46-94ff-3cc91990df30
+		summarizeBy: sum
+		sourceColumn: VLRPRODUTO
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column VLRUNITARIO
+		dataType: double
+		lineageTag: f4ac2ad2-9269-44a9-868f-e8643f0df199
+		summarizeBy: sum
+		sourceColumn: VLRUNITARIO
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'DEPARAVENDAS.PARA'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 63ba0661-bc1f-434b-9e73-beea3a0dcaa6
+		summarizeBy: sum
+		sourceColumn: DEPARAVENDAS.PARA
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'DEPARAPRODUTOEMPRESA.NREMPRESA'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 997f59de-e5c7-424c-a104-f30ecb25ddc1
+		summarizeBy: sum
+		sourceColumn: DEPARAPRODUTOEMPRESA.NREMPRESA
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column _NROEMPRESA
+		dataType: int64
+		formatString: 0
+		lineageTag: 07a1d548-bd83-4be9-ac51-6af9d646427a
+		summarizeBy: none
+		sourceColumn: _NROEMPRESA
+
+		changedProperty = DataType
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Vlr Real' =
+			
+			IF (
+			    DEMOSTRATIVOVENDAS[MSGNATOPERACAO] = "REMESSA C/ FIM ESPECIFICO DE EXPORTACAO"
+			    && DEMOSTRATIVOVENDAS[VLRFRETE] > 0,
+			    DEMOSTRATIVOVENDAS[VLRTOTALNF],
+			
+			    IF (
+			        DEMOSTRATIVOVENDAS[DIF] <> 0
+			        && NOT (
+			            DEMOSTRATIVOVENDAS[MSGNATOPERACAO] IN {
+			                "EXPORTACAO",
+			                "EXPORTACAO DE MERC. RECEBIDA C/FIM ESP. EXPORTACAO",
+			                "VENDA DE PRODUCAO SOB O REGIME DRAWBACK"
+			            }
+			        )
+			        && DEMOSTRATIVOVENDAS[UF.] = "AM",
+			        DEMOSTRATIVOVENDAS[VLRMERCADORIA] *
+			            DIVIDE(DEMOSTRATIVOVENDAS[VLRPRODUTO], DEMOSTRATIVOVENDAS[VLRMERCADORIA]),
+			
+			        IF (
+			            DEMOSTRATIVOVENDAS[VLRSUBSTTRIB] > 0,
+			            DEMOSTRATIVOVENDAS[VLRTOTALNF] *
+			                DIVIDE(DEMOSTRATIVOVENDAS[VLRPRODUTO], DEMOSTRATIVOVENDAS[VLRMERCADORIA]),
+			
+			            IF (
+			                DEMOSTRATIVOVENDAS[UF.] = "EX",
+			                DEMOSTRATIVOVENDAS[VLRTOTALNF] *
+			                    DIVIDE(DEMOSTRATIVOVENDAS[VLRPRODUTO], DEMOSTRATIVOVENDAS[VLRMERCADORIA]),
+			
+			                IF (
+			                    DEMOSTRATIVOVENDAS[UF.] <> "AM"
+			                    && NOT (
+			                        DEMOSTRATIVOVENDAS[MSGNATOPERACAO] IN {
+			                            "EXPORTACAO",
+			                            "EXPORTACAO DE MERC. RECEBIDA C/FIM ESP. EXPORTACAO",
+			                            "VENDA DE PRODUCAO SOB O REGIME DRAWBACK"
+			                        }
+			                    ),
+			                    DEMOSTRATIVOVENDAS[VLRMERCADORIA] *
+			                        DIVIDE(DEMOSTRATIVOVENDAS[VLRPRODUTO], DEMOSTRATIVOVENDAS[VLRMERCADORIA]),
+			
+			                    IF (
+			                        DEMOSTRATIVOVENDAS[DIF] > 0,
+			                        DEMOSTRATIVOVENDAS[VLRTOTALNF],
+			                        DEMOSTRATIVOVENDAS[VLRTOTALNF]
+			                    )
+			                )
+			            )
+			        )
+			    )
+			)
+		lineageTag: 92833ef6-0ebe-4ea0-b828-88513610ea9b
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column DIF = DEMOSTRATIVOVENDAS[VLRPRODUTO] - DEMOSTRATIVOVENDAS[VLRTOTALNF]
+		lineageTag: a042884b-1c20-4aaa-afe4-1a7750984fa5
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'UF.' = RELATED(DGEVPB_CADASTROCOMPLETOCLIENTE[UF])
+		lineageTag: 22ebc275-4c01-4ed9-bfa0-722bfaf8fce4
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column VLRFRETE
+		dataType: double
+		lineageTag: 5fcbbc58-2842-4824-9b26-b176160c728d
+		summarizeBy: sum
+		sourceColumn: VLRFRETE
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column UF
+		dataType: string
+		lineageTag: b3a7d194-ce31-43c6-8e0f-9f464fd4718b
+		summarizeBy: none
+		sourceColumn: UF
+
+		annotation SummarizationSetBy = Automatic
+
+	column VLRSUBSTTRIB
+		dataType: double
+		lineageTag: a8fdb46b-838c-42fb-a2b0-0b9bb843d608
+		summarizeBy: sum
+		sourceColumn: VLRSUBSTTRIB
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition DEMOSTRATIVOVENDAS = m
+		mode: import
+		source =
+				let
+				    Fonte = Oracle.Database("datavale", [HierarchicalNavigation=true, Query="select * from tvm_demostrativovendas2 t#(lf)where t.nroempresa in (2,4,12,18,19,100,102,104,200,72,3,13,27,33)#(lf)and t.dtaemissao >= '01-jan-2025'"]),
+				    #"Outras Colunas Removidas" = Table.SelectColumns(Fonte,{"NROEMPRESA", "SEQCLIENTE", "SEQNOTAFISCAL", "NRONOTAFISCAL", "SERIE", "DTAEMISSAO", "VLRMERCADORIA", "VLRTOTALNF", "SEQNATOPERACAO", "MSGNATOPERACAO", "SEQPRODUTO", "SEQEMBALAGEM", "QUANTIDADE", "PESO", "VLRPRODUTO", "VLRUNITARIO","VLRFRETE","UF","VLRSUBSTTRIB"}),
+				    #"Consultas Mescladas" = Table.NestedJoin(#"Outras Colunas Removidas", {"NROEMPRESA"}, DEPARAVENDAS, {"DE"}, "DEPARAVENDAS", JoinKind.LeftOuter),
+				    #"Consultas Mescladas1" = Table.NestedJoin(#"Consultas Mescladas", {"SEQPRODUTO"}, DEPARAPRODUTOEMPRESA, {"SEQPRODUTO"}, "DEPARAPRODUTOEMPRESA", JoinKind.LeftOuter),
+				    #"Personalização Adicionada" = Table.AddColumn(#"Consultas Mescladas1", "NROEMPRESAx", each if [NREMPRESA_PRODUTO] <> null then [NREMPRESA_PRODUTO]
+				else if [NROEMPRESA_MAPEADA] <> null then [NROEMPRESA_MAPEADA]
+				else [NROEMPRESA]),
+				    #"Colunas Removidas" = Table.RemoveColumns(#"Personalização Adicionada",{"NROEMPRESAx"}),
+				    #"DEPARAVENDAS Expandido" = Table.ExpandTableColumn(#"Colunas Removidas", "DEPARAVENDAS", {"PARA"}, {"DEPARAVENDAS.PARA"}),
+				    #"DEPARAPRODUTOEMPRESA Expandido" = Table.ExpandTableColumn(#"DEPARAVENDAS Expandido", "DEPARAPRODUTOEMPRESA", {"NREMPRESA"}, {"DEPARAPRODUTOEMPRESA.NREMPRESA"}),
+				    #"Personalização Adicionada1" = Table.AddColumn(#"DEPARAPRODUTOEMPRESA Expandido", "NROEMPRESAx", each if [[DEPARAPRODUTOEMPRESA.NREMPRESA]] <> null then [[DEPARAPRODUTOEMPRESA.NREMPRESA]]
+				else if [NROEMPRESA_MAPEADA] <> null then [[DEPARAVENDAS.PARA]]
+				else [NROEMPRESA]),
+				    #"NROEMPRESAx Expandido" = Table.ExpandRecordColumn(#"Personalização Adicionada1", "NROEMPRESAx", {"DEPARAPRODUTOEMPRESA.NREMPRESA"}, {"NROEMPRESAx.DEPARAPRODUTOEMPRESA.NREMPRESA"}),
+				    #"Colunas Removidas1" = Table.RemoveColumns(#"NROEMPRESAx Expandido",{"NROEMPRESAx.DEPARAPRODUTOEMPRESA.NREMPRESA"}),
+				    #"Personalização Adicionada2" = Table.AddColumn(#"Colunas Removidas1", "_NROEMPRESA", each if [DEPARAPRODUTOEMPRESA.NREMPRESA] <> null then
+				    [DEPARAPRODUTOEMPRESA.NREMPRESA]
+				else if [DEPARAVENDAS.PARA] <> null then
+				    [DEPARAVENDAS.PARA]
+				else
+				    [NROEMPRESA]),
+				    #"Linhas Filtradas" = Table.SelectRows(#"Personalização Adicionada2", each true)
+				in
+				    #"Linhas Filtradas"
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Exception
+

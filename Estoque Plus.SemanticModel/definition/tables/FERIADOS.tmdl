@@ -1,0 +1,164 @@
+table FERIADOS
+	lineageTag: 40f4bdb3-4cf2-49f8-99e3-6ca456cf0a85
+
+	column Data
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: c0b3128d-d430-4333-b37b-2e14da4bb610
+		summarizeBy: none
+		sourceColumn: Data
+
+		variation Variation
+			isDefault
+			relationship: a349cd14-58f1-4c1d-89f8-f18ecdda996d
+			defaultHierarchy: LocalDateTable_308b914d-4a20-42c1-8f0d-864cade19ebf.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Tipo
+		dataType: string
+		lineageTag: b807f608-493d-426b-a147-815bec8be246
+		summarizeBy: none
+		sourceColumn: Tipo
+
+		annotation SummarizationSetBy = Automatic
+
+	column UF
+		dataType: string
+		lineageTag: 6ce56c9e-c8cd-4375-8462-37d5978ac35b
+		summarizeBy: none
+		sourceColumn: UF
+
+		annotation SummarizationSetBy = Automatic
+
+	column Municipio
+		dataType: string
+		lineageTag: a7c71966-04ef-4a7b-8d1d-ee06068a4655
+		summarizeBy: none
+		sourceColumn: Municipio
+
+		annotation SummarizationSetBy = Automatic
+
+	column NREMPRESA
+		dataType: int64
+		formatString: 0
+		lineageTag: c53fb65d-2443-4eb7-adce-28f95e2d32f9
+		summarizeBy: none
+		sourceColumn: NREMPRESA
+
+		annotation SummarizationSetBy = Automatic
+
+	column Descricao
+		dataType: string
+		lineageTag: 2ba1809a-62ab-4d8f-9078-e40e0f2e7a51
+		summarizeBy: none
+		sourceColumn: Descricao
+
+		annotation SummarizationSetBy = Automatic
+
+	partition FERIADOS = m
+		mode: import
+		source =
+				let
+				    // ==============================
+				    // 1. FERIADOS FIXOS (SEU CÓDIGO)
+				    // ==============================
+				    Fonte = Table.FromRecords({
+				
+				        // Federais
+				        [Data=#date(2026,1,1),  Tipo="Federal",  UF=null, Municipio=null, NREMPRESA=null, Descricao="Confraternização Universal"],
+				        [Data=#date(2026,4,21), Tipo="Federal",  UF=null, Municipio=null, NREMPRESA=null, Descricao="Tiradentes"],
+				        [Data=#date(2026,5,1),  Tipo="Federal",  UF=null, Municipio=null, NREMPRESA=null, Descricao="Dia do Trabalho"],
+				        [Data=#date(2026,9,7),  Tipo="Federal",  UF=null, Municipio=null, NREMPRESA=null, Descricao="Independência do Brasil"],
+				        [Data=#date(2026,10,12),Tipo="Federal",  UF=null, Municipio=null, NREMPRESA=null, Descricao="Nossa Senhora Aparecida"],
+				        [Data=#date(2026,11,2), Tipo="Federal",  UF=null, Municipio=null, NREMPRESA=null, Descricao="Finados"],
+				        [Data=#date(2026,11,15),Tipo="Federal",  UF=null, Municipio=null, NREMPRESA=null, Descricao="Proclamação da República"],
+				        [Data=#date(2026,12,25),Tipo="Federal",  UF=null, Municipio=null, NREMPRESA=null, Descricao="Natal"],
+				
+				        // Estaduais
+				        [Data=#date(2026,7,9),  Tipo="Estadual", UF="SP", Municipio=null, NREMPRESA=null, Descricao="Revolução Constitucionalista"],
+				        [Data=#date(2026,11,20),Tipo="Estadual", UF="MT", Municipio=null, NREMPRESA=null, Descricao="Consciência Negra"],
+				        [Data=#date(2026,9,20), Tipo="Estadual", UF="RS", Municipio=null, NREMPRESA=null, Descricao="Revolução Farroupilha"],
+				
+				        // Municipais por empresa (mantido exatamente como você fez)
+				        [Data=#date(2026,1,25), Tipo="Municipal", UF="SP", Municipio="Estrela d'Oeste", NREMPRESA=2,  Descricao="Aniversário do Município"],
+				        [Data=#date(2026,1,25), Tipo="Municipal", UF="SP", Municipio="Estrela d'Oeste", NREMPRESA=72, Descricao="Aniversário do Município"],
+				        [Data=#date(2026,6,29), Tipo="Municipal", UF="SP", Municipio="Tupã", NREMPRESA=4, Descricao="São Pedro"],
+				        [Data=#date(2026,10,12),Tipo="Municipal", UF="SP", Municipio="Tupã", NREMPRESA=4, Descricao="Aniversário de Tupã"],
+				        [Data=#date(2026,1,20), Tipo="Municipal", UF="SP", Municipio="Presidente Prudente", NREMPRESA=32, Descricao="São Sebastião"],
+				        [Data=#date(2026,9,14), Tipo="Municipal", UF="SP", Municipio="Presidente Prudente", NREMPRESA=32, Descricao="Aniversário de Presidente Prudente"],
+				        [Data=#date(2026,12,8), Tipo="Municipal", UF="SP", Municipio="Presidente Prudente", NREMPRESA=32, Descricao="Imaculada Conceição"],
+				        [Data=#date(2026,1,20), Tipo="Municipal", UF="SP", Municipio="Valinhos", NREMPRESA=18, Descricao="São Sebastião"],
+				        [Data=#date(2026,5,28), Tipo="Municipal", UF="SP", Municipio="Valinhos", NREMPRESA=18, Descricao="Aniversário de Valinhos"],
+				        [Data=#date(2026,1,25), Tipo="Municipal", UF="SP", Municipio="São Paulo", NREMPRESA=27, Descricao="Aniversário de São Paulo"],
+				        [Data=#date(2026,11,20),Tipo="Municipal", UF="SP", Municipio="São Paulo", NREMPRESA=27, Descricao="Consciência Negra"],
+				        [Data=#date(2026,12,10),Tipo="Municipal", UF="MT", Municipio="Rondonópolis", NREMPRESA=12, Descricao="Aniversário de Rondonópolis"],
+				        [Data=#date(2026,6,3), Tipo="Municipal", UF="RS", Municipio="São Luiz Gonzaga", NREMPRESA=104, Descricao="Aniversário do Município"]
+				    }),
+				
+				    // ==============================
+				    // 2. GERAR FERIADOS MÓVEIS
+				    // ==============================
+				    FnPascoa = (Ano as number) as date =>
+				        let
+				            a = Number.Mod(Ano, 19),
+				            b = Number.IntegerDivide(Ano, 100),
+				            c = Number.Mod(Ano, 100),
+				            d = Number.IntegerDivide(b, 4),
+				            e = Number.Mod(b, 4),
+				            f = Number.IntegerDivide(b + 8, 25),
+				            g = Number.IntegerDivide(b - f + 1, 3),
+				            h = Number.Mod(19 * a + b - d - g + 15, 30),
+				            i = Number.IntegerDivide(c, 4),
+				            k = Number.Mod(c, 4),
+				            l = Number.Mod(32 + 2 * e + 2 * i - h - k, 7),
+				            m = Number.IntegerDivide(a + 11 * h + 22 * l, 451),
+				            mes = Number.IntegerDivide(h + l - 7 * m + 114, 31),
+				            dia = Number.Mod(h + l - 7 * m + 114, 31) + 1
+				        in
+				            #date(Ano, mes, dia),
+				
+				    Anos = {2026},
+				
+				    Moveis =
+				        Table.FromRecords(
+				            List.Combine(
+				                List.Transform(
+				                    Anos,
+				                    (Ano) =>
+				                        let
+				                            Pascoa = FnPascoa(Ano)
+				                        in
+				                            {
+				                                [Data=Date.AddDays(Pascoa,-2), Tipo="Federal", UF=null, Municipio=null, NREMPRESA=null, Descricao="Sexta-feira Santa"],
+				                                [Data=Date.AddDays(Pascoa,60), Tipo="Federal", UF=null, Municipio=null, NREMPRESA=null, Descricao="Corpus Christi"]
+				                            }
+				                )
+				            )
+				        ),
+				
+				    // ==============================
+				    // 3. ANEXAR TUDO
+				    // ==============================
+				    Resultado = Table.Combine({Fonte, Moveis}),
+				
+				    Tipos = Table.TransformColumnTypes(
+				        Resultado,
+				        {
+				            {"Data", type date},
+				            {"Tipo", type text},
+				            {"UF", type text},
+				            {"Municipio", type text},
+				            {"NREMPRESA", Int64.Type},
+				            {"Descricao", type text}
+				        }
+				    )
+				in
+				    Tipos
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

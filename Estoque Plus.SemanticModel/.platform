@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "Estoque Plus"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "92c32f47-ec92-4d81-b854-3a747c4ac9e3"
+  }
+}

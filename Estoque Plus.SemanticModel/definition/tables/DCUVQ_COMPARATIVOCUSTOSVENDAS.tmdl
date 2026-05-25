@@ -1,0 +1,361 @@
+table DCUVQ_COMPARATIVOCUSTOSVENDAS
+	lineageTag: a92d82a6-904e-4878-87a4-0d871cf51813
+
+	column DTAEMISSAO
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 39217f7b-c6ce-4c24-9a5d-7b682028e72e
+		summarizeBy: none
+		sourceColumn: DTAEMISSAO
+
+		annotation SummarizationSetBy = Automatic
+
+	column NRONOTAFISCAL
+		dataType: double
+		lineageTag: f4d4a5db-3781-403c-bfea-dee807f4efe7
+		summarizeBy: sum
+		sourceColumn: NRONOTAFISCAL
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column SEQCLIENTE
+		dataType: double
+		lineageTag: 4f221b1b-9bc9-41fc-b282-ed62d3aea990
+		summarizeBy: sum
+		sourceColumn: SEQCLIENTE
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column NOMECLIENTE
+		dataType: string
+		lineageTag: b9007df2-b2c5-44e2-91b4-87e1e8f9d1b6
+		summarizeBy: none
+		sourceColumn: NOMECLIENTE
+
+		annotation SummarizationSetBy = Automatic
+
+	column SEQPRODUTO
+		dataType: double
+		lineageTag: 3d1190fa-f4b0-4fbc-8600-1c0c93bbed33
+		summarizeBy: none
+		sourceColumn: SEQPRODUTO
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column DESCRICAO
+		dataType: string
+		lineageTag: 206a8192-8aec-4488-b40c-87042f4f65eb
+		summarizeBy: none
+		sourceColumn: DESCRICAO
+
+		annotation SummarizationSetBy = Automatic
+
+	column GRUPOPRODUTO
+		dataType: string
+		lineageTag: e1345a12-57e9-4aeb-8697-f611a8f00b63
+		summarizeBy: none
+		sourceColumn: GRUPOPRODUTO
+
+		annotation SummarizationSetBy = Automatic
+
+	column SUBGRUPO
+		dataType: string
+		lineageTag: a44ef951-d3cc-409e-bc38-9f446d0e86c1
+		summarizeBy: none
+		sourceColumn: SUBGRUPO
+
+		annotation SummarizationSetBy = Automatic
+
+	column FAMILIA
+		dataType: string
+		lineageTag: cfcebbf1-c9e6-4c70-ae6c-72f3587ae1de
+		summarizeBy: none
+		sourceColumn: FAMILIA
+
+		annotation SummarizationSetBy = Automatic
+
+	column NROEMPRESA
+		dataType: double
+		lineageTag: 914b6c33-b565-4b92-8867-7f65e5e20ed9
+		summarizeBy: none
+		sourceColumn: NROEMPRESA
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column CIDADE
+		dataType: string
+		lineageTag: e68ead8c-e958-4df4-bd74-134fb5c92144
+		summarizeBy: none
+		sourceColumn: CIDADE
+
+		annotation SummarizationSetBy = Automatic
+
+	column UF
+		dataType: string
+		lineageTag: 71239840-0218-4580-bb72-1582c51b95c6
+		summarizeBy: none
+		sourceColumn: UF
+
+		annotation SummarizationSetBy = Automatic
+
+	column PAIS
+		dataType: string
+		lineageTag: 764e02c4-4738-413b-9548-47e8eb165810
+		summarizeBy: none
+		sourceColumn: PAIS
+
+		annotation SummarizationSetBy = Automatic
+
+	column QUANTIDADE
+		dataType: double
+		lineageTag: 13f7219c-9439-4c2b-8e95-c1d39ef85000
+		summarizeBy: sum
+		sourceColumn: QUANTIDADE
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column PESO
+		dataType: double
+		lineageTag: 87057c48-6dc4-4f33-a6e6-f70c63ab0e72
+		summarizeBy: sum
+		sourceColumn: PESO
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column TIPOCALCPRODUTO
+		dataType: double
+		lineageTag: e5dbe4eb-ec31-4d87-b52f-037e80297fbc
+		summarizeBy: sum
+		sourceColumn: TIPOCALCPRODUTO
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column UNIDADE
+		dataType: string
+		lineageTag: d27f7ef1-eb0f-497e-abcc-d1fd0279ac86
+		summarizeBy: none
+		sourceColumn: UNIDADE
+
+		annotation SummarizationSetBy = Automatic
+
+	column EMBFRETEVRNFISCAL
+		dataType: string
+		lineageTag: a1b507a0-898b-4595-8500-94985ab9374d
+		summarizeBy: none
+		sourceColumn: EMBFRETEVRNFISCAL
+
+		annotation SummarizationSetBy = Automatic
+
+	column VLRFRETE
+		dataType: double
+		lineageTag: b7a54ba7-0d2e-4ce2-b350-fa5c73b6e8e1
+		summarizeBy: sum
+		sourceColumn: VLRFRETE
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column FRETEPORCONTA
+		dataType: double
+		lineageTag: e4aa4164-ea23-4192-bb8e-2693b572751a
+		summarizeBy: sum
+		sourceColumn: FRETEPORCONTA
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column FORMAPAGMENTO
+		dataType: string
+		lineageTag: cf8e0238-db39-4504-bc82-92778aa6ef56
+		summarizeBy: none
+		sourceColumn: FORMAPAGMENTO
+
+		annotation SummarizationSetBy = Automatic
+
+	column TIPOCLIENTE
+		dataType: string
+		lineageTag: a12abbdf-cc4a-4e21-ae5f-c2479a55effb
+		summarizeBy: none
+		sourceColumn: TIPOCLIENTE
+
+		annotation SummarizationSetBy = Automatic
+
+	column VLRPRODUTO
+		dataType: double
+		lineageTag: 2b6a036d-d061-477e-b942-75675e012de7
+		summarizeBy: sum
+		sourceColumn: VLRPRODUTO
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column VLRSUBSTTRIB
+		dataType: double
+		lineageTag: d647f540-aa92-4ab0-a5ee-1c5b40c7718a
+		summarizeBy: sum
+		sourceColumn: VLRSUBSTTRIB
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column VLRCUSTOADICIONAL
+		dataType: double
+		lineageTag: 3f9c6851-0566-4e56-8d2d-3d3b91373e8e
+		summarizeBy: sum
+		sourceColumn: VLRCUSTOADICIONAL
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column VLRDESCALC
+		dataType: double
+		lineageTag: ce68cbaf-c4e8-4f4b-997e-7093d76a87c3
+		summarizeBy: sum
+		sourceColumn: VLRDESCALC
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column VLRVENDA
+		dataType: double
+		lineageTag: 0d17d24d-d602-4ae4-b126-f56d556e344e
+		summarizeBy: sum
+		sourceColumn: VLRVENDA
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column VLRFREKG
+		dataType: double
+		lineageTag: 7e794d67-5ed8-49d5-8e90-1e04400914bc
+		summarizeBy: sum
+		sourceColumn: VLRFREKG
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column VLRDEBITOICMSNF
+		dataType: double
+		lineageTag: 23aaf312-0c26-4de1-b908-7f2a1c1bc725
+		summarizeBy: sum
+		sourceColumn: VLRDEBITOICMSNF
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column VLRCUSTOPRODUTO
+		dataType: double
+		lineageTag: 65327e75-857e-41ae-9a96-2743a51e42a1
+		summarizeBy: sum
+		sourceColumn: VLRCUSTOPRODUTO
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column RATEIODESCONTO
+		dataType: double
+		lineageTag: 380e06cf-3a47-4240-94e2-123e17046c3a
+		summarizeBy: sum
+		sourceColumn: RATEIODESCONTO
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column PERCENTUALDESC
+		dataType: double
+		lineageTag: 837b45ea-8806-4372-ac61-401a0795bfda
+		summarizeBy: sum
+		sourceColumn: PERCENTUALDESC
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column VLRPISCOFINSNF
+		dataType: double
+		lineageTag: 49b62b67-a520-4355-9825-5ab49a63dde9
+		summarizeBy: sum
+		sourceColumn: VLRPISCOFINSNF
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column PERCENTUALDESPESA
+		dataType: double
+		lineageTag: 19f855e4-7ca4-4c38-8a2e-0288c93be640
+		summarizeBy: sum
+		sourceColumn: PERCENTUALDESPESA
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column EmpresaNome = ```
+			
+			SWITCH(
+			    TRUE(),
+			    [NROEMPRESA] = 8,  "ESTRELA",
+			    [NROEMPRESA] = 29, "S.J. RIO PRETO",
+			    BLANK()
+			)
+			
+			```
+		lineageTag: f4511096-2db6-49ef-a734-4083d569c13a
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column _Quantidade/Peso = ```
+			
+			    IF(DCUVQ_COMPARATIVOCUSTOSVENDAS[UNIDADE] = "UN",DCUVQ_COMPARATIVOCUSTOSVENDAS[QUANTIDADE],
+			    IF(AND(DCUVQ_COMPARATIVOCUSTOSVENDAS[UNIDADE] = "SC",DCUVQ_COMPARATIVOCUSTOSVENDAS[TIPOCALCPRODUTO]=2),DCUVQ_COMPARATIVOCUSTOSVENDAS[PESO],
+			IF(AND(DCUVQ_COMPARATIVOCUSTOSVENDAS[UNIDADE] = "SC", DCUVQ_COMPARATIVOCUSTOSVENDAS[TIPOCALCPRODUTO]=1),DCUVQ_COMPARATIVOCUSTOSVENDAS[QUANTIDADE],
+			IF(AND(DCUVQ_COMPARATIVOCUSTOSVENDAS[UNIDADE] = "PC",DCUVQ_COMPARATIVOCUSTOSVENDAS[TIPOCALCPRODUTO]=1),DCUVQ_COMPARATIVOCUSTOSVENDAS[QUANTIDADE],DCUVQ_COMPARATIVOCUSTOSVENDAS[PESO]))))
+			```
+		lineageTag: 7f505395-1a39-495e-ac7c-c14d23014ff0
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition DCUVQ_COMPARATIVOCUSTOSVENDAS = m
+		mode: import
+		source =
+				let
+				    Fonte = Oracle.Database("Datavale", [HierarchicalNavigation=true]),
+				    DATAVALE = Fonte{[Schema="DATAVALE"]}[Data],
+				    DCUVQ_COMPARATIVOCUSTOSVENDAS1 = DATAVALE{[Name="DCUVQ_COMPARATIVOCUSTOSVENDAS"]}[Data]
+				in
+				    DCUVQ_COMPARATIVOCUSTOSVENDAS1
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Exception
+

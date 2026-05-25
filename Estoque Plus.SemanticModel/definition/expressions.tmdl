@@ -1,0 +1,177 @@
+expression ValorizacaoA =
+		let
+		    Fonte = Valorizacao,
+		    #"Colunas Removidas" = Table.RemoveColumns(Fonte,{"NROEMPRESA", "SEQEMBALAGEM", "UNIDADE", "QUANTIDADE", "PESOLIQUIDO", "QTDTRANSITO", "PESOTRANSITO"})
+		in
+		    #"Colunas Removidas"
+	lineageTag: acfef83a-a68a-48c8-8002-78f30b10ea60
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+
+expression BD_CPV_IMP_A =
+		let
+		    Fonte = BD_CPV_IMP,
+		    #"Colunas Renomeadas" = Table.RenameColumns(Fonte,{{"COD", "SEQPRODUTO"}, {"DATA", "DTAULTVENDA"}, {"CUSTO", "VLRPRODUTO"}}),
+		    #"Colunas Removidas" = Table.RemoveColumns(#"Colunas Renomeadas",{"CHAVE", "PRODUTO", "KG PRODUZIDO", "F9", "F91", "Campo1"})
+		in
+		    #"Colunas Removidas"
+	lineageTag: 77a3ce6b-9a98-4117-9135-bde00cc34027
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+
+expression BloqueadoTupa =
+		let
+		    Fonte = Oracle.Database("INDTUPA", [HierarchicalNavigation=true, Query="SELECT E.SEQESTOQUE,#(lf)       E.SEQEMBALAGEM,#(lf)       E.SEQPRODUTO,#(lf)       P.DESCRICAO,#(lf)       SG.SUBGRUPOPROD,#(lf)       SG.DESCRICAO      AS SUBGRUPOPRODUTO,#(lf)       GP.GRUPOPROD,#(lf)       GP.DESCRICAO      AS GRUPOPRODUTO,#(lf)       E.CODBARRAINTERNO,#(lf)       E.DTAPRODUCAO,#(lf)       E.DTAVALIDADE,#(lf)       E.QUANTIDADE,#(lf)       E.QTDEMBALAGEM,#(lf)       E.PESOLIQUIDO,#(lf)       O.SEQOCORRENCIA   AS MAXIMASEQOCO,#(lf)       X.MOTIVO,#(lf)       O.CODUSUARIO,#(lf)       nvl(U.NOME,'Não Identifado') as Usuário,#(lf)       NVL(Y.SValor,'Não Identifado') as Grupo#(lf)  FROM DIN_ESTOQUE E#(lf)  JOIN DIN_PRODUTO P#(lf)    ON E.SEQPRODUTO = P.SEQPRODUTO#(lf)  LEFT JOIN (SELECT CODLINK,#(lf)                    SEQOCORRENCIA,#(lf)                    CODUSUARIO,#(lf)                    ROW_NUMBER() OVER(PARTITION BY CODLINK ORDER BY SEQOCORRENCIA DESC) AS RN#(lf)               FROM DGE_OCORRENCIA#(lf)              WHERE DETALHE = 'Operação de Bloqueio de Produto') O#(lf)    ON O.CODLINK = TO_CHAR(E.SEQESTOQUE)#(lf)   AND O.RN = 1 -- pega só a última ocorrência#(lf)  LEFT JOIN GE_USUARIO U#(lf)    ON O.CODUSUARIO = U.CODUSUARIO#(lf)  LEFT JOIN DIN_SUBGRUPOPRODUTO SG#(lf)    ON P.SUBGRUPOPROD = SG.SUBGRUPOPROD#(lf)  LEFT JOIN DIN_GRUPOPRODUTO GP#(lf)    ON SG.GRUPOPROD = GP.GRUPOPROD#(lf)  LEFT JOIN DGE_OCORRENCIA X#(lf)  ON O.SEQOCORRENCIA = X.SEQOCORRENCIA#(lf)  LEFT JOIN DGEVG_USERDESBLOQUEIOESTOQUE Y#(lf)  ON O.CODUSUARIO = Y.CodUsuario#(lf) WHERE E.STATUS IN (7, 17)#(lf)"])
+		in
+		    Fonte
+	lineageTag: d6c3489f-cc6a-4961-b330-2bf272353ed5
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+
+expression BloqueadoEstrela =
+		let
+		    Fonte = Oracle.Database("INDDATAVALE", [HierarchicalNavigation=true, Query="SELECT E.SEQESTOQUE,#(lf)       E.SEQEMBALAGEM,#(lf)       E.SEQPRODUTO,#(lf)       P.DESCRICAO,#(lf)       SG.SUBGRUPOPROD,#(lf)       SG.DESCRICAO      AS SUBGRUPOPRODUTO,#(lf)       GP.GRUPOPROD,#(lf)       GP.DESCRICAO      AS GRUPOPRODUTO,#(lf)       E.CODBARRAINTERNO,#(lf)       E.DTAPRODUCAO,#(lf)       E.DTAVALIDADE,#(lf)       E.QUANTIDADE,#(lf)       E.QTDEMBALAGEM,#(lf)       E.PESOLIQUIDO,#(lf)       O.SEQOCORRENCIA   AS MAXIMASEQOCO,#(lf)       X.MOTIVO,#(lf)       O.CODUSUARIO,#(lf)       nvl(U.NOME,'Não Identifado') as Usuário,#(lf)       NVL(Y.SValor,'Não Identifado') as Grupo#(lf)  FROM DIN_ESTOQUE E#(lf)  JOIN DIN_PRODUTO P#(lf)    ON E.SEQPRODUTO = P.SEQPRODUTO#(lf)  LEFT JOIN (SELECT CODLINK,#(lf)                    SEQOCORRENCIA,#(lf)                    CODUSUARIO,#(lf)                    ROW_NUMBER() OVER(PARTITION BY CODLINK ORDER BY SEQOCORRENCIA DESC) AS RN#(lf)               FROM DGE_OCORRENCIA#(lf)              WHERE DETALHE = 'Operação de Bloqueio de Produto') O#(lf)    ON O.CODLINK = TO_CHAR(E.SEQESTOQUE)#(lf)   AND O.RN = 1 -- pega só a última ocorrência#(lf)  LEFT JOIN GE_USUARIO U#(lf)    ON O.CODUSUARIO = U.CODUSUARIO#(lf)  LEFT JOIN DIN_SUBGRUPOPRODUTO SG#(lf)    ON P.SUBGRUPOPROD = SG.SUBGRUPOPROD#(lf)  LEFT JOIN DIN_GRUPOPRODUTO GP#(lf)    ON SG.GRUPOPROD = GP.GRUPOPROD#(lf)  LEFT JOIN DGE_OCORRENCIA X#(lf)  ON O.SEQOCORRENCIA = X.SEQOCORRENCIA#(lf)  LEFT JOIN DGEVG_USERDESBLOQUEIOESTOQUE Y#(lf)  ON O.CODUSUARIO = Y.CodUsuario#(lf) WHERE E.STATUS IN (7, 17)#(lf)"])
+		in
+		    Fonte
+	lineageTag: 9c5364a6-b34b-46dc-886e-596a07116896
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+
+expression BloqueadoSaoLuiz =
+		let
+		    Fonte = Oracle.Database("INDSAOLUIZ", [HierarchicalNavigation=true, Query="SELECT E.SEQESTOQUE,#(lf)       E.SEQEMBALAGEM,#(lf)       E.SEQPRODUTO,#(lf)       P.DESCRICAO,#(lf)       SG.SUBGRUPOPROD,#(lf)       SG.DESCRICAO      AS SUBGRUPOPRODUTO,#(lf)       GP.GRUPOPROD,#(lf)       GP.DESCRICAO      AS GRUPOPRODUTO,#(lf)       E.CODBARRAINTERNO,#(lf)       E.DTAPRODUCAO,#(lf)       E.DTAVALIDADE,#(lf)       E.QUANTIDADE,#(lf)       E.QTDEMBALAGEM,#(lf)       E.PESOLIQUIDO,#(lf)       O.SEQOCORRENCIA   AS MAXIMASEQOCO,#(lf)       X.MOTIVO,#(lf)       O.CODUSUARIO,#(lf)       nvl(U.NOME,'Não Identifado') as Usuário,#(lf)       NVL(Y.SValor,'Não Identifado') as Grupo#(lf)  FROM DIN_ESTOQUE E#(lf)  JOIN DIN_PRODUTO P#(lf)    ON E.SEQPRODUTO = P.SEQPRODUTO#(lf)  LEFT JOIN (SELECT CODLINK,#(lf)                    SEQOCORRENCIA,#(lf)                    CODUSUARIO,#(lf)                    ROW_NUMBER() OVER(PARTITION BY CODLINK ORDER BY SEQOCORRENCIA DESC) AS RN#(lf)               FROM DGE_OCORRENCIA#(lf)              WHERE DETALHE = 'Operação de Bloqueio de Produto') O#(lf)    ON O.CODLINK = TO_CHAR(E.SEQESTOQUE)#(lf)   AND O.RN = 1 -- pega só a última ocorrência#(lf)  LEFT JOIN GE_USUARIO U#(lf)    ON O.CODUSUARIO = U.CODUSUARIO#(lf)  LEFT JOIN DIN_SUBGRUPOPRODUTO SG#(lf)    ON P.SUBGRUPOPROD = SG.SUBGRUPOPROD#(lf)  LEFT JOIN DIN_GRUPOPRODUTO GP#(lf)    ON SG.GRUPOPROD = GP.GRUPOPROD#(lf)  LEFT JOIN DGE_OCORRENCIA X#(lf)  ON O.SEQOCORRENCIA = X.SEQOCORRENCIA#(lf)  LEFT JOIN DGEVG_USERDESBLOQUEIOESTOQUE Y#(lf)  ON O.CODUSUARIO = Y.CodUsuario#(lf) WHERE E.STATUS IN (7, 17)#(lf)"])
+		in
+		    Fonte
+	lineageTag: 583b892f-9a6e-4c77-9bf6-81bbb13e6e23
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+
+expression DimBloquedoTupa =
+		let
+		    Fonte = Table.Combine({BloqueadoTupa, BloqueadoTupa}),
+		    #"Personalização Adicionada" = Table.AddColumn(Fonte, "NROEMPRESA", each 4)
+		in
+		    #"Personalização Adicionada"
+	lineageTag: 9aa6861a-c5dd-4ee0-9c6a-d3958adb3062
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+
+expression DimBloqueadoEstrela =
+		let
+		    Fonte = Table.Combine({BloqueadoEstrela, BloqueadoEstrela}),
+		    #"Personalização Adicionada" = Table.AddColumn(Fonte, "NROEMPRESA", each 2)
+		in
+		    #"Personalização Adicionada"
+	lineageTag: 65a35f52-26a1-485c-ae79-d9ef0c1dc9fb
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+
+expression DimBloqueadoSLG =
+		let
+		    Fonte = Table.Combine({BloqueadoSaoLuiz, BloqueadoSaoLuiz}),
+		    #"Personalização Adicionada" = Table.AddColumn(Fonte, "NROEMPRESA", each 104)
+		in
+		    #"Personalização Adicionada"
+	lineageTag: 90a6b0e8-b379-4361-99a2-cfc7a4b93d85
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+
+expression FPBI_CADASTROPRODUTO =
+		let
+		    Fonte = Oracle.Database("datavale", [HierarchicalNavigation=true]),
+		    DATAVALE = Fonte{[Schema="DATAVALE"]}[Data],
+		    FPBI_CADASTROPRODUTO1 = DATAVALE{[Name="FPBI_CADASTROPRODUTO"]}[Data]
+		in
+		    FPBI_CADASTROPRODUTO1
+	lineageTag: fa21c309-26b6-4094-bae8-72243aaa5daf
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+
+expression DEPARAVENDAS =
+		let
+		    Fonte = Table.FromRecords({
+		        [DE=2, PARA=2],
+		        [DE=4, PARA=4],
+		        [DE=12, PARA=12],
+		        [DE=18, PARA=18],
+		        [DE=19, PARA=2],
+		        [DE=100, PARA=2],
+		        [DE=102, PARA=2],
+		        [DE=104, PARA=104],
+		        [DE=200, PARA=200],
+		        [DE=72, PARA=72],
+		        [DE=3, PARA=2],
+		        [DE=13, PARA=4],
+		        [DE=27, PARA=27],
+		        [DE=33, PARA=2]
+		    }),
+		    Tipos = Table.TransformColumnTypes(
+		        Fonte,
+		        {
+		            {"DE", Int64.Type},
+		            {"PARA", Int64.Type}
+		        }
+		    )
+		in
+		    Tipos
+	lineageTag: 1c7080a0-fd73-44ac-90e1-4fae0375a4c1
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+
+expression DEPARAPRODUTOEMPRESA =
+		let
+		    Fonte = Table.FromRecords({
+		        [SEQPRODUTO=14004, NREMPRESA=72],
+		        [SEQPRODUTO=14046, NREMPRESA=72],
+		        [SEQPRODUTO=14020, NREMPRESA=72],
+		        [SEQPRODUTO=14050, NREMPRESA=72],
+		        [SEQPRODUTO=14043, NREMPRESA=72],
+		        [SEQPRODUTO=14042, NREMPRESA=72],
+		        [SEQPRODUTO=14023, NREMPRESA=72]
+		    }),
+		    Tipos = Table.TransformColumnTypes(
+		        Fonte,
+		        {
+		            {"SEQPRODUTO", Int64.Type},
+		            {"NREMPRESA", Int64.Type}
+		        }
+		    )
+		in
+		    Tipos
+	lineageTag: 800f6754-1424-419e-8ed0-99c4e0176334
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+
+expression 'CLIENTES MANUAIS' =
+		let
+		    Fonte = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("rY6xCsJAEER/Zbk6hWdAYjl6F125ZMPtXYqEfICVjfj9RgWxiYUIww68HYYZR2NXVVltTGF84h7BCR2k8Uo1h6Ms47dOL8P1fLvMrt2DITpuqEMOrAmf8Z+lkGehmKkYzbrcWmtn3HBQacmBlEMPcp5U8oDvr6X1UeczSAuKOSL8ZfgevEPyZpru", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [SEQPESSOA = _t, NOMERAZAO = _t, FANTASIA = _t, DTAATIVACAO = _t, NROCGCCPF = _t, DIGCGCCPF = _t, FISICAJURIDICA = _t, INSCRICAORG = _t, STATUS = _t, UF = _t, BAIRRO = _t, LOGRADOURO = _t, NROLOGRADOURO = _t, CEP = _t, SEQVENDEDOR = _t, VENDEDOR = _t, CONDPAGTO = _t, SEQREDE = _t, REDE = _t, ATIVIDADE = _t, GRUPO = _t, PORTE = _t, PAIS = _t, LIMITECREDITO = _t, SEQSUPERVISOR = _t, SUPERVISOR = _t, SEQGERENTEVENDAS = _t, GERENTEVENDAS = _t, SEQGERENTECOMERCIAL = _t, GERENTECOMERCIAL = _t, SITCREDITO = _t, CNPJ = _t, TELEFONE = _t, CIDADE = _t])
+		in
+		    Fonte
+	lineageTag: 04dedd88-1af3-4659-a142-fdff8783ca27
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

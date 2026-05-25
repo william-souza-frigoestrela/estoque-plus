@@ -1,0 +1,119 @@
+table BD_CPV_IMP
+	lineageTag: 1105027b-cc18-453c-b132-11527b8e09a7
+
+	column CHAVE
+		dataType: string
+		lineageTag: 65e22010-8fdc-4994-945e-bf2ed35ed0da
+		summarizeBy: none
+		sourceColumn: CHAVE
+
+		annotation SummarizationSetBy = Automatic
+
+	column COD
+		dataType: double
+		lineageTag: 1d2ba8ba-c290-45b3-bbc9-d1834ee04828
+		summarizeBy: sum
+		sourceColumn: COD
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column PRODUTO
+		dataType: string
+		lineageTag: 47a15643-a566-461f-9895-821a9d3e2afe
+		summarizeBy: none
+		sourceColumn: PRODUTO
+
+		annotation SummarizationSetBy = Automatic
+
+	column DATA
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 393078e2-60fd-45fa-9ebc-a34e89d9714a
+		summarizeBy: none
+		sourceColumn: DATA
+
+		variation Variation
+			isDefault
+			relationship: 56711ad4-63e4-4e4d-84ec-721c7dd038b6
+			defaultHierarchy: LocalDateTable_a7c1916e-e2ec-4766-9ad0-815c9901f1c1.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+	column CUSTO
+		dataType: double
+		lineageTag: f1e29f41-1942-4730-b0a1-bf79eb7e2595
+		summarizeBy: sum
+		sourceColumn: CUSTO
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'KG PRODUZIDO'
+		dataType: double
+		lineageTag: 26540457-d5a1-4fde-a2eb-fe9074a63845
+		summarizeBy: sum
+		sourceColumn: KG PRODUZIDO
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column F9
+		dataType: string
+		lineageTag: da4f632e-446b-4e52-90df-0c104c6998f6
+		summarizeBy: none
+		sourceColumn: F9
+
+		annotation SummarizationSetBy = Automatic
+
+	column F91
+		dataType: string
+		lineageTag: 31065ee2-6319-4090-9892-f79ca222f04d
+		summarizeBy: none
+		sourceColumn: F91
+
+		annotation SummarizationSetBy = Automatic
+
+	column Campo1
+		dataType: string
+		lineageTag: 71d77d46-dc75-495f-9d47-82609ef3c6f0
+		summarizeBy: none
+		sourceColumn: Campo1
+
+		annotation SummarizationSetBy = Automatic
+
+	column TIPOCALCULO
+		dataType: string
+		lineageTag: 2eeffd38-a74c-40ed-82c9-05f81a7e2011
+		summarizeBy: none
+		sourceColumn: TIPOCALCULO
+
+		annotation SummarizationSetBy = Automatic
+
+	column BASE
+		dataType: string
+		lineageTag: 3720ffef-4734-4a55-b083-48d61e8a6d3e
+		summarizeBy: none
+		sourceColumn: BASE
+
+		annotation SummarizationSetBy = Automatic
+
+	partition BD_CPV_IMP = m
+		mode: import
+		source =
+				let
+				    Fonte = Access.Database(File.Contents("\\192.168.2.167\CONTROLADORIA\Planilhas Diárias de Custo\CPV.accdb"), [CreateNavigationProperties=true]),
+				    _BD_CPV_IMP = Fonte{[Schema="",Item="BD_CPV_IMP"]}[Data],
+				    #"Personalização Adicionada" = Table.AddColumn(_BD_CPV_IMP, "TIPOCALCULO", each 2),
+				    #"Personalização Adicionada1" = Table.AddColumn(#"Personalização Adicionada", "BASE", each "BD_CPV_IMP"),
+				    #"Valor Absoluto Calculado" = Table.TransformColumns(#"Personalização Adicionada1",{{"CUSTO", Number.Abs, type number}})
+				in
+				    #"Valor Absoluto Calculado"
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Exception
+

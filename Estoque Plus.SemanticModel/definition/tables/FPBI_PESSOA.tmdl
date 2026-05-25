@@ -1,0 +1,84 @@
+table FPBI_PESSOA
+	lineageTag: 8cb40dfb-abb2-4d6c-8563-923d803beaf9
+
+	column SEQPESSOA
+		dataType: double
+		lineageTag: 10de3ec2-45ff-4ba7-931a-97ad895b4320
+		summarizeBy: none
+		sourceColumn: SEQPESSOA
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column STATUS
+		dataType: string
+		lineageTag: 17c962af-00cb-4459-842f-65502a5ce2b7
+		summarizeBy: none
+		sourceColumn: STATUS
+
+		annotation SummarizationSetBy = Automatic
+
+	column NOMERAZAO
+		dataType: string
+		lineageTag: 0a5d8fea-4a34-41ad-82cd-78e4c2aa9a24
+		summarizeBy: none
+		sourceColumn: NOMERAZAO
+
+		annotation SummarizationSetBy = Automatic
+
+	column FANTASIA
+		dataType: string
+		lineageTag: 5853ac5b-c991-4faa-97c4-32ec1ce6d2a1
+		summarizeBy: none
+		sourceColumn: FANTASIA
+
+		annotation SummarizationSetBy = Automatic
+
+	column CIDADE
+		dataType: string
+		lineageTag: bb6bebf0-3159-4636-aec5-c1e498afdc85
+		summarizeBy: none
+		sourceColumn: CIDADE
+
+		annotation SummarizationSetBy = Automatic
+
+	column UF
+		dataType: string
+		lineageTag: bbb29655-4a33-41d6-944e-d62c39eaf15b
+		summarizeBy: none
+		sourceColumn: UF
+
+		annotation SummarizationSetBy = Automatic
+
+	column GRUPO
+		dataType: string
+		lineageTag: 656a06a4-800f-4a37-946a-b67be9a563b3
+		summarizeBy: none
+		sourceColumn: GRUPO
+
+		annotation SummarizationSetBy = Automatic
+
+	column ATIVIDADE
+		dataType: string
+		lineageTag: 03fe446c-221f-464b-8bd9-f0c8881c55fe
+		summarizeBy: none
+		sourceColumn: ATIVIDADE
+
+		annotation SummarizationSetBy = Automatic
+
+	partition FPBI_PESSOA = m
+		mode: import
+		source =
+				let
+				    Fonte = Oracle.Database("DATAVALE", [HierarchicalNavigation=true]),
+				    DATAVALE = Fonte{[Schema="DATAVALE"]}[Data],
+				    FPBI_PESSOA1 = DATAVALE{[Name="FPBI_PESSOA"]}[Data],
+				    #"Linhas Filtradas" = Table.SelectRows(FPBI_PESSOA1, each ([GRUPO] = "INTEGRADOS - CRECHE" or [GRUPO] = "INTEGRADOS - TERMINACAO" or [GRUPO] = "INTEGRADOS - TERMINACAO REFUGO" or [GRUPO] = "INTEGRADOS - UPL"))
+				in
+				    #"Linhas Filtradas"
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Exception
+

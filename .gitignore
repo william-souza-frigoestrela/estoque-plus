@@ -1,0 +1,9 @@
+**/.pbi/localSettings.json
+**/.pbi/cache.abf
+*.pbi/cache.abf
+*.tmp
+*.log
+.vscode/
+Thumbs.db
+Desktop.ini
+*.pbix

@@ -1,0 +1,38 @@
+table '_Hora de Atualização'
+	lineageTag: 90ef1642-b9ed-425e-9e48-bc0eff8da6c7
+
+	measure 'Ultima Atualizacao Dataset' = ```
+			
+			"Última atualização: "
+			& FORMAT( NOW(), "dd/MM/yyyy HH:mm" )
+			
+			```
+		lineageTag: 5406af81-7c44-4dab-b69c-695ca53840b5
+
+	column 'Ultima Atulização'
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: f9975711-ca71-4b21-8eda-87da96f24772
+		summarizeBy: none
+		sourceColumn: Ultima Atulização
+
+		variation Variation
+			isDefault
+			relationship: 86e21057-362e-48ae-8448-09a0e58b038f
+			defaultHierarchy: LocalDateTable_2e1d6b0c-821d-4bf9-a6f9-0f3b60a9e811.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+	partition '_Hora de Atualização' = m
+		mode: import
+		source =
+				let
+				    Fonte = Oracle.Database("datavale", [HierarchicalNavigation=true, Query="select sysdate from dual"]),
+				    #"Colunas Renomeadas" = Table.RenameColumns(Fonte,{{"SYSDATE", "Ultima Atulização"}})
+				in
+				    #"Colunas Renomeadas"
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

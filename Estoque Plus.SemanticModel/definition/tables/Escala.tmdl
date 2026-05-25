@@ -1,0 +1,29 @@
+table Escala
+	lineageTag: 675fdb72-d40c-42a7-b9d6-ad092a630da0
+
+	measure 'No Curral' = CALCULATE(sum(Escala[QUANTIDADE])) - CALCULATE(sum(Abate[CRONOLOGIA]))
+		formatString: #,0
+		lineageTag: 8e1e480c-9f7d-42f0-9106-38e5a485612e
+
+	column QUANTIDADE
+		dataType: double
+		lineageTag: 2363545b-c76b-45fe-bc51-6d427595f22e
+		summarizeBy: sum
+		sourceColumn: QUANTIDADE
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition Escala = m
+		mode: import
+		source =
+				let
+				    Fonte = Oracle.Database("INDDATAVALE", [HierarchicalNavigation=true, Query="SELECT SUM(PP.QUANTIDADE) AS QUANTIDADE#(lf)  FROM DIN_PROGABATE PA#(lf)  LEFT JOIN DIN_PROGABATEPEDIDO PP#(lf)    ON PA.SEQPROGABATE = PP.SEQPROGABATE#(lf) WHERE PA.DTAABATE = TRUNC(SYSDATE)#(lf)   AND PP.STATUS <> 9#(lf) "])
+				in
+				    Fonte
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navegação
+

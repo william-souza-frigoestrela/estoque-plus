@@ -1,0 +1,87 @@
+table ValorizacaoFinal
+	lineageTag: a76e3885-c11f-4294-a776-037da25b7191
+
+	column SEQPRODUTO
+		dataType: double
+		lineageTag: 558a8ddb-e807-4a4a-b0a2-5313439146a9
+		summarizeBy: none
+		sourceColumn: SEQPRODUTO
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column TIPOCALCULO
+		dataType: int64
+		formatString: 0
+		lineageTag: 0b5ab4de-6f17-4ac9-9f01-3d47c95c0975
+		summarizeBy: sum
+		sourceColumn: TIPOCALCULO
+
+		changedProperty = DataType
+
+		annotation SummarizationSetBy = Automatic
+
+	column DTAULTVENDA
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: f4cb6289-e175-4ce5-8de1-418f3e1ec3de
+		summarizeBy: none
+		sourceColumn: DTAULTVENDA
+
+		variation Variation
+			isDefault
+			relationship: 796473bb-2b3a-401c-8271-8285c5921161
+			defaultHierarchy: LocalDateTable_176592a6-6d3d-4514-898c-377135addcf6.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+	column VLRPRODUTO
+		dataType: double
+		lineageTag: eac53d4e-a5d3-4bb6-acc3-07c050c43a94
+		summarizeBy: sum
+		sourceColumn: VLRPRODUTO
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column BASE
+		dataType: string
+		lineageTag: 53e5bb5f-93bd-49e7-8bfe-1549278ec456
+		summarizeBy: none
+		sourceColumn: BASE
+
+		annotation SummarizationSetBy = Automatic
+
+	column UNIDADE = ```
+			
+			CALCULATE(
+			    MAX(Estoque[UNIDADE]),
+			    FILTER(
+			        Estoque,
+			        Estoque[SEQPRODUTO] = ValorizacaoFinal[SEQPRODUTO]
+			    )
+			)
+			
+			
+			```
+		lineageTag: 5cad2398-af71-4f9d-b465-af2783a25da0
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition ValorizacaoFinal = m
+		mode: import
+		source =
+				let
+				    Fonte = Table.Combine({ValorizacaoA, BD_CPV_IMP_A}),
+				    #"Linhas Classificadas" = Table.Sort(Fonte,{{"SEQPRODUTO", Order.Ascending}, {"DTAULTVENDA", Order.Descending}}),
+				    #"Duplicatas Removidas" = Table.Distinct(#"Linhas Classificadas", {"SEQPRODUTO"})
+				in
+				    #"Duplicatas Removidas"
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

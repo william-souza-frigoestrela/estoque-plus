@@ -1,0 +1,171 @@
+table D_FaixaVencimentoPareto
+	lineageTag: 5265240f-d249-4d08-a59f-2fe9b2343e90
+
+	measure 'Peso Líquido Pareto' = ```
+			
+			//SWITCH (
+			//    SELECTEDVALUE ( D_FaixaVencimentoPareto[Faixa] ),
+			//    "Vencido", [EstoqueVencido],
+			//    "A vencer até 15 dias", [DiasVencer15],
+			//    "A vencer de 16 a 30 dias", [DiasVencer30],
+			//    "A vencer de 31 a 60 dias", [DiasVencer60],
+			//    "A vencer acima de 60 dias", [DiasVencer60+]
+			//)
+			
+			
+			VAR FaixaAtual =
+			    SELECTEDVALUE ( D_FaixaVencimentoPareto[Faixa] )
+			
+			RETURN
+			SWITCH (
+			    FaixaAtual,
+			    
+			    "Vencido",
+			        [EstoqueVencido],
+			
+			    "A vencer até 15 dias",
+			        [DiasVencer15],
+			
+			    "A vencer de 16 a 30 dias",
+			        [DiasVencer30],
+			
+			    "A vencer de 31 a 60 dias",
+			        [DiasVencer60],
+			
+			    "A vencer acima de 60 dias",
+			        [DiasVencer60+],
+			
+			    BLANK()
+			)
+			
+			
+			```
+		lineageTag: 9dc0d582-ff95-471b-9339-71a2d70a2afa
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Total Peso Líquido Pareto' = ```
+			
+			//CALCULATE (
+			//    [Peso Líquido Pareto],
+			//    ALL ( D_FaixaVencimentoPareto )
+			//)
+			SUMX(
+			    VALUES(D_FaixaVencimentoPareto[Faixa]), 
+			    [Peso Líquido Pareto]
+			)
+			```
+		lineageTag: 2b246942-9a6a-428a-a409-cda2e81f25d7
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Peso Líquido Acumulado Pareto' = ```
+			
+			//VAR ValorAtual =
+			//    [Peso Líquido Pareto]
+			//RETURN
+			//CALCULATE (
+			//    [Peso Líquido Pareto],
+			//    FILTER (
+			//        ALL ( D_FaixaVencimentoPareto ),
+			//        [Peso Líquido Pareto] >= ValorAtual
+			//    )
+			//)
+			
+			VAR OrdemAtual =
+			    MAX ( D_FaixaVencimentoPareto[Ordem] )
+			RETURN
+			SUMX (
+			    FILTER (
+			        ALL ( D_FaixaVencimentoPareto ),
+			        D_FaixaVencimentoPareto[Ordem] <= OrdemAtual
+			    ),
+			    [Peso Líquido Pareto]
+			)
+			
+			```
+		lineageTag: 62f963df-8833-4f3a-ac4f-506cc66a2cb8
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure '% Acumulado Pareto' = ```
+			
+			
+			VAR Total =
+			    CALCULATE(
+			        [Total Peso Líquido Pareto],
+			        ALLSELECTED(Estoque)
+			    )
+			
+			VAR TotalAtual =
+			    [Total Peso Líquido Pareto]
+			
+			VAR tbResumo =
+			    FILTER(
+			        SUMMARIZE(
+			            ALLSELECTED(Estoque),
+			            Estoque[SEQPRODUTO],
+			            "Total", [Total Peso Líquido Pareto]
+			        ),
+			        [Total] > 0
+			    )
+			
+			VAR TotalAcumulado =
+			    SUMX(
+			        FILTER(
+			            tbResumo,
+			            [Total] >= TotalAtual
+			        ),
+			        [Total]
+			    )
+			
+			RETURN
+			IF(
+			    Total = 0 || ISBLANK(Total),
+			    BLANK(),
+			    DIVIDE(TotalAcumulado, Total)
+			)
+			
+			```
+		lineageTag: 8b1e8367-b942-4a1a-9926-ee3c3dee365b
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Faixa
+		lineageTag: 4219559e-b952-4d87-8141-89c176e0f75c
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Faixa]
+		sortByColumn: Ordem
+
+		annotation SummarizationSetBy = Automatic
+
+	column Ordem
+		formatString: 0
+		lineageTag: 8f8b68d0-5e1f-4c3b-906c-d2ffe3be71e9
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Ordem]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition D_FaixaVencimentoPareto = calculated
+		mode: import
+		source = ```
+				
+				DATATABLE (
+				    "Faixa", STRING,
+				    "Ordem", INTEGER,
+				    {
+				        { "Vencido", 1 },
+				        { "A vencer até 15 dias", 2 },
+				        { "A vencer de 16 a 30 dias", 3 },
+				        { "A vencer de 31 a 60 dias", 4 },
+				        { "A vencer acima de 60 dias", 5 }
+				    }
+				)
+				
+				```
+
+	annotation PBI_Id = 4e19621dddc243ce924ae194598a5d52
+

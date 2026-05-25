@@ -1,0 +1,81 @@
+table TipoPeriodoGrupoProduto
+	lineageTag: c52bcec3-96c5-45ec-ad7d-6a07d9c1df06
+
+	measure _%FaturamentoGrupoProd =
+			
+			SWITCH(
+			    SELECTEDVALUE( TipoPeriodoGrupoProduto[Periodo] ),
+			    "Dia", [_%Faturado],
+			    "Acumulado", [_%FaturadoMes]
+			)
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: 76f2e5ae-ef34-4b00-897a-09fcde342ba0
+
+	measure FaturamentoGrupoProd =
+			
+			SWITCH(
+			    SELECTEDVALUE( TipoPeriodoGrupoProduto[Periodo]),
+			    "Dia", [_Faturamento],
+			    "Acumulado", [_FaturamentoMes]
+			)
+		lineageTag: b3e72742-60da-4219-91ad-499774e3f66c
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure PesoGrupoProd = ```
+			
+			SWITCH(
+			    SELECTEDVALUE( TipoPeriodoGrupoProduto[Periodo] ),
+			    "Dia", [_PesoFaturado],
+			    "Acumulado", [_PesoFaturadoMes]
+			)
+			
+			```
+		lineageTag: fb23caac-0b0e-4909-bfe0-811f3d956a15
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure VlrUnitGrupoProd =
+			
+			SWITCH(
+			    SELECTEDVALUE( TipoPeriodoGrupoProduto[Periodo] ),
+			    "Dia", [_VlrUnitFaturado],
+			    "Acumulado", [_VlrUnitFaturadoMes]
+			)
+		lineageTag: 50fc64f9-c8d6-4a43-b7aa-45cac7e69ed3
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Periodo
+		lineageTag: c360faef-097a-49dc-b442-1e73d0f75506
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Periodo]
+		sortByColumn: Ordem
+
+		annotation SummarizationSetBy = Automatic
+
+	column Ordem
+		formatString: 0
+		lineageTag: a178d9a4-50c0-4f88-81aa-261b5d28417e
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Ordem]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition TipoPeriodoGrupoProduto = calculated
+		mode: import
+		source =
+				
+				DATATABLE(
+				    "Periodo", STRING,
+				    "Ordem", INTEGER,
+				    {
+				        { "Dia",1 },
+				        { "Acumulado",2 }
+				    }
+				)
+
+	annotation PBI_Id = fdc370f551644ae1a86d9c318a84be7c
+

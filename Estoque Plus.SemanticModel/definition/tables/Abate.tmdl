@@ -1,0 +1,39 @@
+table Abate
+	lineageTag: 8deaefaa-5f02-4f9b-a252-d1a016d10f5b
+
+	measure 'Animais em Processo Abate' = CALCULATE(sum(Abate[CRONOLOGIA])) - CALCULATE(sum(Abate[BALANCA]))
+		formatString: 0
+		lineageTag: 1a476f07-0600-400f-95df-345339d68a93
+
+	column CRONOLOGIA
+		dataType: double
+		lineageTag: 09c3e320-dbbc-47de-835c-4b1a9a410e75
+		summarizeBy: sum
+		sourceColumn: CRONOLOGIA
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column BALANCA
+		dataType: double
+		lineageTag: a32acfcd-5ea9-4f8f-81d1-0edb66a3a75c
+		summarizeBy: sum
+		sourceColumn: BALANCA
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition Abate = m
+		mode: import
+		source =
+				let
+				    Fonte = Oracle.Database("INDDATAVALE", [HierarchicalNavigation=true, Query="SELECT COUNT(DISTINCT(AR.SequenciaDia)) As Cronologia,#(lf)                SUM(DECODE(AR.SeqClassifAbate, NULL, 0, 1)) AS Balanca#(lf)  FROM DINV_ABATERASTREABILIDADE AR#(lf) WHERE AR.DATA = TRUNC(SYSDATE)#(lf)"])
+				in
+				    Fonte
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

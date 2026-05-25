@@ -1,0 +1,228 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
+  "name": "5b5552e8148567a4e074",
+  "displayName": "03 - ANALISE FATURAMENTO",
+  "displayOption": "ActualSize",
+  "height": 1250,
+  "width": 1160,
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "0fff419ea7043aae7e94",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "DGEVPB_CADASTROPRODUTO"
+              }
+            },
+            "Property": "GRUPOPRODUTO"
+          }
+        },
+        "type": "Categorical",
+        "filter": {
+          "Version": 2,
+          "From": [
+            {
+              "Name": "d",
+              "Entity": "DGEVPB_CADASTROPRODUTO",
+              "Type": 0
+            }
+          ],
+          "Where": [
+            {
+              "Condition": {
+                "Not": {
+                  "Expression": {
+                    "In": {
+                      "Expressions": [
+                        {
+                          "Column": {
+                            "Expression": {
+                              "SourceRef": {
+                                "Source": "d"
+                              }
+                            },
+                            "Property": "GRUPOPRODUTO"
+                          }
+                        }
+                      ],
+                      "Values": [
+                        [
+                          {
+                            "Literal": {
+                              "Value": "'ATIVO IMOBILIZADO'"
+                            }
+                          }
+                        ]
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "howCreated": "User",
+        "objects": {
+          "general": [
+            {
+              "properties": {
+                "isInvertedSelectionMode": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "true"
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "objects": {
+    "outspacePane": [
+      {
+        "properties": {
+          "width": {
+            "expr": {
+              "Literal": {
+                "Value": "314L"
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  "visibility": "HiddenInViewMode",
+  "visualInteractions": [
+    {
+      "source": "3a4598374803b057b3d4",
+      "target": "c0bada2130debe731883",
+      "type": "DataFilter"
+    },
+    {
+      "source": "54e73650bc53729e5a4b",
+      "target": "3a4598374803b057b3d4",
+      "type": "NoFilter"
+    },
+    {
+      "source": "54e73650bc53729e5a4b",
+      "target": "314bfbb66d3ac601a00a",
+      "type": "NoFilter"
+    },
+    {
+      "source": "54e73650bc53729e5a4b",
+      "target": "c8b5a94e48510704ce3a",
+      "type": "NoFilter"
+    },
+    {
+      "source": "54e73650bc53729e5a4b",
+      "target": "58ed3d7bedc9d0495bb7",
+      "type": "NoFilter"
+    },
+    {
+      "source": "58ed3d7bedc9d0495bb7",
+      "target": "54e73650bc53729e5a4b",
+      "type": "NoFilter"
+    },
+    {
+      "source": "58ed3d7bedc9d0495bb7",
+      "target": "c8b5a94e48510704ce3a",
+      "type": "NoFilter"
+    },
+    {
+      "source": "58ed3d7bedc9d0495bb7",
+      "target": "314bfbb66d3ac601a00a",
+      "type": "NoFilter"
+    },
+    {
+      "source": "58ed3d7bedc9d0495bb7",
+      "target": "3a4598374803b057b3d4",
+      "type": "NoFilter"
+    },
+    {
+      "source": "c8b5a94e48510704ce3a",
+      "target": "58ed3d7bedc9d0495bb7",
+      "type": "NoFilter"
+    },
+    {
+      "source": "c8b5a94e48510704ce3a",
+      "target": "54e73650bc53729e5a4b",
+      "type": "NoFilter"
+    },
+    {
+      "source": "c8b5a94e48510704ce3a",
+      "target": "314bfbb66d3ac601a00a",
+      "type": "NoFilter"
+    },
+    {
+      "source": "c8b5a94e48510704ce3a",
+      "target": "3a4598374803b057b3d4",
+      "type": "NoFilter"
+    },
+    {
+      "source": "314bfbb66d3ac601a00a",
+      "target": "c8b5a94e48510704ce3a",
+      "type": "NoFilter"
+    },
+    {
+      "source": "314bfbb66d3ac601a00a",
+      "target": "3a4598374803b057b3d4",
+      "type": "NoFilter"
+    },
+    {
+      "source": "314bfbb66d3ac601a00a",
+      "target": "58ed3d7bedc9d0495bb7",
+      "type": "NoFilter"
+    },
+    {
+      "source": "314bfbb66d3ac601a00a",
+      "target": "54e73650bc53729e5a4b",
+      "type": "NoFilter"
+    },
+    {
+      "source": "3a4598374803b057b3d4",
+      "target": "c8b5a94e48510704ce3a",
+      "type": "NoFilter"
+    },
+    {
+      "source": "3a4598374803b057b3d4",
+      "target": "314bfbb66d3ac601a00a",
+      "type": "NoFilter"
+    },
+    {
+      "source": "3a4598374803b057b3d4",
+      "target": "58ed3d7bedc9d0495bb7",
+      "type": "NoFilter"
+    },
+    {
+      "source": "3a4598374803b057b3d4",
+      "target": "54e73650bc53729e5a4b",
+      "type": "NoFilter"
+    },
+    {
+      "source": "c0bada2130debe731883",
+      "target": "314bfbb66d3ac601a00a",
+      "type": "DataFilter"
+    },
+    {
+      "source": "c093033cd009684e835d",
+      "target": "314bfbb66d3ac601a00a",
+      "type": "DataFilter"
+    },
+    {
+      "source": "645a820549eba71c68e8",
+      "target": "314bfbb66d3ac601a00a",
+      "type": "NoFilter"
+    },
+    {
+      "source": "cc31fca4920024dc86bd",
+      "target": "314bfbb66d3ac601a00a",
+      "type": "NoFilter"
+    }
+  ]
+}

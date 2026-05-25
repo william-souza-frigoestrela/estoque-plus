@@ -1,0 +1,78 @@
+model Model
+	culture: pt-BR
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: pt-BR
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_QueryOrder = ["Estoque","Escala","Abate","EntradaDesossa","Valorizacao","Medidas","ReservaEstoque","PedidoADM","EstoqueBloqueado","BloqueadoTupa","BloqueadoEstrela","BloqueadoSaoLuiz","DimEmpresa","DimBloquedoTupa","DimBloqueadoEstrela","DimBloqueadoSLG","EstoqueBloqueadoMotivo","DGEVPB_CADASTROPRODUTO","DGE_EMPRESAMATRIZ","BD_CPV_IMP","ValorizacaoA","BD_CPV_IMP_A","ValorizacaoFinal","FPBI_CADASTROPRODUTO","DEMOSTRATIVOVENDAS","CALENDARIO","FERIADOS","DEPARAVENDAS","DEPARAPRODUTOEMPRESA","DGEVPB_CADASTROCOMPLETOCLIENTE","FPBI_CADASTROCLIENTEEXPORTACAO","FPBI_PESSOA","CLIENTES MANUAIS","DGE_CLIENTE","DCUVQ_COMPARATIVOCUSTOSVENDAS","_Hora de Atualização","DCEVMPB_ESTOQUEATUAL","EXCEL_CLASS_PROD"]
+
+annotation PBI_ProTooling = ["TMDLView_Desktop","DevMode"]
+
+ref table Estoque
+ref table DateTableTemplate_4fda32d7-6947-4a3a-a2db-f0449388c4c7
+ref table Escala
+ref table Abate
+ref table EntradaDesossa
+ref table LocalDateTable_8c720913-2664-47e4-ab7d-6cfc8d1ce491
+ref table Valorizacao
+ref table Medidas
+ref table ReservaEstoque
+ref table LocalDateTable_8b783ec5-6c21-4388-b79c-8bf10f5db2af
+ref table LocalDateTable_079c0ce0-95b5-49f6-832c-633833bf752a
+ref table LocalDateTable_8c397367-af4e-4720-b5f3-2bca285a1460
+ref table PedidoADM
+ref table LocalDateTable_2ac5789a-f8a0-420f-b644-5583d7e020a1
+ref table LocalDateTable_d6bda780-e0ef-4ac6-9359-93c73c497fb2
+ref table LocalDateTable_3ab1d016-1112-4b58-b1e4-98d268956726
+ref table LocalDateTable_28e2becb-86b0-497b-a99b-5bfdcfc96bff
+ref table LocalDateTable_364c2cae-f6ce-443f-927e-ec21424e94f4
+ref table EstoqueBloqueado
+ref table DimEmpresa
+ref table EstoqueBloqueadoMotivo
+ref table LocalDateTable_89e53cc0-2988-4f70-ae83-7e85ae471805
+ref table LocalDateTable_b03c2df5-2eea-443a-93f2-14d71b7c3eef
+ref table DGEVPB_CADASTROPRODUTO
+ref table LocalDateTable_9e396cc5-fa00-46e1-b14c-c904156b424a
+ref table DGE_EMPRESAMATRIZ
+ref table BD_CPV_IMP
+ref table LocalDateTable_a7c1916e-e2ec-4766-9ad0-815c9901f1c1
+ref table ValorizacaoFinal
+ref table LocalDateTable_176592a6-6d3d-4514-898c-377135addcf6
+ref table ResumoVencimento
+ref table D_FaixaVencimentoPareto
+ref table DEMOSTRATIVOVENDAS
+ref table CALENDARIO
+ref table LocalDateTable_58023958-3ebf-441f-be3e-6382db9a811a
+ref table FERIADOS
+ref table LocalDateTable_308b914d-4a20-42c1-8f0d-864cade19ebf
+ref table DGEVPB_CADASTROCOMPLETOCLIENTE
+ref table LocalDateTable_f084e733-44a7-4322-9437-b62222d97a48
+ref table FPBI_CADASTROCLIENTEEXPORTACAO
+ref table FPBI_PESSOA
+ref table DGE_CLIENTE
+ref table LocalDateTable_3edbf073-72aa-4b86-b2a9-df515d15ee61
+ref table TipoPeriodoEmpresa
+ref table TipoPeriodoGrupoProduto
+ref table Dim_Subgrupo_Status
+ref table DCUVQ_COMPARATIVOCUSTOSVENDAS
+ref table Dim_Empresa_Agrupada
+ref table '_Hora de Atualização'
+ref table LocalDateTable_2e1d6b0c-821d-4bf9-a6f9-0f3b60a9e811
+ref table DCEVMPB_ESTOQUEATUAL
+ref table LocalDateTable_7196b750-6a7c-45a8-a9d9-7ed3509c726c
+ref table LocalDateTable_7c19e312-a0f8-4242-853d-fa9fdbd8a3ec
+ref table LocalDateTable_de4c1885-4936-4b04-a138-39837e1660cf
+ref table LocalDateTable_533d27cb-bcee-4e0c-9331-18b7efa7c4ab
+ref table LocalDateTable_768235c1-8b9d-4d1e-a18f-e204f54c34d3
+ref table LocalDateTable_837ceb38-48f4-42df-a8b5-4222e4efce0b
+ref table LocalDateTable_da2b8e1e-82c9-4472-a71d-b43b8cf08cc8
+ref table LocalDateTable_3c6e1f7a-55de-415e-8dae-d3c3a3e20486
+ref table LocalDateTable_37175e5f-c9a4-4da8-b05a-4520539eb9d1
+ref table EXCEL_CLASS_PROD
+
+ref cultureInfo pt-BR
+

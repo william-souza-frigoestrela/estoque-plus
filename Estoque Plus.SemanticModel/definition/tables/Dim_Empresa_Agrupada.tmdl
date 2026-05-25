@@ -1,0 +1,49 @@
+table Dim_Empresa_Agrupada
+	lineageTag: ae318808-c645-4d0d-a192-130ddb457d26
+
+	column Empresa
+		formatString: 0
+		lineageTag: e806d6b1-083e-49c8-bb76-a963fd6dda54
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Empresa]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Empresa Agrupada'
+		lineageTag: 153f4d8d-ebe5-4171-a13e-656104ca2a48
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Empresa Agrupada]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Dim_Empresa_Agrupada = calculated
+		mode: import
+		source = ```
+				
+				DATATABLE (
+				    "Empresa", INTEGER,
+				    "Empresa Agrupada", STRING,
+				    {
+				        {100, "Alimentos Estrela"},
+				        {104, "Alimentos Estrela"},
+				        {102, "Alimentos Estrela"},
+				        {12,  "Frigo Estrela"},
+				        {2,   "Frigo Estrela"},
+				        {3,   "Frigo Estrela"},
+				        {4,   "Frigo Estrela"},
+				        {13,  "Frigo Estrela"},
+				        {18,  "Frigo Estrela"},
+				        {19,  "Frigo Estrela"},
+				        {27,  "Frigo Estrela"},
+				        {200, "Estrela Mercantil"},
+				        {72, "Frigo Estrela"},
+				        {33,  "Frigo Estrela"}
+				    }
+				)
+				
+				```
+
+	annotation PBI_Id = fdf27f4a43c54c13b6c9a73c7f1b041f
+

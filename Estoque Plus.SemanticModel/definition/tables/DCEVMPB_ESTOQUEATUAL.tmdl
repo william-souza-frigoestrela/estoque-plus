@@ -1,0 +1,233 @@
+table DCEVMPB_ESTOQUEATUAL
+	lineageTag: dd9507f2-480b-4e4f-9785-0ff7dc704dc0
+
+	column NROEMPRESA
+		dataType: double
+		lineageTag: 3898a4ca-6bac-4f57-aec3-30cc148d589f
+		summarizeBy: none
+		sourceColumn: NROEMPRESA
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column SEQPRODUTO
+		dataType: double
+		lineageTag: 9eb3f264-2cfb-4885-b5cb-5f0786660385
+		summarizeBy: none
+		sourceColumn: SEQPRODUTO
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column DESCRPRODUTO
+		dataType: string
+		lineageTag: 5f3ae97c-0b51-4c18-942f-a193474a7987
+		summarizeBy: none
+		sourceColumn: DESCRPRODUTO
+
+		annotation SummarizationSetBy = Automatic
+
+	column CODSETOR
+		dataType: double
+		lineageTag: 56bcd998-18b9-4bc1-8f4b-1581e1440d2f
+		summarizeBy: sum
+		sourceColumn: CODSETOR
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column SETOR
+		dataType: string
+		lineageTag: 02ff2fc7-802d-49c3-9c2c-538f8bf77b39
+		summarizeBy: none
+		sourceColumn: SETOR
+
+		annotation SummarizationSetBy = Automatic
+
+	column GRUPOPROD
+		dataType: double
+		lineageTag: 2e7006a8-c701-45ad-9d85-5e944343cd78
+		summarizeBy: sum
+		sourceColumn: GRUPOPROD
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column GRUPO
+		dataType: string
+		lineageTag: 4a20b9e2-e7bb-4d7a-a2d1-447b22b92a73
+		summarizeBy: none
+		sourceColumn: GRUPO
+
+		annotation SummarizationSetBy = Automatic
+
+	column SUBGRUPOPROD
+		dataType: double
+		lineageTag: af3313b9-df96-4416-8db2-23426e452d6b
+		summarizeBy: sum
+		sourceColumn: SUBGRUPOPROD
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column FAMILIAPROD
+		dataType: double
+		lineageTag: eca69c13-beda-4073-93be-c8d3ac25c4a0
+		summarizeBy: sum
+		sourceColumn: FAMILIAPROD
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column DESCRFAMILIA
+		dataType: string
+		lineageTag: 43509b7b-30c8-402b-8744-727aa29b3526
+		summarizeBy: none
+		sourceColumn: DESCRFAMILIA
+
+		annotation SummarizationSetBy = Automatic
+
+	column DESCRICAO
+		dataType: string
+		lineageTag: 27c49ca5-5f73-4580-bbd6-f8bad681388f
+		summarizeBy: none
+		sourceColumn: DESCRICAO
+
+		annotation SummarizationSetBy = Automatic
+
+	column UNIDADE
+		dataType: string
+		lineageTag: 79301c29-0a48-44ae-bcc1-575bfe9ff797
+		summarizeBy: none
+		sourceColumn: UNIDADE
+
+		annotation SummarizationSetBy = Automatic
+
+	column TIPOCALCULO
+		dataType: double
+		lineageTag: b0457811-fe5b-4264-ba50-64015d832766
+		summarizeBy: sum
+		sourceColumn: TIPOCALCULO
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column QUANTIDADE
+		dataType: double
+		lineageTag: 7892f45d-c93f-4d7f-9c51-8ea5a2fd814c
+		summarizeBy: sum
+		sourceColumn: QUANTIDADE
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column PESO
+		dataType: double
+		lineageTag: 65bea742-27ed-400b-9d16-9dbd76b0f918
+		summarizeBy: sum
+		sourceColumn: PESO
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column CUSTO
+		dataType: double
+		lineageTag: 33dc3698-b996-43fb-bdcd-67e3f87e4f72
+		summarizeBy: sum
+		sourceColumn: CUSTO
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column DTAULTIMACOMPRA
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 80a6bd4d-9568-4df0-9f7a-ca02e96cc500
+		summarizeBy: none
+		sourceColumn: DTAULTIMACOMPRA
+
+		annotation SummarizationSetBy = Automatic
+
+	column DTAULTIMASAIDA
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 54946a3c-5a04-425c-bbad-b897521a4027
+		summarizeBy: none
+		sourceColumn: DTAULTIMASAIDA
+
+		variation Variation
+			isDefault
+			relationship: cb28df1b-6ef5-4199-8700-c5c18a08542e
+			defaultHierarchy: LocalDateTable_7196b750-6a7c-45a8-a9d9-7ed3509c726c.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+	column ULTATUALIZACAO
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 34ccdb0b-bb71-454b-9c9e-5028ff3eefc7
+		summarizeBy: none
+		sourceColumn: ULTATUALIZACAO
+
+		variation Variation
+			isDefault
+			relationship: 3b434ec4-096a-4b78-a748-9e2c98a2f0b7
+			defaultHierarchy: LocalDateTable_7c19e312-a0f8-4242-853d-fa9fdbd8a3ec.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+	column QTDMAXESTOQUE
+		dataType: double
+		lineageTag: 103fcc4a-da43-4bdb-b1d9-6b274f74843b
+		summarizeBy: sum
+		sourceColumn: QTDMAXESTOQUE
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column QTDMINESTOQUE
+		dataType: double
+		lineageTag: 876aa054-bdba-4744-917c-627580023ec8
+		summarizeBy: sum
+		sourceColumn: QTDMINESTOQUE
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column VALORUNIT
+		dataType: double
+		lineageTag: 96514039-67cb-4b1d-a21a-1d8287ea0ad8
+		summarizeBy: sum
+		sourceColumn: VALORUNIT
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition DCEVMPB_ESTOQUEATUAL = m
+		mode: import
+		source =
+				let
+				    Fonte = Oracle.Database("DATAVALE", [HierarchicalNavigation=true]),
+				    DATAVALE = Fonte{[Schema="DATAVALE"]}[Data],
+				    DCEVMPB_ESTOQUEATUAL1 = DATAVALE{[Name="DCEVPB_ESTOQUEATUAL"]}[Data],
+				    #"Linhas Filtradas" = Table.SelectRows(DCEVMPB_ESTOQUEATUAL1, each ([SETOR] = "ALMOXARIFADO" or [SETOR] = "ALMOXARIFADO (PROD.S/USO TRANSP)" or [SETOR] = "ALMOXARIFADO (PROD.S/USO)" or [SETOR] = "ALMOXARIFADO TRANSPORTADORA"))
+				in
+				    #"Linhas Filtradas"
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

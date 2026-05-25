@@ -1,0 +1,147 @@
+table FPBI_CADASTROCLIENTEEXPORTACAO
+	lineageTag: e956d42b-0e39-4791-80bd-02c219612e7a
+
+	column SEQPESSOA
+		dataType: double
+		lineageTag: 1c512321-f562-4f64-8ce2-5894b06410e3
+		summarizeBy: none
+		sourceColumn: SEQPESSOA
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column NOMERAZAO
+		dataType: string
+		lineageTag: 99ab124b-f922-4e9d-b2db-f94bd6a20583
+		summarizeBy: none
+		sourceColumn: NOMERAZAO
+
+		annotation SummarizationSetBy = Automatic
+
+	column FANTASIA
+		dataType: string
+		lineageTag: 54670257-846d-419c-97d2-9e13712c6b0c
+		summarizeBy: none
+		sourceColumn: FANTASIA
+
+		annotation SummarizationSetBy = Automatic
+
+	column SITCREDITO
+		dataType: string
+		lineageTag: 5a68c38d-92e9-48f2-92e4-a473e71e18f1
+		summarizeBy: none
+		sourceColumn: SITCREDITO
+
+		annotation SummarizationSetBy = Automatic
+
+	column CNPJ
+		dataType: string
+		lineageTag: 43aa7094-a108-4f6b-ab32-75d30e5f0713
+		summarizeBy: none
+		sourceColumn: CNPJ
+
+		annotation SummarizationSetBy = Automatic
+
+	column INSCRICAORG
+		dataType: string
+		lineageTag: 5bfeadfe-c517-44fb-b280-8ec579d8c830
+		summarizeBy: none
+		sourceColumn: INSCRICAORG
+
+		annotation SummarizationSetBy = Automatic
+
+	column STATUS
+		dataType: string
+		lineageTag: 54921c3c-f86e-4867-b2f8-0fbe3bdab575
+		summarizeBy: none
+		sourceColumn: STATUS
+
+		annotation SummarizationSetBy = Automatic
+
+	column CIDADE
+		dataType: string
+		lineageTag: ecf008c9-83af-4fa2-8858-9639246ac581
+		summarizeBy: none
+		sourceColumn: CIDADE
+
+		annotation SummarizationSetBy = Automatic
+
+	column UF
+		dataType: string
+		lineageTag: 266d7322-c7e5-45d5-93d2-7cfae83613e5
+		summarizeBy: none
+		sourceColumn: UF
+
+		annotation SummarizationSetBy = Automatic
+
+	column BAIRRO
+		dataType: string
+		lineageTag: 26cf287e-923a-43d3-b867-8ecb5676c8ac
+		summarizeBy: none
+		sourceColumn: BAIRRO
+
+		annotation SummarizationSetBy = Automatic
+
+	column LOGRADOURO
+		dataType: string
+		lineageTag: 46f07303-f78f-4ab4-a2ed-f8ab5a4f5dc7
+		summarizeBy: none
+		sourceColumn: LOGRADOURO
+
+		annotation SummarizationSetBy = Automatic
+
+	column NROLOGRADOURO
+		dataType: string
+		lineageTag: 367e1db9-5adb-4404-aa21-4d71fa945395
+		summarizeBy: none
+		sourceColumn: NROLOGRADOURO
+
+		annotation SummarizationSetBy = Automatic
+
+	column PAIS
+		dataType: string
+		lineageTag: 799e2e6c-3807-4a99-9be2-20f985ee0098
+		summarizeBy: none
+		sourceColumn: PAIS
+
+		annotation SummarizationSetBy = Automatic
+
+	column CEP
+		dataType: string
+		lineageTag: 490c2bc6-c28c-4f6b-a7e9-7017ffc728fa
+		summarizeBy: none
+		sourceColumn: CEP
+
+		annotation SummarizationSetBy = Automatic
+
+	column TELEFONE
+		dataType: string
+		lineageTag: c7fa14fe-e7b1-4589-a9a4-69ede54a393d
+		summarizeBy: none
+		sourceColumn: TELEFONE
+
+		annotation SummarizationSetBy = Automatic
+
+	column FISICAJURIDICA
+		dataType: string
+		lineageTag: 37f03e14-b702-44fa-93c8-1edd79539399
+		summarizeBy: none
+		sourceColumn: FISICAJURIDICA
+
+		annotation SummarizationSetBy = Automatic
+
+	partition FPBI_CADASTROCLIENTEEXPORTACAO = m
+		mode: import
+		source =
+				let
+				    Fonte = Oracle.Database("datavale", [HierarchicalNavigation=true]),
+				    DATAVALE = Fonte{[Schema="DATAVALE"]}[Data],
+				    FPBI_CADASTROCLIENTEEXPORTACAO1 = DATAVALE{[Name="FPBI_CADASTROCLIENTEEXPORTACAO"]}[Data]
+				in
+				    FPBI_CADASTROCLIENTEEXPORTACAO1
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Exception
+
